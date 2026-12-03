@@ -1172,7 +1172,7 @@ const SH={ // çizim yardımcıları
 };
 
 function sahneBolum(s){
- const st=SAHNE_METIN[s.id];if(!st||!SCN[s.id])return '';
+ const st=SAHNE_METIN[s.id];if(!st||!SCN[s.id]||s.id==='rum')return '';
  return `<section class="sahne-wrap ch-sahne" id="sw" aria-label="Visual narration: ${esc(s.baslik)}">
   <div class="sahne"><canvas id="dc" role="img" aria-label="Illustrative animation: ${esc(st.map(x=>x.n).join(', '))}"></canvas>
    <div class="tems">Visual narration · Drawings are illustrative</div>
