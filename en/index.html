@@ -269,20 +269,29 @@ details.tam{margin-top:12px;text-align:start}details.tam summary{cursor:pointer;
 details.tam .ar{font-size:24px;text-align:right}details.tam p{font-size:15px;color:var(--ink);max-width:none}
 .sahne-wrap{position:relative}
 .sahne{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;background:#050505}
+.sahne::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 58% 50%,transparent 45%,rgba(0,0,0,.55) 100%);z-index:1}
 .sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 24px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:color-mix(in srgb,var(--panel) 96%,transparent);box-shadow:var(--sh);border-radius:8px;padding:14px 18px;z-index:2}
-.hud-v{font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
-.hud-n{font-size:12px;color:var(--soft);margin-top:4px;white-space:nowrap}
+.hud{position:absolute;top:22px;right:24px;width:min(380px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px;z-index:2;pointer-events:none}
+.hud-l{text-align:right}
+.hud .ses,.hud button,.hud a{pointer-events:auto}
+.hud-r{background:color-mix(in srgb,#0a0a0a 78%,transparent);backdrop-filter:blur(8px);border:1px solid #ffffff17;border-radius:12px;padding:12px 14px}
+.hud-v{font-size:clamp(1.8rem,3.6vw,3rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:#f3f3f3;text-shadow:0 4px 30px rgba(0,0,0,.6);text-wrap:balance}
+.hud-v.fl{animation:rsF .7s cubic-bezier(.23,1,.32,1)}
+.hud-n{font-size:13px;color:#bdbdbd;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rail{position:relative;height:4px;border-radius:2px;background:var(--panel2)}
-.rail-f{position:absolute;inset:0;background:var(--green);border-radius:2px;transform-origin:left;transform:scaleX(0)}
+.rail-f{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--green) 55%,transparent),var(--green));border-radius:2px;transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px color-mix(in srgb,var(--green) 60%,transparent)}
 .rail-p{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green);transform:translate(-50%,-50%)}
-.rail-l{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:8px}
+.rail-l{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#a8a8a8;margin-top:8px}
 .ses{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;background:var(--panel2);color:var(--ink);padding:8px 12px;cursor:pointer;font:500 14px Figtree,sans-serif;min-height:40px}
 .ses svg{width:18px;height:18px}.ses[aria-pressed=true]{background:var(--vz);color:var(--gold)}
 .d-steps{position:relative;margin-top:calc(64px - 100svh);z-index:3;pointer-events:none}
-.d-step{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(5vw,18px) 7svh}
+.d-step{min-height:100svh;display:flex;align-items:center;padding:0 max(5vw,18px)}
 .d-step:last-child{min-height:130svh}
-.d-step .adim-kart{pointer-events:auto;width:min(400px,100%)}
+.d-step .adim-kart{pointer-events:auto;width:min(420px,100%);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:22px 24px;opacity:.35;transform:translateY(18px) scale(.98);transition:opacity .6s,transform .6s cubic-bezier(.23,1,.32,1),border-color .6s}
+.d-step.on .adim-kart{opacity:1;transform:none;border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.d-step .ylab{font:600 13px Figtree,sans-serif;color:var(--green);letter-spacing:.02em;margin-bottom:8px}
+.d-step .adim-kart p{font-size:16px;line-height:1.6}
+.d-step .kq{font-size:13px;color:var(--faint)}
 .zc .big{font-size:clamp(3rem,10vw,5.5rem);font-weight:700;color:var(--green);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .zc .unit{font-size:20px;color:var(--soft);margin-top:6px}.zc .sub{max-width:40ch;margin:14px auto 8px;font-size:18px}
 .arc{width:100%;max-width:720px;max-height:130px;display:block;margin:10px auto 0}
@@ -297,7 +306,8 @@ details.kaynakca summary{cursor:pointer;color:var(--soft);font-size:15px;border:
 @keyframes cl{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 sup a[data-tip]{position:relative}
 @media(hover:hover) and (pointer:fine){sup a[data-tip]:hover::after,sup a[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--panel2);color:var(--ink);box-shadow:var(--sh);border-radius:8px;padding:8px 10px;font:500 13px Figtree,sans-serif;white-space:nowrap;z-index:9}}
-@media(max-width:640px){.hud{grid-template-columns:1fr auto;gap:10px}.hud-r{grid-column:1/-1;order:3}.d-step .adim-kart{width:100%}}
+@media(max-width:640px){.hud{top:12px;right:12px;width:calc(100% - 24px);gap:8px}.hud-v{font-size:1.6rem}.d-step{align-items:flex-end;padding:0 12px 6svh}.d-step .adim-kart{width:100%;opacity:0}.d-step.on .adim-kart{opacity:1}}
+@media(prefers-reduced-motion:reduce){.d-step .adim-kart{transition:none}.hud-v.fl{animation:none}}
 @media(prefers-reduced-motion:reduce){.cue .cline{animation:none}.arc .br{transition:none}}
 .tems{position:absolute;right:14px;bottom:12px;font-size:12px;color:#9a9a9a;z-index:2}
 .hcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
@@ -985,7 +995,7 @@ function demirSahne(){
     label('Earth',cx,cy+er+22);ctx.globalAlpha=1}
   }
  }
- function hud(){const k=Math.min(N-1,Math.round(shown*(N-1)));if(k!==stage){stage=k;const a=DEMIR_ASAMA[k];$('hv').textContent=a.t;$('hn').textContent=a.n;tone(k)}
+ function hud(){const k=Math.min(N-1,Math.round(shown*(N-1)));if(k!==stage){stage=k;const a=DEMIR_ASAMA[k];const hv=$('hv');hv.textContent=a.t;hv.classList.remove('fl');void hv.offsetWidth;hv.classList.add('fl');$('hn').textContent=a.n;tone(k);const DS=document.querySelectorAll('#sw .d-step');DS.forEach((d,j)=>d.classList.toggle('on',j===Math.round(k*(DS.length-1)/Math.max(1,N-1))))}
   $('rf').style.transform=`scaleX(${shown})`;$('rp').style.left=(shown*100)+'%'}
  function loop(t){shown+=red?prog-shown:(prog-shown)*.12;if(Math.abs(prog-shown)<.0005)shown=prog;draw(t);hud();raf=requestAnimationFrame(loop)}
  const onScroll=()=>{const r=sw.getBoundingClientRect();const tot=r.height-innerHeight;prog=cl(-r.top/(tot||1))};
@@ -1160,12 +1170,14 @@ function sahneBolum(s){
 function sahneBaslat(s){
  const st=SAHNE_METIN[s.id],draw=SCN[s.id];const cv=$('dc'),sw=$('sw');if(!cv||!st||!draw)return;
  const c=cv.getContext('2d'),N=st.length,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let W=0,H=0,prog=0,shown=0,raf=0,stage=-1;
+ let W=0,H=0,prog=0,shown=0,raf=0,stage=-1,zt=0;const DS=[...sw.querySelectorAll('.d-step')];const ACR=(()=>{const h=SH.css('--green').replace('#','');return h.length===6?[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(','):'242,138,60'})();
  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
  const onScroll=()=>{const r=sw.getBoundingClientRect();const tot=r.height-innerHeight;prog=SH.cl(-r.top/(tot||1))};
  const loop=t=>{shown+=red?prog-shown:(prog-shown)*.12;if(Math.abs(prog-shown)<.0005)shown=prog;
-  c.save();c.fillStyle='#060606';c.fillRect(0,0,W,H);try{draw(c,W,H,shown*(N-1),t,SH)}catch(e){console.log('sahne hatası',e)}c.restore();
-  const k=Math.min(N-1,Math.round(shown*(N-1)));if(k!==stage){if(stage>=0)SFX.pop();stage=k;$('hv').textContent=st[k].n;$('hn').textContent=(k+1)+' / '+N}
+  c.save();const bg=c.createRadialGradient(W*.58,H*.5,0,W*.58,H*.5,Math.max(W,H)*.75);bg.addColorStop(0,'rgb('+ACR.split(',').map(v=>Math.round(6+v*.07)).join(',')+')');bg.addColorStop(.6,'#070708');bg.addColorStop(1,'#030303');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  const z=red?1:1+.045*Math.exp(-(t-zt)/650)+.006*Math.sin(t/2600);c.translate(W*.58,H*.5);c.scale(z,z);c.translate(-W*.58,-H*.5);
+  try{draw(c,W,H,shown*(N-1),t,SH)}catch(e){console.log('sahne hatası',e)}c.restore();
+  const k=Math.min(N-1,Math.round(shown*(N-1)));if(k!==stage){if(stage>=0)SFX.pop();stage=k;zt=t;const hv=$('hv');hv.textContent=st[k].n;hv.classList.remove('fl');void hv.offsetWidth;hv.classList.add('fl');$('hn').textContent=(k+1)+' / '+N;DS.forEach((d,j)=>d.classList.toggle('on',j===k))}
   $('rf').style.transform=`scaleX(${shown})`;$('rp').style.left=(shown*100)+'%';raf=requestAnimationFrame(loop)};
  size();onScroll();const ro=new ResizeObserver(size);ro.observe(cv);addEventListener('scroll',onScroll,{passive:true});raf=requestAnimationFrame(loop);
  cleanup.push(()=>{ro.disconnect();removeEventListener('scroll',onScroll);cancelAnimationFrame(raf)});
