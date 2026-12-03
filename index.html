@@ -300,7 +300,12 @@ details.tam .ar{font-size:24px;text-align:right}details.tam p{font-size:15px;col
 .gecis{font-weight:700;font-size:clamp(1.75rem,4.5vw,2.4rem);line-height:1.15;letter-spacing:-.025em;margin:40px 0 0;max-width:none}
 .meydan{min-height:80svh;display:flex;align-items:center;justify-content:center;padding:0 18px;border-top:1px solid var(--line)}
 .meydan p{font-weight:600;font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.3;max-width:26ch;text-align:center;text-wrap:balance;margin:0}
-details.kaynakca summary{cursor:pointer;color:var(--soft);font-size:15px;border:0}
+details.kaynakca{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details.kaynakca summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:52px;font:600 17px Figtree,sans-serif;color:var(--ink)}
+details.kaynakca summary::-webkit-details-marker{display:none}
+details.kaynakca summary::after{content:'';width:10px;height:10px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .3s;margin-top:-4px}
+details.kaynakca[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details.kaynakca ol.fn{margin:0;padding:0 20px 18px 40px}
 .geri{color:var(--soft)}
 .cue .cline{display:block;width:1px;height:40px;background:var(--soft);transform-origin:top;animation:cl 2.2s ease-in-out infinite}
 @keyframes cl{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -600,8 +605,8 @@ function section(s,i){
  const notes=[];const fnFor=(kaynak,sayfa)=>{notes.push(`${esc(S.kisa[kaynak]||kaynak)}, PDF s. ${esc(sayfa)}`);return notes.length};
  const quote=id=>{const q=S.quotes[id];if(!q)return '';const warn=!!q.kisi&&q.aktarim;const n=fnFor(q.kaynak,q.sayfa);
   const txt=(/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin;
-  return `<blockquote class="pq rv">${warn?'<span class="tag">Kitaplarda aktarılan, ilk kaynağı verilmemiş</span>':''}<p class="t${q.dil==='en'?' en':''}" ${q.dil==='en'?'lang="en"':''}>“${esc(txt)}”<sup><a href="#dn${n}" aria-label="Dipnot ${n}">[${n}]</a></sup></p>${q.ceviri?`<p class="cev">Çeviri: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}, s. ${esc(q.sayfa)}</span></blockquote>`};
- const hadis=s.hadis?S.hadis.map(h=>{const n=fnFor(h.kaynak,h.sayfa);return `<blockquote class="pq rv"><span class="tag h">Hadis · kaynağın verdiği referansla</span><p class="t en" lang="en">“${esc(h.metin)}”<sup><a href="#dn${n}">[${n}]</a></sup></p><p class="cev">Çeviri: ${esc(h.ceviri)}</p><span class="who">${esc(h.ref)}</span></blockquote>`}).join(''):'';
+  return `<blockquote class="pq rv">${warn?'<span class="tag">Kitaplarda aktarılan, ilk kaynağı verilmemiş</span>':''}<p class="t${q.dil==='en'?' en':''}" ${q.dil==='en'?'lang="en"':''}>“${esc(txt)}”</p>${q.ceviri?`<p class="cev">Çeviri: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}, s. ${esc(q.sayfa)}</span></blockquote>`};
+ const hadis=s.hadis?S.hadis.map(h=>{const n=fnFor(h.kaynak,h.sayfa);return `<blockquote class="pq rv"><span class="tag h">Hadis · kaynağın verdiği referansla</span><p class="t en" lang="en">“${esc(h.metin)}”</p><p class="cev">Çeviri: ${esc(h.ceviri)}</p><span class="who">${esc(h.ref)}</span></blockquote>`}).join(''):'';
  const quotesHtml=s.alintilar.map(quote).join('')+hadis;
  const gp=GAP[s.id];let ch=1;const K=t=>`<div class="kick">${t}</div>`;
  const heroAr=s.hero.map(k=>S.ayet[k].ar).join(' ');
@@ -625,15 +630,14 @@ function section(s,i){
 
  <section class="ch${gp?'':' alt'}"><div class="wrap">${K('Kendiniz inceleyin')}<h2 class="rv">${esc(s.modBaslik)}</h2><p class="lede rv">${esc(s.modAciklama)}</p><div class="modwrap" id="mod"></div></div></section>
 
- <section class="ch${gp?' alt':''}"><div class="narrow">${K('Kaynaklar ne diyor')}<h2 class="rv">Kitaplardan, birebir</h2><p class="lede rv" style="margin-bottom:48px">Aşağıdaki sözler kaynak kitaplardan olduğu gibi alındı. Köşeli parantezdeki numara sayfanın sonundaki dipnota gider.</p>${quotesHtml}</div></section>
+ <section class="ch${gp?' alt':''}"><div class="narrow">${K('Kaynaklar ne diyor')}<h2 class="rv">Kitaplardan, birebir</h2><p class="lede rv" style="margin-bottom:48px">Aşağıdaki sözler kaynak kitaplardan olduğu gibi alındı.</p>${quotesHtml}</div></section>
 
  <section class="ch${gp?'':' alt'}"><div class="narrow">${K('Dikkatli bakış')}<h2 class="rv">Sorular ve itirazlar</h2><p class="lede rv" style="margin-bottom:30px">Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.</p><div class="acc rv">${s.sorular.map(([q,a],j)=>`<details ${j===0?'open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 
  ${QUIZ?`<section class="ch alt"><div class="wrap">${K('Kısa quiz')}<h2 class="rv">Ne kadarı aklınızda kaldı?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
  ${PAYLAS()}
- <section class="ch"><div class="narrow"><div class="kick">Dipnotlar</div><ol class="fn">${notes.map((t,k)=>`<li id="dn${k+1}">${t}</li>`).join('')}</ol>
-  <div class="kick" style="margin-top:40px">Bu konunun kaynakları</div><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol>
+ <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Kaynaklar (${s.kaynaklar.length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
   ${prev?`<p style="margin-top:30px"><a href="#${prev.id}">← Önceki: ${esc(prev.baslik)}</a></p>`:''}</div></section>
  ${next?`<a class="next" href="#${next.id}"><div class="wm" aria-hidden="true" lang="ar">${esc(S.ayet[next.hero[0]].ar.split(' ').slice(0,4).join(' '))}</div><small>Sıradaki mucize · ${pad(i+2)}</small><strong>${esc(next.baslik)}</strong><span>${esc(next.kisa)}</span></a>`:`<a class="next" href="#ana"><small>Sunumun sonu</small><strong>Bütün mucizeler</strong><span>Ana sayfaya dönün</span></a>`}`;
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
@@ -903,7 +907,7 @@ function demirPage(s,i){
  const partAr=AW.slice(12,19).join(' ');
  const partTr="Biz demiri de indirdik ki onda büyük bir kuvvet ve insanlar için faydalar vardır.";
  const notes=[];const fn=(k,p)=>{notes.push(`${esc(S.kisa[k]||k)}, PDF s. ${esc(p)}`);return notes.length};
- const cite=id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<sup><a href="#dn${n}" data-tip="${esc((S.kisa[q.kaynak]||q.kaynak)+', s. '+q.sayfa)}">[${n}]</a></sup>`};
+ const cite=id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<span class="pqs"> (${esc((S.kisa[q.kaynak]||q.kaynak)+', s. '+q.sayfa)})</span>`};
  const inl=id=>{const q=S.quotes[id];const txt=(/^[a-zçğıöşü“]/.test(q.metin)?'…':'')+q.metin;return `<span class="qi">“${esc(txt)}”</span>${cite(id)}`};
  const asamaHtml=()=>DEMIR_ASAMA.map((a,k)=>`<div class="d-step" data-k="${k}"><div class="adim-kart"><div class="ylab">${esc(a.n)}</div><p>${esc(a.c)}</p><p class="kq">${inl(a.q)}</p></div></div>`).join('');
  $('app').innerHTML=`
@@ -916,7 +920,7 @@ function demirPage(s,i){
   <div class="adim"><div class="adim-kart"><div class="ylab">Bugün</div><h3>Demiri yerin altından çıkarırız.</h3><p>Maden ocağı, cevher: demir aklımıza hep topraktan çıkan bir şey olarak gelir. Kaynağımız ayeti andıktan sonra şunu söyler: ${inl('fey-yeraltindan')}</p></div></div>
   <div class="adim"><figure class="adim-genis ayet-parca rv"><div class="ylab">Hadîd suresi</div><p class="ar" lang="ar">${esc(partAr)}</p><blockquote class="meal">«...${markIt(esc(partTr),'Biz demiri de indirdik')}...»</blockquote>
    <figcaption>Hadîd 57:25 · Meal: Türkiye Diyanet Vakfı <details class="tam"><summary>Ayetin tamamı</summary><p class="ar" lang="ar">${esc(A.ar)}</p><p>${esc(A.tr)}</p></details></figcaption></figure></div>
-  <div class="adim"><div class="adim-kart"><div class="ylab">Kelime</div><h3>Enzelnâ: “indirdik”.</h3><p>Ayette “çıkardık” ya da “yarattık” değil, <span lang="ar" class="arw">${esc(AW[12])}</span> (ve enzelnâ), yani “indirdik” denir. Hiç Tükenmeyen Mucize bu fiil için şunu söyler: ${inl('hic-inzal')}</p><p class="not">Karaçam ise ayetin mealinde “indirdik” kelimesinin yanına parantez içinde “yarattık” yorumunu ekler (s. 460)${(()=>{const n=fn('karacam','460');return `<sup><a href="#dn${n}">[${n}]</a></sup>`})()}. Yani kaynaklarda kelimeye farklı bir karşılık da verilir.</p></div></div>
+  <div class="adim"><div class="adim-kart"><div class="ylab">Kelime</div><h3>Enzelnâ: “indirdik”.</h3><p>Ayette “çıkardık” ya da “yarattık” değil, <span lang="ar" class="arw">${esc(AW[12])}</span> (ve enzelnâ), yani “indirdik” denir. Hiç Tükenmeyen Mucize bu fiil için şunu söyler: ${inl('hic-inzal')}</p><p class="not">Karaçam ise ayetin mealinde “indirdik” kelimesinin yanına parantez içinde “yarattık” yorumunu ekler (s. 460)${(()=>{const n=fn('karacam','460');return ``})()}. Yani kaynaklarda kelimeye farklı bir karşılık da verilir.</p></div></div>
  </div></section>
 
  <section class="sahne-wrap" id="sw" aria-label="${esc(s.modBaslik)}">
@@ -936,7 +940,7 @@ function demirPage(s,i){
 
  <section class="ch" style="border:0"><div class="narrow"><p class="gecis rv">Peki kaynaklar “indirdik” kelimesini hep böyle mi okuyor?</p></div></section>
 
- <section class="ch alt"><div class="narrow"><div class="kick">Kaynaklar ne diyor</div><h2 class="rv">Kitaplardan, birebir</h2>${s.alintilar.map(id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<blockquote class="pq rv"><p class="t">“${esc(q.metin)}”<sup><a href="#dn${n}">[${n}]</a></sup></p><span class="who">${esc(S.kisa[q.kaynak])}, s. ${esc(q.sayfa)}</span></blockquote>`}).join('')}</div></section>
+ <section class="ch alt"><div class="narrow"><div class="kick">Kaynaklar ne diyor</div><h2 class="rv">Kitaplardan, birebir</h2>${s.alintilar.map(id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<blockquote class="pq rv"><p class="t">“${esc(q.metin)}”</p><span class="who">${esc(S.kisa[q.kaynak])}, s. ${esc(q.sayfa)}</span></blockquote>`}).join('')}</div></section>
 
  <section class="ch"><div class="narrow"><div class="kick">Akla gelebilecek sorular</div><div class="acc rv">${s.sorular.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 
@@ -945,7 +949,7 @@ function demirPage(s,i){
  ${QUIZ?`<section class="ch alt"><div class="wrap"><div class="kick">Kısa quiz</div><h2 class="rv">Ne kadarı aklınızda kaldı?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
  ${PAYLAS()}
- <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Kaynaklar (${notes.length} dipnot)</summary><ol class="fn">${notes.map((t,k)=>`<li id="dn${k+1}">${t}</li>`).join('')}</ol><div class="kick" style="margin-top:24px">Bu konunun kaynakları</div><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
+ <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Kaynaklar (${s.kaynaklar.length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
   <p style="margin-top:30px"><a href="#ana" class="geri">← Tüm mucizeler</a>${prev?` &nbsp;·&nbsp; <a href="#${prev.id}" class="geri">Önceki: ${esc(prev.baslik)}</a>`:''}</p></div></section>
  ${next?`<a class="next" href="#${next.id}"><small>Sıradaki mucize</small><strong>${esc(next.baslik)}</strong><span>${esc(next.kisa)}</span></a>`:''}`;
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
