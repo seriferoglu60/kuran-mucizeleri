@@ -11235,6 +11235,14 @@ function route(){
  window.scrollTo(0,0);reveal();SFX.ambient(i>=0?AMB[S.sections[i].id]:null);const app=$('app');app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
  const hc=document.querySelector('.hcv');if(hc)heroScene(hc,hc.dataset.k);
 }
+/* Metin altı kaynak satırları: yalnızca ayet ve hadis künyeleri kalır, kitap/sayfa künyeleri gizlenir (Kaynaklar kutusu yerinde durur). */
+const SRC_V=/\d{1,3}\s*:\s*\d{1,3}/,SRC_M=/meal|Saheeh International/i,SRC_H=/Buhâr|Buhar|Bukhar|\bMüslim\b|Sahih Muslim|Tirmiz|Tirmidh|Ebû Dâvûd|Ebu Davud|Abu Dawud|Nesâ|Nasa['’]?i|İbn Mâce|Ibn Majah|Müsned|Musnad|Fethu|Fath al-B/i;
+const srcKeep=t=>{let s=t.trim(),pre='',post='';const m=s.match(/^(\(?)([\s\S]*?)(\)?\.?)$/);if(m&&m[1]==='('){pre='(';post=')';s=m[2]}
+ const parts=s.split(/\s*(?:·|;)\s*/).filter(x=>x&&(SRC_V.test(x)||SRC_M.test(x)||SRC_H.test(x)));return parts.length?pre+parts.join(' · ')+post:''};
+function srcTrim(root){(root||document).querySelectorAll('#app .who,#app .kq,#app .ref,#app .mo-src,#app .pqs,#app div>small+strong').forEach(e=>{if(e.dataset.st)return;e.dataset.st=1;
+ if(e.matches('small+strong')){if(/Kaynak|Sayfa|source|Page/i.test(e.previousElementSibling.textContent)){const k=srcKeep(e.textContent);if(!k)e.parentElement.style.display='none';else e.textContent=k}else{const t=e.textContent,m=t.match(/^([\s\S]*?)\s*\(([^()]*)\)\s*$/);if(m&&m[1].trim()&&/(s\.|p\.|pp\.)\s?\d|TDV|Karaçam|Meriç|Bucaille|Mucize|Miracle/.test(m[2])&&!srcKeep(m[2]))e.textContent=m[1].trim()}return}
+ if(e.closest('.fn,.kaynakca,.vref'))return;const t=e.textContent;if(!/\S/.test(t))return;const k=srcKeep(t);if(k===t.trim())return;if(!k){e.style.display='none';return}e.textContent=k})}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;srcTrim()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}
 addEventListener('hashchange',()=>{SFX.whoosh();route()});
 sesBtn();$('sesG').addEventListener('click',()=>{SFX.setOn(!SFX.isOn());sesBtn();if(SFX.isOn())SFX.pop()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dn"]');if(!a)return;e.preventDefault();const t=$(a.getAttribute('href').slice(1));if(t){document.querySelectorAll('.fn li.hl').forEach(x=>x.classList.remove('hl'));t.classList.add('hl');t.scrollIntoView({behavior:'smooth',block:'center'})}});
