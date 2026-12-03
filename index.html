@@ -335,6 +335,13 @@ mark{background-size:0% 100%;background-repeat:no-repeat;transition:background-s
 @keyframes fsW{0%,100%{text-shadow:0 0 6px rgba(242,138,60,.25)}50%{text-shadow:0 0 22px rgba(242,138,60,.7)}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.mo-fs.playing .fs-sin span.on{animation:none}}
+.pay{border-top:1px solid rgba(242,138,60,.25)}
+.pay-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pay-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.pay-b button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,sans-serif;cursor:pointer}
+.pay .btn-p{background:var(--green);color:var(--onacc);border:0}.pay .btn-s{background:none;color:var(--ink);border:1px solid var(--green)}
+.pay-v{display:flex;justify-content:center}.pay-v img{width:100%;max-width:360px;border-radius:14px;box-shadow:0 24px 60px -24px rgba(242,138,60,.45);background:#0A0A0A;aspect-ratio:auto}
+@media(max-width:760px){.pay-g{grid-template-columns:minmax(0,1fr)}.pay-v img{max-width:300px}}
 .mo-dn{position:relative;overflow:hidden;border:1px solid var(--green);border-radius:12px;padding:clamp(18px,3vw,32px);background:linear-gradient(145deg,var(--vz),var(--bg) 72%);box-shadow:0 0 0 1px rgba(242,138,60,.18),0 18px 50px -24px rgba(242,138,60,.55)}
 .mo-dn-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,3vw,28px);align-items:center}
 .mo-dn-h{font-size:clamp(1.5rem,3vw,2rem);margin:0}
@@ -459,6 +466,59 @@ function about(){
   <p style="margin-top:36px"><a href="#ana">← Mucizelere dön</a></p></div></section>`;
 }
 
+const PL={k:'Paylaş',h:'Instagram’da paylaşın',p:'Bu mucizeyi bir görsel kart olarak indirin ya da telefonunuzdan doğrudan paylaşın. Kartta yalnızca bu sayfadaki ayet, meal ve özet yer alır.',fp:'Gönderi (4:5)',fs:'Hikâye (9:16)',dl:'Görseli indir',sh:'Paylaş…',ok:'Görsel indirildi. Instagram’da yeni gönderi ya da hikâye açıp galeriden seçebilirsiniz.',no:'Bu tarayıcı indirmeye izin vermedi. Görselin üzerine basılı tutup kaydedebilirsiniz.',site:'Kur’an Mucizeleri',muc:'Mucize',meal:'Meal: Diyanet Vakfı',dosya:'kuran-mucizesi'};
+const PAYLAS=()=>`<section class="ch pay"><div class="wrap pay-g"><div><div class="kick">${PL.k}</div><h2 class="rv">${PL.h}</h2><p class="lede rv">${PL.p}</p>
+ <div class="seg" role="group" aria-label="${PL.h}" id="payF"><button type="button" data-f="p" aria-pressed="true">${PL.fp}</button><button type="button" data-f="s" aria-pressed="false">${PL.fs}</button></div>
+ <div class="pay-b"><button type="button" class="btn-p" id="payD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> ${PL.dl}</button><button type="button" class="btn-s" id="payS" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> ${PL.sh}</button></div>
+ <p class="note" id="payM" aria-live="polite"></p></div>
+ <div class="pay-v"><img id="payI" alt=""></div></div></section>`;
+function paylasInit(s,i){
+ const cv=document.createElement('canvas'),img=$('payI');if(!img)return;let fmt='p',url='';
+ const hr=s.hero,a0=hr[0].split(':'),a1=hr[hr.length-1].split(':');
+ const grp=(s.ayetler.find(([l,r])=>r.includes(hr[0]))||[s.ayetler[0]?s.ayetler[0][0]:''])[0]||'';
+ const ref=grp.replace(/\s*[\d:\-–]+$/,'')+' '+a0[0]+':'+a0[1]+(a1[1]!==a0[1]?'-'+a1[1]:'');
+ const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),AR=hr.map(r=>S.ayet[r].ar+(hr.length>1?' ('+AD(r.split(':')[1])+')':'')).join(' '),TR=hr.map(r=>S.ayet[r].tr).join(' ');
+ const wrap=(c,t,w)=>{const ws=t.split(/\s+/),L=[];let l='';for(const x of ws){const q=l?l+' '+x:x;if(c.measureText(q).width>w&&l){L.push(l);l=x}else l=q}if(l)L.push(l);return L};
+ const draw=async()=>{
+  try{await Promise.all([document.fonts.load('700 70px Figtree'),document.fonts.load('500 30px Figtree'),document.fonts.load('italic 400 30px Figtree'),document.fonts.load('50px "Amiri Quran"')])}catch(e){}
+  const W=1080,H=fmt==='p'?1350:1920,P=90,c=cv.getContext('2d');cv.width=W;cv.height=H;
+  c.fillStyle='#0A0A0A';c.fillRect(0,0,W,H);
+  let g=c.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,W*.9);g.addColorStop(0,'rgba(242,138,60,.30)');g.addColorStop(1,'rgba(242,138,60,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  g=c.createRadialGradient(W*.1,H,0,W*.1,H,W*.7);g.addColorStop(0,'rgba(242,138,60,.14)');g.addColorStop(1,'rgba(242,138,60,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(242,138,60,.45)';c.lineWidth=2;c.strokeRect(36,36,W-72,H-72);
+  c.textBaseline='alphabetic';c.direction='ltr';c.textAlign='left';
+  const top=fmt==='p'?150:260;
+  c.fillStyle='#F28A3C';c.font='700 26px Figtree,sans-serif';c.fillText(PL.site.toLocaleUpperCase(document.documentElement.lang||'tr').split('').join(String.fromCharCode(8202)),P,top);
+  c.textAlign='right';c.fillStyle='rgba(255,255,255,.55)';c.font='600 26px Figtree,sans-serif';c.fillText(PL.muc+' '+String(i+1).padStart(2,'0')+' / '+S.sections.length,W-P,top);c.textAlign='left';
+  const fit=(font,sz,min,t,w,maxL,rtl)=>{let z=sz,L;for(;z>=min;z-=2){c.font=font.replace('#',z);c.direction=rtl?'rtl':'ltr';L=wrap(c,t,w);if(L.length<=maxL)break}c.direction='ltr';return [z,L]};
+  const bot=H-(fmt==='p'?150:260);let y=top+40;
+  const big=fmt==='s';
+  let [tz,tl]=fit('700 #px Figtree,sans-serif',big?84:74,48,s.baslik,W-2*P,3);
+  c.fillStyle='#fff';c.font=`700 ${tz}px Figtree,sans-serif`;for(const l of tl){y+=tz*1.08;c.fillText(l,P,y)}
+  y+=big?70:46;c.fillStyle='#F28A3C';c.fillRect(P,y,90,5);y+=big?40:26;
+  const room=bot-y-(big?330:250);
+  let [az,al]=fit('#px "Amiri Quran",serif',big?62:54,30,AR,W-2*P,99,true);
+  while(az>30&&al.length*az*1.9>room*.55){az-=2;c.font=`${az}px "Amiri Quran",serif`;c.direction='rtl';al=wrap(c,AR,W-2*P);c.direction='ltr'}
+  c.fillStyle='#F5A36A';c.font=`${az}px "Amiri Quran",serif`;c.direction='rtl';c.textAlign='right';for(const l of al){y+=az*1.9;c.fillText(l,W-P,y)}c.direction='ltr';c.textAlign='left';
+  y+=big?50:34;
+  let mz=big?38:34,ml;for(;mz>=22;mz-=1){c.font=`italic 400 ${mz}px Figtree,sans-serif`;ml=wrap(c,'“'+TR+'”',W-2*P);if(y+ml.length*mz*1.4+mz*1.6<bot-(big?260:190)||mz===22)break}
+  c.fillStyle='rgba(255,255,255,.92)';for(const l of ml){y+=mz*1.4;c.fillText(l,P,y)}
+  y+=mz*1.5;c.fillStyle='#F28A3C';c.font=`600 ${Math.round(mz*.85)}px Figtree,sans-serif`;c.fillText('— '+ref,P,y);
+  const ky=y+(big?90:60);let kz=big?34:30,kl;for(;kz>=20;kz-=1){c.font=`400 ${kz}px Figtree,sans-serif`;kl=wrap(c,s.kisa,W-2*P);if(ky+kl.length*kz*1.45<bot-40||kz===20)break}
+  c.fillStyle='rgba(255,255,255,.62)';let yy=ky;for(const l of kl){c.fillText(l,P,yy);yy+=kz*1.45}
+  c.fillStyle='rgba(242,138,60,.5)';c.fillRect(P,bot,W-2*P,2);
+  c.font='500 24px Figtree,sans-serif';c.fillStyle='rgba(255,255,255,.55)';c.fillText(PL.meal,P,bot+48);
+  c.textAlign='right';c.fillStyle='#F28A3C';c.fillText('seriferoglu60.github.io/kuran-mucizeleri',W-P,bot+48);c.textAlign='left';
+  return new Promise(r=>cv.toBlob(b=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);img.src=url;img.alt=s.baslik;r(b)},'image/png'))};
+ let cur=draw();
+ const name=()=>PL.dosya+'-'+s.id+(fmt==='p'?'-gonderi':'-hikaye')+'.png';
+ el$('#payF').forEach(b=>b.addEventListener('click',()=>{fmt=b.dataset.f;el$('#payF').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=draw();SFX.click()}));
+ $('payD').addEventListener('click',async()=>{const b=await cur;try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name();document.body.appendChild(a);a.click();a.remove();$('payM').textContent=PL.ok}catch(e){$('payM').textContent=PL.no}});
+ const sb=$('payS');try{if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.png',{type:'image/png'})]}))sb.hidden=false}catch(e){}
+ sb.addEventListener('click',async()=>{const b=await cur;try{await navigator.share({files:[new File([b],name(),{type:'image/png'})],title:s.baslik})}catch(e){}});
+ cleanup.push(()=>{if(url)URL.revokeObjectURL(url)});
+ function el$(q){return document.querySelectorAll(q+' button')}
+}
 function section(s,i){
  navMark('m');
  const prev=S.sections[i-1],next=S.sections[i+1];
@@ -496,6 +556,7 @@ function section(s,i){
 
  ${QUIZ?`<section class="ch alt"><div class="wrap">${K('Kısa quiz')}<h2 class="rv">Ne kadarı aklınızda kaldı?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
+ ${PAYLAS()}
  <section class="ch"><div class="narrow"><div class="kick">Dipnotlar</div><ol class="fn">${notes.map((t,k)=>`<li id="dn${k+1}">${t}</li>`).join('')}</ol>
   <div class="kick" style="margin-top:40px">Bu konunun kaynakları</div><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol>
   ${prev?`<p style="margin-top:30px"><a href="#${prev.id}">← Önceki: ${esc(prev.baslik)}</a></p>`:''}</div></section>
@@ -503,6 +564,7 @@ function section(s,i){
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
   b.parentElement.querySelectorAll('button').forEach(z=>z.classList.remove('ok','no'));b.classList.add(j===x[2]?'ok':'no');j===x[2]?SFX.ok():SFX.no();$('fb'+k).textContent=j===x[2]?'Doğru. '+x[3]:'Tekrar deneyin.'});
  (MODS[s.mod]||(()=>{}))($('mod'),s);
+ paylasInit(s,i);
  sahneBaslat(s);
  if(gp){const el=$('gapN'),to=+el.dataset.to;let done=false;
   const io=new IntersectionObserver(es=>{if(done||!es.some(e=>e.isIntersecting))return;done=true;$('gapF').style.width='100%';if(!to)return;
@@ -807,12 +869,14 @@ function demirPage(s,i){
 
  ${QUIZ?`<section class="ch alt"><div class="wrap"><div class="kick">Kısa quiz</div><h2 class="rv">Ne kadarı aklınızda kaldı?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
+ ${PAYLAS()}
  <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Kaynaklar (${notes.length} dipnot)</summary><ol class="fn">${notes.map((t,k)=>`<li id="dn${k+1}">${t}</li>`).join('')}</ol><div class="kick" style="margin-top:24px">Bu konunun kaynakları</div><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
   <p style="margin-top:30px"><a href="#ana" class="geri">← Tüm mucizeler</a>${prev?` &nbsp;·&nbsp; <a href="#${prev.id}" class="geri">Önceki: ${esc(prev.baslik)}</a>`:''}</p></div></section>
  ${next?`<a class="next" href="#${next.id}"><small>Sıradaki mucize</small><strong>${esc(next.baslik)}</strong><span>${esc(next.kisa)}</span></a>`:''}`;
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
   b.parentElement.querySelectorAll('button').forEach(z=>z.classList.remove('ok','no'));b.classList.add(j===x[2]?'ok':'no');j===x[2]?SFX.ok():SFX.no();$('fb'+k).textContent=j===x[2]?'Doğru. '+x[3]:'Tekrar deneyin.'});
  if(location.hash.startsWith('#dn'))0;
+ paylasInit(s,i);
  // açılan kaynakça: dipnota tıklayınca aç
  document.querySelectorAll('a[href^="#dn"]').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector('details.kaynakca');if(d)d.open=true},{capture:true}));
  demirSahne();demirSayac();
