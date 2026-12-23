@@ -134,13 +134,17 @@ function paylasInit(s,i){
  cleanup.push(()=>{if(url)URL.revokeObjectURL(url)});
  function el$(q){return document.querySelectorAll(q+' button')}
 }
+// kitap alıntısı değiştirilmez; içindeki bilgi yanlış ya da eskiyse altına not düşülür
+const qNot=q=>q.not?`<p class="qnot"><b>Site note:</b> ${esc(q.not)}</p>`:'';
+// kitaplar dışında bakılan sayfalar: s.ekKaynak = [[ad, adres], …]
+const ekKaynak=s=>(s.ekKaynak||[]).map(([ad,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ad)}</a></li>`).join('');
 function section(s,i){
  navMark('m');
  const prev=S.sections[i-1],next=S.sections[i+1];
  const notes=[];const fnFor=(kaynak,sayfa)=>{notes.push(`${esc(S.kisa[kaynak]||kaynak)}, PDF p. ${esc(sayfa)}`);return notes.length};
  const quote=id=>{const q=S.quotes[id];if(!q)return '';const warn=!!q.kisi&&q.aktarim;const n=fnFor(q.kaynak,q.sayfa);
   const txt=(/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin;
-  return `<blockquote class="pq rv">${warn?'<span class="tag">Reported in the books, original source not given</span>':''}<p class="t${q.dil==='en'?' en':''}" ${q.dil==='en'?'lang="en"':''}>“${esc(txt)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`};
+  return `<blockquote class="pq rv">${warn?'<span class="tag">Reported in the books, original source not given</span>':''}<p class="t${q.dil==='en'?' en':''}" ${q.dil==='en'?'lang="en"':''}>“${esc(txt)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}${qNot(q)}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`};
  const hadis=s.hadis?S.hadis.map(h=>{const n=fnFor(h.kaynak,h.sayfa);return `<blockquote class="pq rv"><span class="tag h">Hadith · with the reference given by the source</span><p class="t en" lang="en">“${esc(h.metin)}”</p><p class="cev">Translation: ${esc(h.ceviri)}</p><span class="who">${esc(h.ref)}</span></blockquote>`}).join(''):'';
  const quotesHtml=s.alintilar.map(quote).join('')+hadis;
  const gp=GAP[s.id];let ch=1;const K=t=>`<div class="kick">${t}</div>`;
@@ -172,7 +176,7 @@ function section(s,i){
  ${QUIZ?`<section class="ch alt"><div class="wrap">${K('Short quiz')}<h2 class="rv">How much do you remember?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
  ${PAYLAS()}
- <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Sources (${s.kaynaklar.length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
+ <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Sources (${s.kaynaklar.length+(s.ekKaynak||[]).length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}${ekKaynak(s)}</ol></details>
   ${prev?`<p style="margin-top:30px"><a href="${yol(prev.id)}">← Previous: ${esc(prev.baslik)}</a></p>`:''}</div></section>
  ${next?`<a class="next" href="${yol(next.id)}"><div class="wm" aria-hidden="true" lang="ar">${esc(S.ayet[next.hero[0]].ar.split(' ').slice(0,4).join(' '))}</div><small>Next miracle · ${pad(i+2)}</small><strong>${esc(next.baslik)}</strong><span>${esc(next.kisa)}</span></a>`:`<a class="next" href="${yol('')}"><small>End of the presentation</small><strong>All miracles</strong><span>Back to the home page</span></a>`}`;
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
@@ -189,7 +193,7 @@ function section(s,i){
 
 /* ---------- modüller ---------- */
 function bol(q){return q&&q.bolum?' · “'+esc(q.bolum)+'”':''}
-function quoteHtml(id){const q=S.quotes[id];if(!q)return '';const en=q.dil==='en';return `<blockquote class="pq" style="margin-top:12px"><p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc(q.metin)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`}
+function quoteHtml(id){const q=S.quotes[id];if(!q)return '';const en=q.dil==='en';return `<blockquote class="pq" style="margin-top:12px"><p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc(q.metin)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}${qNot(q)}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`}
 const MODS={};
 MODS.olcu=(el)=>{
  el.innerHTML=`<div class="olcu">${S.olculer.map((o,i)=>`<button type="button" aria-expanded="false" data-i="${i}"><b>${esc(o.baslik)}</b><span>${esc(o.aciklama)}</span></button>`).join('')}</div><div class="olcuDetay card" id="od"><p class="ref">Choose a measure.</p></div>`;
@@ -479,7 +483,7 @@ function demirPage(s,i){
 
  <section class="ch" style="border:0"><div class="narrow"><p class="gecis rv">Is the word “sent down” always read this way?</p></div></section>
 
- <section class="ch alt"><div class="narrow"><div class="kick">Kaynaklar ne diyor</div><h2 class="rv">From the books, word for word</h2>${s.alintilar.map(id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<blockquote class="pq rv"><p class="t">“${esc(q.metin)}”</p><span class="who">${esc(S.kisa[q.kaynak])}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`}).join('')}</div></section>
+ <section class="ch alt"><div class="narrow"><div class="kick">Kaynaklar ne diyor</div><h2 class="rv">From the books, word for word</h2>${s.alintilar.map(id=>{const q=S.quotes[id];const n=fn(q.kaynak,q.sayfa);return `<blockquote class="pq rv"><p class="t">“${esc(q.metin)}”</p>${qNot(q)}<span class="who">${esc(S.kisa[q.kaynak])}${bol(q)}, p. ${esc(q.sayfa)}</span></blockquote>`}).join('')}</div></section>
 
  <section class="ch"><div class="narrow"><div class="kick">Questions you might have</div><div class="acc rv">${s.sorular.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 
@@ -488,7 +492,7 @@ function demirPage(s,i){
  ${QUIZ?`<section class="ch alt"><div class="wrap"><div class="kick">Short quiz</div><h2 class="rv">How much do you remember?</h2><div class="qz2 rv" id="qz">${s.quiz.map((x,k)=>`<fieldset><legend>${k+1}. ${esc(x[0])}</legend><div class="opts">${x[1].map((o,j)=>`<button type="button" data-q="${k}" data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${k}" aria-live="polite"></p></fieldset>`).join('')}</div></div></section>`:''}
 
  ${PAYLAS()}
- <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Sources (${s.kaynaklar.length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol></details>
+ <section class="ch"><div class="narrow"><details class="kaynakca"><summary>Sources (${s.kaynaklar.length+(s.ekKaynak||[]).length})</summary><ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}${ekKaynak(s)}</ol></details>
   <p style="margin-top:30px"><a href="${yol('')}" class="geri">← All miracles</a>${prev?` &nbsp;·&nbsp; <a href="${yol(prev.id)}" class="geri">Previous: ${esc(prev.baslik)}</a>`:''}</p></div></section>
  ${next?`<a class="next" href="${yol(next.id)}"><small>Next miracle</small><strong>${esc(next.baslik)}</strong><span>${esc(next.kisa)}</span></a>`:''}`;
  if(QUIZ)$('qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=+b.dataset.q,j=+b.dataset.o,x=s.quiz[k];
