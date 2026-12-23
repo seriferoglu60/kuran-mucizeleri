@@ -17,3 +17,7 @@ Bir konunun başlığı, ayeti ya da özeti değiştiyse önizleme görselleri d
 
     node araclar/sayfalar.mjs kartlar.json
     node araclar/kartlar.mjs kartlar.json
+
+## Metin kuralı
+
+Ayet ve hadisler yalnızca sağlam, güvenilir kaynaklardan birebir alınır; ezberden yazılmaz ve kaynağı gösterilir.
