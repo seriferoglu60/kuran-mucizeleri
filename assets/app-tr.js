@@ -21,13 +21,14 @@ const hashId=()=>{let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e
 const git=id=>{if(id===simdi){scrollTo({top:0,behavior:'smooth'});return}if(YEREL){location.hash=id||'ana';return}history.pushState(null,'',yol(id));simdi=id;SFX.whoosh();route(true)};
 function kimlik(){const s=S.sections.find(x=>x.id===simdi);document.title=s?s.baslik+' ('+refOf(s.hero)+') | '+SITE.ad:simdi==='hakkinda'?SITE.hakkinda+' | '+SITE.ad:SITE.ad;
  const c=document.querySelector('link[rel=canonical]');if(c&&!YEREL)c.href=yol(simdi);
+ const yaz=(q,v)=>{const m=document.querySelector(q);if(m)m.content=v};if(s){yaz('meta[name=description]',s.kisa);yaz('meta[property="og:description"]',s.kisa)}yaz('meta[property="og:title"]',document.title);if(!YEREL)yaz('meta[property="og:url"]',yol(simdi));
  document.querySelectorAll('.langsw a').forEach(a=>{const k=new URL(a.dataset.kok,KOK).href;a.href=YEREL?k+'index.html#'+(simdi||'ana'):k+(simdi?simdi+'/':'')})}
 /* Üst menü bağlantıları göreli yazılır; adres değişince bozulmasın diye tam adrese çevrilir. */
 document.querySelectorAll('header.bar a:not([data-kok])').forEach(a=>{a.href=a.href});
 let cleanup=[];
 const setPal=p=>{document.documentElement.dataset.palet=p;$('tema').setAttribute('aria-label',p==='gece'?'Açık temaya geç':'Koyu temaya geç');$('tema').innerHTML=p==='gece'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';try{localStorage.setItem('palet',p)}catch(e){}};
 {let p=null;try{p=localStorage.getItem('palet')}catch(e){}setPal(p||'gece')}
-$('tema').addEventListener('click',()=>{setPal(document.documentElement.dataset.palet==='gece'?'parsomen':'gece');const m=S.sections.find(x=>x.id===simdi);if(m&&['berzah','embriyo','genisleme'].includes(m.mod)){const y=scrollY;route();scrollTo(0,y)}});
+$('tema').addEventListener('click',()=>{setPal(document.documentElement.dataset.palet==='gece'?'parsomen':'gece');const m=S.sections.find(x=>x.id===simdi);if(m&&['berzah','embriyo','genisleme'].includes(m.mod)){const y=scrollY,acik=[...document.querySelectorAll('#app details')].map(d=>d.open);route();document.querySelectorAll('#app details').forEach((d,i)=>{if(i<acik.length)d.open=acik[i]});scrollTo(0,y)}});
 /* Zaman farkı sayaçları: yalnızca kaynakta yılı verilen olaylar. 632 = vahyin tamamlandığı yıl. */
 const GAP={
  genisleme:{from:632,to:1929,fromL:"632",fromS:"Vahyin tamamlanması",toL:"1929",toS:"Hubble'ın gözlemi",unit:"yıl sonra",
@@ -385,10 +386,10 @@ MODS.berzah=(el)=>{
    b+=`<rect x="0" y="${sky}" width="${W}" height="${bed-sky}" fill="url(#gf)"/><rect x="${W*.78}" y="${sky}" width="${W*.22}" height="${bed-sky}" fill="url(#gm)"/><path d="M${W*.3},${bed} ${wp} L${W},${bed}Z" fill="url(#gs)"/><path d="M${W*.3},${bed} ${wp}" fill="none" stroke="${coral}" stroke-width="3" stroke-dasharray="7 6"/><path d="M0,${sky} L${W*.22},${sky} Q${W*.12},${sky-18} 0,${sky-26}Z" fill="${sand}"/>`;
    for(let i=0;i<5;i++){const y=sky+14+i*16,x0=W*(.05+i*.09);b+=`<path d="M${x0},${y} l${small?28:46},0 m-8,-5 l8,5 -8,5" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`}
    const ix=W*(small?.52:.6),iy=sky+(bed-sky)*iface(small?52:60);
-   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Tatlı nehir suyu</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Tuzlu deniz suyu</text><text x="${ix}" y="${iy-26}" text-anchor="middle" fill="${coral}" stroke="#fff">Sınır: temsilî geçiş bölgesi</text>`;
+   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Tatlı nehir suyu</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Tuzlu deniz suyu</text><text x="${ix}" y="${iy-26}" text-anchor="middle" fill="#7a2408" stroke="#fff">Sınır: temsilî geçiş bölgesi</text>`;
   }else{let wv='';for(let i=0;i<=24;i++){const y=sky+(bed-sky)*i/24;wv+=(i?'L':'M')+(W*.5+Math.sin(i*1.3)*W*.012).toFixed(1)+','+y.toFixed(1)}
    b+=`<rect x="0" y="${sky}" width="${W*.5}" height="${bed-sky}" fill="url(#gmed)"/><rect x="${W*.5}" y="${sky}" width="${W*.5}" height="${bed-sky}" fill="url(#gs)"/><rect x="${W*.46}" y="${sky}" width="${W*.08}" height="${bed-sky}" fill="${coral}" opacity=".18"/><path d="${wv}" stroke="${coral}" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
-    <text x="16" y="${sky+34}" fill="#fff" stroke="#16596e">${small?'Akdeniz':'Akdeniz (veya Kızıldeniz)'}</text><text x="${W-16}" y="${sky+34}" text-anchor="end" fill="#fff" stroke="${salt2}">${small?'Atlas Okyanusu':'Atlas Okyanusu (veya Aden Körfezi)'}</text><text x="${W*.5}" y="${bed-18}" text-anchor="middle" fill="${coral}" stroke="#fff">Su perdesi (kaynağa göre)</text>`}
+    <text x="16" y="${sky+34}" fill="#fff" stroke="#16596e">${small?'Akdeniz':'Akdeniz (veya Kızıldeniz)'}</text><text x="${W-16}" y="${sky+34}" text-anchor="end" fill="#fff" stroke="${salt2}">${small?'Atlas Okyanusu':'Atlas Okyanusu (veya Aden Körfezi)'}</text><text x="${W*.5}" y="${bed-18}" text-anchor="middle" fill="#7a2408" stroke="#fff">Su perdesi (kaynağa göre)</text>`}
   b+=`<rect x="0" y="${bed}" width="${W}" height="${H-bed}" fill="${sand}"/><line x1="${px}" y1="${sky-30}" x2="${px}" y2="${bed-6}" stroke="#fff" stroke-width="2"/><circle cx="${px}" cy="${sky+6}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><circle cx="${px}" cy="${bed-8}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><rect x="${px-14}" y="${sky-44}" width="28" height="16" rx="4" fill="${coral}"/>`;
   sv.innerHTML=b;const [t,bb]=SC[scene].read(x);$('rTop').textContent=t;$('rBot').textContent=bb;$('rWhere').textContent=SC[scene].where;$('sceneNote').textContent=SC[scene].note};
  const ro=new ResizeObserver(draw);ro.observe(sv);cleanup.push(()=>ro.disconnect());probe.addEventListener('input',draw);
@@ -8937,7 +8938,7 @@ MODS.rum=(el,s)=>{
  // üst üste binen adlardan yalnız önemlisi yazılır: adımın konusu olan yer, iki devlet, başkentler, ötekiler
  const AD=CG.map((g,j)=>({g,j,x:+g.dataset.x,y:+g.dataset.y}));let adK=null;
  const ayikla=()=>{if(!adK){adK=AD.map(o=>{let b=null;const s=o.g.style.display;o.g.classList.remove('gizli');o.g.querySelectorAll('text').forEach(t=>{const r=t.getBBox();if(!r.width||getComputedStyle(t).display==='none')return;b=b?[Math.min(b[0],r.x),Math.min(b[1],r.y),Math.max(b[2],r.x+r.width),Math.max(b[3],r.y+r.height)]:[r.x,r.y,r.x+r.width,r.y+r.height]});const c=o.g.classList;return {...o,b,o:c.contains('pu')?0:c.contains('r')||c.contains('p')?1:c.contains('cap')?2:c.contains('rs-c')?3:4}}).sort((a,b)=>a.o-b.o||a.j-b.j)}
-  const yer=[];adK.forEach(o=>{if(!o.b)return;const X=o.x/K,Y=o.y/K,r=[X+o.b[0]+2,Y+o.b[1]+2,X+o.b[2]-2,Y+o.b[3]-2],bin=yer.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);o.g.classList.toggle('gizli',bin);if(!bin)yer.push(r)})};
+  const yer=[];adK.forEach(o=>{if(!o.b)return;const X=o.x/K,Y=o.y/K,r=[X+o.b[0]-3,Y+o.b[1]+1,X+o.b[2]+3,Y+o.b[3]-1],bin=yer.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);o.g.classList.toggle('gizli',bin);if(!bin)yer.push(r)})};
  const apply=()=>{sv.setAttribute('viewBox',cv.map(v=>v.toFixed(2)).join(' '));const W=sv.clientWidth||1,H=sv.clientHeight||1;K=Math.max(cv[2]/W,cv[3]/H);const k=K.toFixed(4);sv.style.setProperty('--k',k);CG.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));PT.setAttribute('patternTransform',`rotate(45) scale(${k})`);ayikla()};
  const view=f=>{const W=sv.clientWidth||1000,H=sv.clientHeight||720;if(gec){const h=f[2]*.62,w=h*W/H;return [f[0]-w/2,f[1]-h/2,w,h]}const m=W>760,w=f[2]*(m?1:.62),h=w*H/W;return [f[0]-(m?.6:.5)*w,f[1]-(m?.56:.36)*h,w,h]};
  const tick=now=>{const d=red?1:Math.min(1,(now-t0)/1300),e=ease(d);for(let q=0;q<4;q++)cv[q]=from[q]+(tv[q]-from[q])*e;apply();raf=d<1?requestAnimationFrame(tick):0};
@@ -9434,7 +9435,7 @@ G3.wrap('dag-kazik',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1
   if(pg>.05){const pp=P(new T.Vector3(5.6,S.hF(5.6,1.4)+1.5,1.4));G3.lab(c,'Kazık',pp[0],pp[1]-6,'center',pg,RGBA(acc,1),L+1)}
   const vg=P(new T.Vector3(1.3,2,3.01));G3.pin(c,vg[0],vg[1],40,-26,'Görünen',G3.on(f,2),'rgba(255,255,255,.9)',12);
   const rt=P(new T.Vector3(0,S.depthF(0)+.25,3.01));G3.pin(c,rt[0],rt[1],50,24,'',cut*seg(f,1.7,1.98),'#fff',L);G3.zemin(c,'Kök',rt[0]+72,Math.min(A.B-6,rt[1]+28),'left',cut*seg(f,1.7,1.98),'#fff',L);
-  G3.lab(c,'10-15 katına kadar',rt[0]+68,rt[1]+44,'left',G3.on(f,2),'rgba(255,220,190,.85)',11);
+  G3.zemin(c,'10-15 katına kadar',rt[0]+72,Math.min(A.B-30,rt[1]+4),'left',G3.on(f,2),'rgba(255,220,190,1)',11);
   const kb=P(new T.Vector3(-6.6,-.65,3.01));G3.zemin(c,'Kabuk · 5 km (kitap)',Math.max(34,kb[0]),kb[1],'left',cut*(.5+.5*G3.on(f,3)),'#fff',12);
   const k2=P(new T.Vector3(-.4,-3.2,3.01));G3.zemin(c,'35 km',k2[0],k2[1],'right',G3.on(f,3),'#fff',12);
   const ky=P(new T.Vector3(3,-1.6,3.01));G3.lab(c,'Çarpışma, kıvrılma',ky[0],ky[1],'left',G3.on(f,4)*0,'rgba(255,200,160,.9)',12);

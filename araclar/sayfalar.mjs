@@ -23,7 +23,9 @@ const V={yazi:surum('assets/yazi/yazi.css'),css:surum('assets/site.css'),tema:su
 const altEn=fs.existsSync('en/index.html')?(fs.readFileSync('en/index.html','utf8').match(/<footer class="ft"><div class="wrap"><p>([\s\S]*?)<\/p>/)||[])[1]:'';
 D.en.alt=altEn;
 const kartlar=[];
-function sayfa(l,id,baslik,aciklama,govde){const d=D[l],derin=(id?1:0)+(l==='en'?1:0),r='../'.repeat(derin)||'./',dk=id?'../':'./',u=id?id+'/':'';
+// arama sonucunda yarım kalmasın: 160 karakterden uzun açıklama sözcük sınırında kesilir
+const kisalt=t=>t.length<=160?t:t.slice(0,158).replace(/[\s,;:.]+\S*$/,'')+'…';
+function sayfa(l,id,baslik,aciklama,govde){aciklama=kisalt(aciklama);const d=D[l],derin=(id?1:0)+(l==='en'?1:0),r='../'.repeat(derin)||'./',dk=id?'../':'./',u=id?id+'/':'';
  const adres=x=>SITE+D[x].on+u,kart=SITE+`assets/kart/${l}/${!id||id==='hakkinda'?'ana':id}.jpg`,altHam=l==='en'?d.alt:e(d.alt);
  const html=`<!DOCTYPE html>
 <html lang="${l}" data-kok="${dk}" data-sayfa="${id}">
