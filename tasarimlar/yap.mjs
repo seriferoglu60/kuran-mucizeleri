@@ -30,6 +30,7 @@ app=degis(app,"css:n=>getComputedStyle(document.documentElement).getPropertyValu
 // kapak kartının arkasındaki sahnede tuval yazıları gizlenebilsin
 app=app.replaceAll("ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--green')","ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')");
 app=degis(app,"x.fillText=function(s,px,py,mw){const m=","x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=");
+app=degis(app,'const T=62,B=H*.6-8;','const T=window.SAHNEUST||62,B=H*.6-8;'); // kartlarda üst çubuk daha yüksek
 // demir sayfasının anlatısı metni değişmeden alınabilsin (O.demirAnlati)
 app=degis(app,"function demirPage(s,i){","function demirPage(s,i,$=id=>document.getElementById(id)){");
 app=degis(app,'if(!gor()){','if(!gor()||!cv.width||!cv.height){').replaceAll('if(!gor()){','if(!gor()||!cv.width||!cv.height){'); // gizli bölümdeki tuval beklesin

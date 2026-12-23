@@ -1,6 +1,7 @@
 /* ================= 2 · KARTLAR =================
    Bütün site dokunarak ilerler: ana sayfa tam ekran bir akış, her konu parmakla ilerleyen kartlardan oluşan bir deste. */
 document.documentElement.dataset.palet='gece';
+window.SAHNEUST=104;
 const azHareket=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,GRUP=[...new Set(S.sections.map(s=>s.grup))];
 let sonKonu=null;
 /* akışın arkasında oynayan tek tuval: o an ekrandaki konunun sahnesi */
