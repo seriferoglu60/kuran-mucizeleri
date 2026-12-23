@@ -1,0 +1,22 @@
+/* ================= ALTERNATİF TASARIMLAR · ORTAK ================= */
+:root{--yz:Figtree}
+[hidden]{display:none!important}
+.ref-gizli{position:absolute;left:-9999px}
+.dz .sahne{overflow:hidden}
+.dz .sahne canvas{height:var(--h)}
+/* rûm haritası kendi kutusuna sığsın (ana sitede ekran genişliğinde) */
+.rum-yer .rs{width:100%;margin-inline:0}
+.zm-b b{font-size:clamp(3rem,9vw,5.5rem);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zm-b span{font-size:1.15rem}
+.zm-c{display:flex;justify-content:space-between;align-items:center;height:12px;margin:22px 0 8px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.zm-c i{width:12px;height:12px;background:currentColor}.zm-c i:last-child{border-radius:50%}
+.zm-u{display:flex;justify-content:space-between;gap:20px;font-size:.875rem;line-height:1.35}.zm-u b{display:block;font-size:1.05rem}.zm-u span:last-child{text-align:right}
+.zm p{margin:18px 0 0}
+/* sahne üst şeridi her ekranda tek ince satır */
+.dz .hud{top:0;left:0;right:0;width:auto;padding:10px 14px 8px;gap:9px;background:#050505}
+.dz .hud-l{display:flex;flex-direction:row-reverse;align-items:baseline;justify-content:space-between;gap:12px}
+.dz .hud-v{font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}.dz .hud-n{margin:0;flex:none}
+.dz .hud-r{background:none;border:0;padding:0;border-radius:0;backdrop-filter:none}.dz .rail{height:3px;background:#ffffff24}.dz .rail-p{width:11px;height:11px;border-width:2px}
+.rum-yer .rs.dz .rs-rl .b,.rum-yer .rs.dz .rs-c:not(.pu) .b{display:none}
+mark{background-size:100% 100%;transition:none}
+.zm-b b{font-variant-numeric:proportional-nums}
