@@ -753,8 +753,10 @@ function telefonSahnesi(sw,N,k0){
   kapat(){g.kapat();yuzey.remove();sw.classList.remove('dz');hud.setAttribute('aria-live','polite')}};
 }
 // ekran telefon ile bilgisayar düzeni arasında değişirse (döndürme, pencere) aynı adımda kal
-function duzenIzle(sw,N,adim,kur){
- const f=()=>{const k=Math.max(0,adim()),e=sw.getBoundingClientRect(),icinde=e.top<innerHeight*.5&&e.bottom>innerHeight*.5;kur(k);if(!icinde)return;
+// eleman ekranın orta çizgisinde mi; gözlemci kullanılır çünkü döndürme anında ölçülen yer artık eski ekrana ait değildir
+function ortadaMi(el){let v=false;const io=new IntersectionObserver(e=>{v=e[e.length-1].isIntersecting},{rootMargin:'-49% 0px -49% 0px'});io.observe(el);cleanup.push(()=>io.disconnect());return ()=>v}
+function duzenIzle(sw,N,adim,kur){const ortada=ortadaMi(sw);
+ const f=()=>{const k=Math.max(0,adim()),icinde=ortada();kur(k);if(!icinde)return;
   const git=()=>{if(!sw.isConnected)return;const r=sw.getBoundingClientRect();scrollTo({top:scrollY+r.top+(KMQ.matches?-64:(r.height-sahneVh(sw))*k/(N-1)),behavior:'instant'})};
   git();setTimeout(git,120);setTimeout(git,350)}; // tarayıcı döndürme sırasında kaydırma yerini kendisi de değiştirir
  KMQ.addEventListener('change',f);cleanup.push(()=>KMQ.removeEventListener('change',f))}
@@ -5191,7 +5193,7 @@ const G3={T:T3,YAKIN,cl,lerp,ease,seg,rnd,mob,
  wrap(id,build,frame){const old=SCN[id];let S=null,bad=false;
   SCN[id]=(c,W,H,f,t,h)=>{if(bad||!G3.ok()){return old&&old(c,W,H,f,t,h)}
    if(!S){try{S=build()}catch(e){console.log('3D kurulum',id,e);bad=true;return old&&old(c,W,H,f,t,h)}}
-   const m=H>W,T=m?62:100,B=m?H*.6-14:H-60;if(S.cam&&YAKIN[id]){const z=m?YAKIN[id]:1;if(S.cam.zoom!==z)S.cam.zoom=z}const A={m,T,B,cx:m?W/2:W*.58,cy:(T+B)/2,W,H};
+   const m=H>W,T=m?62:100,B=m?H*.6-14:H-60;if(S.cam&&YAKIN[id]){const z=m?YAKIN[id]:id==='ruzgar'&&W<H*1.6?.86:1;if(S.cam.zoom!==z)S.cam.zoom=z}const A={m,T,B,cx:m?W/2:W*.58,cy:(T+B)/2,W,H};
    // eski 2D çizimi bir katman olarak (belirli f değeriyle) üstüne bas
    A.old=(fv,al)=>{if(!old||al<.02)return;const cv=c.canvas;let o=G3._off;if(!o){o=G3._off=document.createElement('canvas')}if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,o.width,o.height);x.setTransform(c.getTransform());try{old(x,W,H,fv,t,h)}catch(e){}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=al;c.drawImage(o,0,0);c.restore()};
    frame(S,c,W,H,f,t,A)}},
@@ -8947,7 +8949,7 @@ MODS.rum=(el,s)=>{
   if(KMQ.matches){const son=KR.length-1,sec=q=>{clearInterval(pl);lastOn=q===son;curI=-1;go(Math.min(q,ST.length-1))};
    const yazi=KR.map((x,q)=>q===son?'':x.innerHTML);kutu.classList.add('dz');gec=adimGezgini(el.querySelector('.rs-g'),el.querySelector('.rs-map'),yazi,sec);
    const y=el.querySelectorAll('.dz-k');y[son].append(KR[son]);const tl=el.querySelectorAll('.dz-tum li');if(tl[son])tl[son].remove();gec.goster(k);sec(k)}};
- kur(0);{const f=()=>{const k=lastOn?KR.length-1:Math.max(0,curI),e=kutu.getBoundingClientRect(),icinde=e.top<innerHeight*.5&&e.bottom>innerHeight*.5;kur(k);if(gec){if(icinde)scrollTo({top:scrollY+kutu.getBoundingClientRect().top-64,behavior:'instant'})}else{curI=-1;go(Math.min(k,ST.length-1));const h=el.querySelectorAll('.rs-st')[k];icinde&&h&&h.scrollIntoView({block:'center',behavior:'instant'})}};KMQ.addEventListener('change',f);cleanup.push(()=>KMQ.removeEventListener('change',f))}
+ kur(0);{const ortada=ortadaMi(kutu),f=()=>{const k=lastOn?KR.length-1:Math.max(0,curI),icinde=ortada();kur(k);if(gec){if(icinde)scrollTo({top:scrollY+kutu.getBoundingClientRect().top-64,behavior:'instant'})}else{curI=-1;go(Math.min(k,ST.length-1));const h=el.querySelectorAll('.rs-st')[k];icinde&&h&&h.scrollIntoView({block:'center',behavior:'instant'})}};KMQ.addEventListener('change',f);cleanup.push(()=>KMQ.removeEventListener('change',f))}
  go(0);cv=view(ST[0].f);apply();
  const rz=new ResizeObserver(()=>{if(curI>=0){cv=view(ST[curI].f);tv=cv.slice()}apply()});rz.observe(sv);
  cleanup.push(()=>{io.disconnect();rz.disconnect();cancelAnimationFrame(raf);cancelAnimationFrame(yraf);clearInterval(pl)});

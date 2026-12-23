@@ -304,9 +304,16 @@ details.kaynakca ol.fn{margin:0;padding:0 20px 18px 40px}
 @keyframes cl{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 sup a[data-tip]{position:relative}
 @media(hover:hover) and (pointer:fine){sup a[data-tip]:hover::after,sup a[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--panel2);color:var(--ink);box-shadow:var(--sh);border-radius:8px;padding:8px 10px;font:500 13px Figtree,sans-serif;white-space:nowrap;z-index:9}}
+/* bilgisayar: kart solda, çizim kartın sağında kalan alanda; geniş ekranda pay azalır */
+.sahne-wrap{--kart:min(420px,33vw);--sol:clamp(0px,min((5vw + var(--kart))*.68 - max(0px,(100vw - 1440px)*.5),100vw - (100svh - 64px)*1.15),360px)}
+.sahne canvas{left:var(--sol);width:calc(100% - var(--sol))}
+.sahne::before{content:'';position:absolute;top:0;bottom:0;left:var(--sol);width:min(180px,var(--sol));z-index:1;pointer-events:none;background:linear-gradient(90deg,#050505,rgba(5,5,5,.6) 45%,transparent)}
+.d-step .adim-kart{width:var(--kart)}
+.hud{width:clamp(250px,27vw,380px)}
 @media(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10){
 /* telefon ve dik tablet: başlık ve ilerleme tek ince şerit, çizim ortada, kart altta sabit */
-.sahne-wrap{background:#050505}
+.sahne-wrap{background:#050505;--sol:0px}
+.sahne::before{display:none}
 .sahne::after{background:linear-gradient(180deg,rgba(5,5,5,.88) 0,rgba(5,5,5,.7) 40px,transparent 84px,transparent 60%,rgba(5,5,5,.75) 82%,#050505 100%)}
 .hud{top:0;left:0;right:0;width:auto;padding:10px 14px 0;gap:9px}
 .hud-l{display:flex;flex-direction:row-reverse;align-items:baseline;justify-content:space-between;gap:12px}
