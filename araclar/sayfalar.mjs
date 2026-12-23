@@ -1,0 +1,72 @@
+// Bütün HTML sayfalarını, site haritasını ve önizleme kartlarının listesini üretir.
+// Kullanım: node araclar/sayfalar.mjs   (metinler assets/app-tr.js ve assets/app-en.js içindedir)
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import vm from 'node:vm';
+const kokDizin=path.resolve(import.meta.dirname,'..');process.chdir(kokDizin);
+const SITE='https://seriferoglu60.github.io/kuran-mucizeleri/';
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const surum=f=>createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0,8);
+const D={
+ tr:{on:'',ad:"Kur'an Mucizeleri",menu:'Ana menü',m:'Mucizeler',h:'Hakkında',tema:'Koyu temaya geç',soru:'Sorular ve itirazlar',tum:'Bütün konular',locale:'tr_TR',
+  acik:"Kur'an'daki 41 konu: ayet, etkileşimli anlatım, kaynaklar ve itirazlar.",hak:'Bu sunum nasıl hazırlandı, hangi kaynaklar kullanıldı?',
+  alt:'Ayetler: Arapça Uthmani metin ve Türkiye Diyanet Vakfı meali (alquran.cloud). Alıntılar verilen kaynak kitaplardan birebir alınmıştır; İngilizce alıntıların Türkçe çevirileri bize aittir. Sayfa numaraları PDF sayfa sırasıdır. Klavyede ← → ile konular arasında geçebilirsiniz.'},
+ en:{on:'en/',ad:"Qur'an Miracles",menu:'Main menu',m:'Miracles',h:'About',tema:'Switch to dark theme',soru:'Questions and objections',tum:'All topics',locale:'en_US',
+  acik:"41 topics from the Qur'an: the verse, an interactive explanation, sources and objections.",hak:'How was this presentation prepared, and which sources were used?',alt:null}};
+function oku(l){const js=fs.readFileSync(`assets/app-${l}.js`,'utf8'),satir=js.split('\n').find(x=>x.startsWith('const S={'));
+ const S=JSON.parse(satir.slice(8).replace(/;\s*$/,'')),x={SURE:{}};
+ for(const m of js.matchAll(/^const SURE=(\{.*?\});/gm))Object.assign(x.SURE,vm.runInNewContext('('+m[1]+')'));
+ for(const m of js.matchAll(/^Object\.assign\(SURE,(\{.*?\})\);/gm))Object.assign(x.SURE,vm.runInNewContext('('+m[1]+')'));
+ const i=js.indexOf('const refOf='),j=js.indexOf("join(' · ')};",i);x.refOf=vm.runInNewContext('const SURE='+JSON.stringify(x.SURE)+';'+js.slice(i,j+13)+'refOf');return {S,...x}}
+const V={css:surum('assets/site.css'),tr:surum('assets/app-tr.js'),en:surum('assets/app-en.js')};
+const altEn=fs.existsSync('en/index.html')?(fs.readFileSync('en/index.html','utf8').match(/<footer class="ft"><div class="wrap"><p>([\s\S]*?)<\/p>/)||[])[1]:'';
+D.en.alt=altEn;
+const kartlar=[];
+function sayfa(l,id,baslik,aciklama,govde){const d=D[l],derin=(id?1:0)+(l==='en'?1:0),r='../'.repeat(derin)||'./',dk=id?'../':'./',u=id?id+'/':'';
+ const adres=x=>SITE+D[x].on+u,kart=SITE+`assets/kart/${l}/${!id||id==='hakkinda'?'ana':id}.jpg`,altHam=l==='en'?d.alt:e(d.alt);
+ const html=`<!DOCTYPE html>
+<html lang="${l}" data-kok="${dk}" data-sayfa="${id}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(baslik)}</title>
+<meta name="description" content="${e(aciklama)}">
+<link rel="canonical" href="${adres(l)}">
+<link rel="alternate" hreflang="tr" href="${adres('tr')}">
+<link rel="alternate" hreflang="en" href="${adres('en')}">
+<link rel="alternate" hreflang="x-default" href="${adres('tr')}">
+<meta property="og:type" content="${id&&id!=='hakkinda'?'article':'website'}">
+<meta property="og:site_name" content="${e(d.ad)}">
+<meta property="og:locale" content="${d.locale}">
+<meta property="og:title" content="${e(baslik)}">
+<meta property="og:description" content="${e(aciklama)}">
+<meta property="og:url" content="${adres(l)}">
+<meta property="og:image" content="${kart}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="${r}assets/site.css?v=${V.css}">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<header class="bar"><div class="wrap"><a class="logo" href="${dk}"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="var(--green)"/><rect x="7" y="7" width="8" height="8" fill="var(--bg)" transform="rotate(45 11 11)"/></svg>${e(d.ad)}</a>
+<nav aria-label="${d.menu}"><a href="${dk}" id="nM">${d.m}</a> <a href="${dk}hakkinda/" id="nH">${d.h}</a></nav><div class="langsw" role="group" aria-label="Dil / Language"><a href="${r}${u}" data-kok="${l==='tr'?'./':'../'}"${l==='tr'?' aria-current="page"':''} lang="tr" hreflang="tr" title="Türkçe">TR</a><a href="${r}en/${u}" data-kok="${l==='tr'?'en/':'./'}"${l==='en'?' aria-current="page"':''} lang="en" hreflang="en" title="English">EN</a></div><button type="button" id="sesG" class="hb" aria-pressed="false"></button><button type="button" id="tema" aria-label="${d.tema}"></button></div></header>
+<main id="app">${govde}</main>
+<footer class="ft"><div class="wrap"><p>${altHam}</p></div></footer>
+<script src="${r}assets/app-${l}.js?v=${V[l]}"></script>
+</body>
+</html>
+`;const f=path.join(d.on,u,'index.html');fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);return adres(l)}
+const adresler=[];
+for(const l of ['tr','en']){const {S,refOf}=oku(l),d=D[l];
+ const liste=on=>`<h2>${d.tum}</h2><ul>${S.sections.map(s=>`<li><a href="${on}${s.id}/">${e(s.baslik)}</a> (${e(refOf(s.hero))})</li>`).join('')}</ul>`;
+ sayfa(l,'',d.ad,d.acik,`<div class="narrow"><h1>${e(d.ad)}</h1><p>${e(d.acik)}</p>${liste('./')}</div>`);kartlar.push({l,id:'ana',baslik:d.ad,ref:'',ar:S.ayet['17:88'].ar,kisa:d.acik});
+ sayfa(l,'hakkinda',`${d.h} | ${d.ad}`,d.hak,`<div class="narrow"><h1>${d.h}</h1><p>${e(d.hak)}</p></div>`);
+ for(const s of S.sections){const ref=refOf(s.hero);
+  const ay=s.hero.map(k=>`<p class="ar" lang="ar" dir="rtl">${e(S.ayet[k].ar)}</p><p>${e(S.ayet[k].tr)}</p>`).join('');
+  sayfa(l,s.id,`${s.baslik} (${ref}) | ${d.ad}`,s.kisa,`<article class="narrow"><h1>${e(s.baslik)}</h1><p>${e(ref)}</p>${ay}<p>${e(s.lead)}</p><h2>${d.soru}</h2>${s.sorular.map(q=>`<h3>${e(q[0])}</h3><p>${e(q[1])}</p>`).join('')}${liste('../')}</article>`);
+  kartlar.push({l,id:s.id,baslik:s.baslik,ref,ar:s.hero.map(k=>S.ayet[k].ar).join(' '),kisa:s.kisa});if(l==='tr')adresler.push(s.id+'/')}}
+const hepsi=['','hakkinda/',...adresler];
+fs.writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${hepsi.flatMap(u=>['tr','en'].map(l=>`<url><loc>${SITE+D[l].on+u}</loc>${['tr','en'].map(x=>`<xhtml:link rel="alternate" hreflang="${x}" href="${SITE+D[x].on+u}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(kartlar)); // kartlar.mjs bu listeyi kullanır
+console.log('sayfa:',hepsi.length*2,'kart:',kartlar.length);
