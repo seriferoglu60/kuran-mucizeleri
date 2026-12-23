@@ -154,7 +154,7 @@ header.bar nav a[aria-current=page]{color:var(--ink);font-weight:600}header.bar 
 .mc h3{font-size:22px;line-height:1.25;margin:0;font-weight:600;transition:color .16s}
 .mc p{color:var(--soft);margin:0;font-size:15.5px;line-height:1.55}
 .mc .ref{margin-top:auto;font-size:13px;color:var(--faint);display:flex;justify-content:space-between;align-items:center}
-.mc .ref b{color:var(--soft);font-weight:500}
+.mc .ref{gap:12px}.mc .ref b{color:var(--soft);font-weight:500;text-align:right}
 .mc .wmc{display:none;position:absolute;right:-6px;bottom:-14px;font-family:'Amiri Quran',serif;font-size:76px;line-height:1;opacity:.05;pointer-events:none}
 .empty{color:var(--soft);text-align:center;padding:40px 0}
 /* konu sayfası */
@@ -327,7 +327,7 @@ details[open]>:not(summary){animation:acIn .32s cubic-bezier(.23,1,.32,1)}@keyfr
 .qz2 button.ok{animation:okp .4s}.qz2 button.no{animation:nos .35s}@keyframes okp{50%{transform:scale(1.03)}}@keyframes nos{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 mark{background-size:0% 100%;background-repeat:no-repeat;transition:background-size .9s .3s cubic-bezier(.77,0,.175,1)}.in mark,.rv.in mark,.verse.in mark{background-size:100% 100%}
 @media(prefers-reduced-motion:reduce){#app.enter,.s-hero *,details[open]>*,.qz2 button{animation:none!important}mark{background-size:100% 100%;transition:none}}
-@media(max-width:430px){header.bar .wrap{gap:8px;padding-inline:12px}header.bar .logo{font-size:15px;gap:7px}header.bar nav{gap:10px}header.bar nav a{font-size:13.5px}#nM{display:none}#sesG,#tema{width:32px;height:32px;flex:none}}.sart-list{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+@media(max-width:430px){header.bar .wrap{gap:8px;padding-inline:12px}header.bar .logo{font-size:15px;gap:7px}header.bar nav{gap:10px}header.bar nav a{font-size:13.5px}#nM{display:none}#sesG,#tema{width:32px;height:32px;flex:none}header.bar .langsw a{min-width:28px;padding:0 5px;letter-spacing:0}header.bar nav a{padding-inline:0}}@media(max-width:375px){header.bar .logo svg{display:none}header.bar .logo{font-size:14px}header.bar .wrap{gap:7px;padding-inline:10px}header.bar .langsw a{min-width:25px;padding:0 3px}header.bar nav a{font-size:13px}}@media(max-width:340px){header.bar .logo{font-size:12.5px}header.bar .wrap{gap:5px;padding-inline:8px}#sesG,#tema{width:28px;height:28px}header.bar nav a{font-size:12px}}.sart-list{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
 .sart-h{margin:34px 0 4px;font-size:22px}
 .sart-i{display:grid;grid-template-columns:44px 1fr;gap:14px;text-align:left;width:100%;border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;opacity:0;transform:translateX(-28px);transition:opacity .5s ease,transform .5s ease,border-color .2s,background .2s}
 .sart-i.on{opacity:1;transform:none}
@@ -499,7 +499,9 @@ const S={"sections": [{"id": "giris", "grup": "Foundations", "baslik": "What is 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const SURE={"2":"Al-Baqarah","10":"Yunus","11":"Hud","15":"Al-Hijr","17":"Al-Isra","21":"Al-Anbiya","23":"Al-Mu'minun","25":"Al-Furqan","27":"An-Naml","29":"Al-Ankabut","30":"Ar-Rum","35":"Fatir","39":"Az-Zumar","51":"Adh-Dhariyat","52":"At-Tur","55":"Ar-Rahman","57":"Al-Hadid"};
-const refOf=ks=>{const [s]=ks[0].split(':');const a=ks.map(k=>k.split(':')[1]);return SURE[s]+' '+s+':'+(a.length>1?a[0]+'-'+a[a.length-1]:a[0])};
+/* Künye: ardışık ayetler tire, aynı suredeki ayrı ayetler virgül, farklı sureler orta nokta ile ayrılır. */
+const refOf=ks=>{const G=[];for(const k of ks){const [s,a]=k.split(':').map(Number),g=G[G.length-1];if(!g||g.s!==s){G.push({s,r:[[a,a]]});continue}const r=g.r[g.r.length-1];if(a===r[1]+1)r[1]=a;else g.r.push([a,a])}
+ return G.map(g=>SURE[g.s]+' '+g.s+':'+g.r.map(([x,y])=>x===y?x:x+'-'+y).join(', ')).join(' · ')};
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const pad=n=>String(n).padStart(2,'0');
 const MARK={korunmusluk:"We will be its guardian","meydan-okuma":"produce a surah the like thereof",genisleme:"We are [its] expander",embriyo:"We covered the bones with flesh",berzah:"Between them is a barrier",rum:"will overcome",firavun:"today We will save you in body"};
@@ -563,9 +565,7 @@ const PAYLAS=()=>`<section class="ch pay"><div class="wrap pay-g"><div><div clas
  <div class="pay-v"><img id="payI" alt=""></div></div></section>`;
 function paylasInit(s,i){
  const cv=document.createElement('canvas'),img=$('payI');if(!img)return;let fmt='p',url='';
- const hr=s.hero,a0=hr[0].split(':'),a1=hr[hr.length-1].split(':');
- const grp=(s.ayetler.find(([l,r])=>r.includes(hr[0]))||[s.ayetler[0]?s.ayetler[0][0]:''])[0]||'';
- const ref=grp.replace(/\s*[\d:\-–]+$/,'')+' '+a0[0]+':'+a0[1]+(a1[1]!==a0[1]?'-'+a1[1]:'');
+ const hr=s.hero,ref=refOf(hr);
  const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),AR=hr.map(r=>S.ayet[r].ar+(hr.length>1?' ('+AD(r.split(':')[1])+')':'')).join(' '),TR=hr.map(r=>S.ayet[r].tr).join(' ');
  const wrap=(c,t,w)=>{const ws=t.split(/\s+/),L=[];let l='';for(const x of ws){const q=l?l+' '+x:x;if(c.measureText(q).width>w&&l){L.push(l);l=x}else l=q}if(l)L.push(l);return L};
  const draw=async()=>{
