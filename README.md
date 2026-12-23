@@ -6,6 +6,7 @@ Etkileşimli sunum: https://seriferoglu60.github.io/kuran-mucizeleri/
 
 - `assets/app-tr.js`, `assets/app-en.js`: metinler ve etkileşimli anlatımlar
 - `assets/site.css`: ortak görünüm
+- `assets/yazi/`: yazı tipleri (dışarıdan yüklenmez)
 - `assets/kart/`: paylaşım önizleme görselleri
 - `araclar/`: sayfaları ve görselleri üreten betikler
 
@@ -17,6 +18,10 @@ Bir konunun başlığı, ayeti ya da özeti değiştiyse önizleme görselleri d
 
     node araclar/sayfalar.mjs kartlar.json
     node araclar/kartlar.mjs kartlar.json
+
+## Güvenlik
+
+Her sayfadaki içerik güvenlik kuralı (`araclar/sayfalar.mjs` içindeki `CSP`) yalnızca sitenin kendi dosyalarına ve everyayah.com seslerine izin verir. Yeni bir dış kaynak eklenirse önce oraya yazılmalıdır, yoksa tarayıcı engeller.
 
 ## Metin kuralı
 

@@ -16,7 +16,10 @@ function oku(l){const js=fs.readFileSync(`assets/app-${l}.js`,'utf8'),satir=js.s
  for(const m of js.matchAll(/^const SURE=(\{.*?\});/gm))Object.assign(x.SURE,vm.runInNewContext('('+m[1]+')'));
  for(const m of js.matchAll(/^Object\.assign\(SURE,(\{.*?\})\);/gm))Object.assign(x.SURE,vm.runInNewContext('('+m[1]+')'));
  const i=js.indexOf('const refOf='),j=js.indexOf("join(' · ')};",i);x.refOf=vm.runInNewContext('const SURE='+JSON.stringify(x.SURE)+';'+js.slice(i,j+13)+'refOf');return {S,...x}}
-const V={css:surum('assets/site.css'),tr:surum('assets/app-tr.js'),en:surum('assets/app-en.js')};
+// İçerik güvenlik kuralı: yalnızca sitenin kendi dosyaları çalışır. Tek dış kaynak, tilavet sesleri (everyayah.com).
+// GitHub Pages başlık (header) ayarına izin vermediği için <meta> ile verilir.
+const CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src https://everyayah.com; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const V={yazi:surum('assets/yazi/yazi.css'),css:surum('assets/site.css'),tr:surum('assets/app-tr.js'),en:surum('assets/app-en.js')};
 const altEn=fs.existsSync('en/index.html')?(fs.readFileSync('en/index.html','utf8').match(/<footer class="ft"><div class="wrap"><p>([\s\S]*?)<\/p>/)||[])[1]:'';
 D.en.alt=altEn;
 const kartlar=[];
@@ -26,6 +29,7 @@ function sayfa(l,id,baslik,aciklama,govde){const d=D[l],derin=(id?1:0)+(l==='en'
 <html lang="${l}" data-kok="${dk}" data-sayfa="${id}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(baslik)}</title>
 <meta name="description" content="${e(aciklama)}">
@@ -43,8 +47,7 @@ function sayfa(l,id,baslik,aciklama,govde){const d=D[l],derin=(id?1:0)+(l==='en'
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="${r}assets/yazi/yazi.css?v=${V.yazi}">
 <link rel="stylesheet" href="${r}assets/site.css?v=${V.css}">
 </head>
 <body>

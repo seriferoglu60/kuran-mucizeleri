@@ -17,7 +17,7 @@ const KOK=new URL(document.documentElement.dataset.kok||'./',location.href).href
 const yol=id=>YEREL?'#'+(id||'ana'):KOK+(id?id+'/':'');
 const ESKI={nas:'meydan-okuma',belagat:'meydan-okuma',ana:''},gecerli=id=>id===''||id==='hakkinda'||S.sections.some(s=>s.id===id);
 let simdi=document.documentElement.dataset.sayfa||'';
-const hashId=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return null;const id=h in ESKI?ESKI[h]:h;return gecerli(id)?id:null};
+const hashId=()=>{let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return null}if(!h)return null;const id=h in ESKI?ESKI[h]:h;return gecerli(id)?id:null};
 const git=id=>{if(id===simdi){scrollTo({top:0,behavior:'smooth'});return}if(YEREL){location.hash=id||'ana';return}history.pushState(null,'',yol(id));simdi=id;SFX.whoosh();route()};
 function kimlik(){const s=S.sections.find(x=>x.id===simdi);document.title=s?s.baslik+' ('+refOf(s.hero)+') | '+SITE.ad:simdi==='hakkinda'?SITE.hakkinda+' | '+SITE.ad:SITE.ad;
  const c=document.querySelector('link[rel=canonical]');if(c&&!YEREL)c.href=yol(simdi);
