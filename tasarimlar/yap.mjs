@@ -10,15 +10,28 @@ const temelYazi=oku('assets/yazi/yazi.css').replace(/url\(([^)]+)\)/g,(_,f)=>`ur
 const yazi=(ad,dosya,agirlik,stil='normal')=>['latin','latin-ext'].map(k=>`@font-face{font-family:'${ad}';font-style:${stil};font-weight:${agirlik};font-display:swap;src:url(data:font/woff2;base64,${b64(`tasarimlar/yazi/${dosya.replace('*',k)}.woff2`)}) format('woff2');unicode-range:${k==='latin'?LATIN:EXT}}`).join('\n');
 const T=[
  {ad:'1-hasiye',baslik:'Haşiye',yazi:()=>yazi('Gentium Book Plus','gentium-book-plus-*-400-normal','400')+yazi('Gentium Book Plus','gentium-book-plus-*-700-normal','700')+yazi('Gentium Book Plus','gentium-book-plus-*-400-italic','400','italic')},
- {ad:'2-hikaye',baslik:'Hikâye',yazi:()=>yazi('Bricolage Grotesque','bricolage-grotesque-*-wght-normal','200 800')},
+ {ad:'2-kartlar',baslik:'Kartlar',yazi:()=>yazi('Bricolage Grotesque','bricolage-grotesque-*-wght-normal','200 800')},
  {ad:'3-gokten-yere',resim:true,baslik:'Gökten yere',yazi:()=>yazi('Familjen Grotesk','familjen-grotesk-*-wght-normal','400 700')},
- {ad:'4-soru-defteri',baslik:'Soru defteri',yazi:()=>yazi('Schibsted Grotesk','schibsted-grotesk-*-wght-normal','400 900')}];
+ {ad:'4-soru-defteri',baslik:'Soru defteri',yazi:()=>yazi('Schibsted Grotesk','schibsted-grotesk-*-wght-normal','400 900')},
+ {ad:'5-bilesim',resim:true,baslik:'Bileşim',yazi:()=>''}];
 // konu küçük resimleri: node tasarimlar/kucuk-resim.mjs üretir, sahnelerin kendi çizimidir
 const KR=fs.existsSync(path.join(kok,'tasarimlar/kucuk-resim.json'))?oku('tasarimlar/kucuk-resim.json'):'{}';
+const ALT=oku('index.html').match(/<footer class="ft">[\s\S]*?<\/footer>/)[0]; // metin kaynakları notu, ana siteden aynen
 let app=oku('assets/app-tr.js');
 app=degis(app,"YEREL=location.protocol==='file:'","YEREL=true");
 app=degis(app,"const KMQ=matchMedia('(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10)');","const KMQ={matches:true,addEventListener(){},removeEventListener(){}}; // tasarımlarda sahneler her ekranda dokunarak ilerler\n");
 app=degis(app,"if(KMQ.matches){const k=8;","if(this.canvas.height>this.canvas.width){const k=8;");
+// çift tıklayınca açılan dosyada adres boşsa ana sayfa demektir (yoksa Geri tuşu konuda takılı kalıyor)
+app=degis(app,"if(!h)return null;const id=","if(!h)return '';const id=");
+// adım gezgininin pencere dinleyicisi konu değişince de kalksın (ana sitede de var olan bellek sızıntısı)
+app=degis(app,"const N=yazi.length,ac=new AbortController(),","const N=yazi.length,ac=new AbortController();cleanup.push(()=>ac.abort());const ");
+// sahnelerin zemini hep siyah: açık temanın koyu vurgu rengi yerine --sh-green kullanılsın
+app=degis(app,"css:n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()","css:n=>{const c=getComputedStyle(document.documentElement);return (c.getPropertyValue('--sh'+n.slice(1))||c.getPropertyValue(n)).trim()}");
+// kapak kartının arkasındaki sahnede tuval yazıları gizlenebilsin
+app=app.replaceAll("ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--green')","ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')");
+app=degis(app,"x.fillText=function(s,px,py,mw){const m=","x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=");
+// demir sayfasının anlatısı metni değişmeden alınabilsin (O.demirAnlati)
+app=degis(app,"function demirPage(s,i){","function demirPage(s,i,$=id=>document.getElementById(id)){");
 app=degis(app,'if(!gor()){','if(!gor()||!cv.width||!cv.height){').replaceAll('if(!gor()){','if(!gor()||!cv.width||!cv.height){'); // gizli bölümdeki tuval beklesin
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');
 const ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
@@ -34,9 +47,11 @@ for(const t of T){const d='tasarimlar/'+t.ad+'/';if(!fs.existsSync(path.join(kok
 <style>${temelYazi}\n${t.yazi()}\n${siteCss}\n${ortakCss}\n${oku(d+'tasarim.css')}</style>
 </head>
 <body>
+<a class="atla" href="#app">İçeriğe geç</a>
 <div id="prog" aria-hidden="true"></div>
 ${oku(d+'ust.html')}
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
+${ALT}
 <script>${js}</script>
 </body>
 </html>

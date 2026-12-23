@@ -1,6 +1,7 @@
 /* ================= ALTERNATİF TASARIMLAR · ORTAK PARÇALAR =================
    Buradaki işlevler sitenin kendi verisini (S, SAHNE_METIN, GAP, MARK) olduğu gibi yerleştirir. Metin eklenmez, değiştirilmez. */
 MARK.demir=MARK.demir||'Biz demiri de indirdik'; // ana sitedeki demir sayfasının vurgusu
+delete KRESIM.tebbet;delete KRESIM.kevser; // bu sahnelerdeki ışık Peygamber'i temsil eder; küçük resimde etiketi görünmediği için yerine ayetin ilk kelimesi durur
 const O=(()=>{
  const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  const ar=s=>s.hero.map(k=>esc(S.ayet[k].ar)).join(' ۝ ');
@@ -10,9 +11,16 @@ const O=(()=>{
  const alinti=id=>{const q=S.quotes[id];if(!q)return '';const warn=!!q.kisi&&q.aktarim,en=q.dil==='en';
   return `<blockquote class="pq">${warn?'<span class="tag">Kitaplarda aktarılan, ilk kaynağı verilmemiş</span>':''}<p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc((/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin)}”</p>${q.ceviri?`<p class="cev">Çeviri: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, s. ${esc(q.sayfa)}</span></blockquote>`};
  const hadis=s=>s.hadis?S.hadis.map(h=>`<blockquote class="pq"><span class="tag h">Hadis · kaynağın verdiği referansla</span><p class="t en" lang="en">“${esc(h.metin)}”</p><p class="cev">Çeviri: ${esc(h.ceviri)}</p><span class="who">${esc(h.ref)}</span></blockquote>`):[];
- const DEMIR_EK=['fey-yeraltindan','hic-inzal','fey-hemoglobin','demir-olmadan-karbon-yasam']; // demir sayfasının anlatı içinde geçen alıntıları
- const alintilar=s=>[...s.alintilar,...(s.mod==='demir'?DEMIR_EK:[])].map(alinti).concat(hadis(s)).filter(Boolean);
- const digerAyetler=s=>s.ayetler.map(([t,ks])=>`<details><summary>${esc(t)}</summary><p class="ar" lang="ar" dir="rtl">${ks.map(k=>esc(S.ayet[k].ar)).join(' ۝ ')}</p><p class="tr">${ks.map(k=>(ks.length>1?'<b>'+k.split(':')[1]+'.</b> ':'')+esc(S.ayet[k].tr)).join(' ')}</p></details>`).join('')+(s.ayetNot?`<p class="vnote">${esc(s.ayetNot)}</p>`:'');
+ // demir sayfasının elle yazılmış anlatısı: ana sitedeki kartlar olduğu gibi okunur [Bugün, Kelime, Kanımızdaki demir, sıcaklık]
+ const asilDemir=demirPage;let DA=null;
+ const demirAnlati=()=>{if(DA)return DA;let h='';const kap={set innerHTML(v){h=v;throw kap}};try{asilDemir(S.sections.find(s=>s.id==='demir'),0,()=>kap)}catch(e){if(e!==kap)throw e}
+  const t=document.createElement('template');t.innerHTML=h;const g=t.content.querySelector('#gapN');g.textContent=(+g.dataset.to).toLocaleString('tr-TR');g.removeAttribute('id');t.content.querySelector('.zc .arc').remove();
+  DA=[...t.content.querySelectorAll('.hik .adim-kart')].map(e=>e.innerHTML);DA.push(t.content.querySelector('.zc').innerHTML);DA.soru=t.content.querySelector('.meydan p').textContent;return DA};
+ const alintilar=s=>s.alintilar.map(alinti).concat(hadis(s)).filter(Boolean);
+ // başlıktaki ayetten fazlası (öncesi, sonrası, notu) varsa gösterilmeli
+ const ayetVar=s=>!!s.ayetNot||s.ayetler.some(([,ks])=>ks.some(k=>!s.hero.includes(k)));
+ const META='Arapça: Uthmani metin. Meal: Türkiye Diyanet Vakfı. İkisi de alquran.cloud üzerinden alındı.';
+ const digerAyetler=s=>s.ayetler.map(([t,ks])=>`<details><summary>${esc(t)}</summary><p class="ar" lang="ar" dir="rtl">${ks.map(k=>esc(S.ayet[k].ar)).join(' ۝ ')}</p><p class="tr">${ks.map(k=>(ks.length>1?'<b>'+k.split(':')[1]+'.</b> ':'')+esc(S.ayet[k].tr)).join(' ')}</p></details>`).join('')+(s.ayetNot?`<p class="vnote">${esc(s.ayetNot)}</p>`:'')+`<p class="vnote">${META}</p>`;
  const sorular=(s,acik)=>s.sorular.map(([q,a],j)=>`<details${acik===true||acik===j?' open':''} data-j="${j}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
  const kaynakca=s=>`<ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol>`;
  const zaman=s=>{const g=GAP[s.id];if(!g)return '';return `<div class="zm"><div class="zm-b"><b>${g.text?esc(g.text):(g.count??(g.to-g.from)).toLocaleString('tr-TR')}</b> <span>${esc(g.unit)}</span></div>
@@ -33,8 +41,23 @@ const O=(()=>{
  const mod=s=>modVar(s)?'<div class="modwrap" id="mod"></div>':'';
  const modAc=s=>{if(modVar(s))MODS[s.mod]($('mod'),s)};
  // sağ/sol ok: sahne görünüyorsa adım değiştirir (yakala false dönerse sitenin konu geçişi çalışır)
- const tuslar=yakala=>{const f=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest&&e.target.closest('input,textarea,select'))return;if(yakala(e)){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',f,true);cleanup.push(()=>removeEventListener('keydown',f,true))};
+ const tuslar=yakala=>{const f=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest&&e.target.closest('input,textarea,select'))return;const r=yakala(e);if(r==='dur'){e.stopImmediatePropagation();return}if(r){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',f,true);cleanup.push(()=>removeEventListener('keydown',f,true))};
  const sahneTus=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return false;const y=document.querySelector('.dz-yuz,.rs-map');if(!y)return false;const r=y.getBoundingClientRect();if(!r.height||r.bottom<innerHeight*.25||r.top>innerHeight*.75)return false;
   const b=document.querySelector(e.key==='ArrowRight'?'.dz-i':'.dz-g');if(!b||b.textContent==='Okumaya devam')return true;b.click();return true};
- return {AR,ar,meal,parca,alinti,alintilar,digerAyetler,sorular,kaynakca,zaman,metin,sahneVar,sahne,sahneAc,modVar,modBaslik,mod,modAc,tuslar,sahneTus}
+ // arama: "yildiz" yazan da "yıldız"ı bulsun
+ const duz=x=>x.toLocaleLowerCase('tr').replace(/[ıçğöşüâîû]/g,c=>'icgosuaiu'['ıçğöşüâîû'.indexOf(c)]).replace(/['’‘]/g,'');
+ // uzun ayet kutusuna sığana kadar küçülür; sığmazsa kutu kayar ve altta gölge kalır
+ const sigdir=(kutu,parca,enaz)=>{if(!kutu.clientHeight)return;parca.forEach(([e])=>{e.style.fontSize=''});let i=0;while(kutu.scrollHeight>kutu.clientHeight+1&&i++<24){let d=0;for(const [e,k] of parca){const f=parseFloat(getComputedStyle(e).fontSize);if(f>k){e.style.fontSize=Math.max(k,f*.95)+'px';d=1}}if(!d)break}kutu.classList.toggle('tasar',kutu.scrollHeight>kutu.clientHeight+4)};
+ // bütün konular penceresi (tasarım 2 ve 3): grup = [{ad, konular}]
+ const listeHtml=gr=>`<dialog class="tk" id="liste" aria-label="Bütün konular"><div class="li-u"><label><span class="vh">Ara</span><input type="search" id="lq" placeholder="Konu, sure ya da ayet ara" autocomplete="off"></label><button type="button" id="liK">Kapat</button></div><p class="li-0" hidden>Bu aramayla eşleşen bir konu yok.</p><div class="li-g">${gr.map(g=>`<section><h2>${esc(g.ad)}</h2>${g.konular.map(s=>`<a href="${yol(s.id)}" data-t="${esc(duz(s.baslik+' '+s.kisa+' '+refOf(s.hero)))}"><b>${esc(s.baslik)}</b><span>${esc(refOf(s.hero))}</span></a>`).join('')}</section>`).join('')}</div></dialog>`;
+ const listeKur=gr=>{const eski=$('liste');if(eski)eski.remove();$('app').insertAdjacentHTML('beforeend',listeHtml(gr));const d=$('liste'),q=$('lq');
+  const sur=()=>{const t=duz(q.value.trim());let N=0;d.querySelectorAll('section').forEach(x=>{let n=0;x.querySelectorAll('a').forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t);if(!a.hidden)n++});x.hidden=!n;N+=n});d.querySelector('.li-0').hidden=N>0};
+  $('tumu').onclick=()=>{q.value='';sur();d.showModal();if(matchMedia('(pointer:fine)').matches)q.focus()};$('liK').onclick=()=>d.close();q.addEventListener('input',sur);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a'))d.close()})};
+ return {META,duz,sigdir,listeKur,ayetVar,demirAnlati,AR,ar,meal,parca,alinti,alintilar,digerAyetler,sorular,kaynakca,zaman,metin,sahneVar,sahne,sahneAc,modVar,modBaslik,mod,modAc,tuslar,sahneTus}
 })();
+
+// yeni sayfa açılınca klavye ve ekran okuyucu başlıktan başlasın
+{const r=route;let ilk=true;route=function(){r();const h=document.querySelector('#app h1');if(h){h.tabIndex=-1;if(!ilk)h.focus({preventScroll:true})}ilk=false}}
+document.querySelector('.atla').addEventListener('click',e=>{e.preventDefault();$('app').focus()});
+// tasarımlarda "Dikkatli bakış" etiketi yok, bölümün başlığı var
+{const a=about;about=function(){a();const w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace('“Dikkatli bakış”','“Sorular ve itirazlar”')}}
