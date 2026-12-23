@@ -410,6 +410,7 @@ mark{background-size:0% 100%;background-repeat:no-repeat;transition:background-s
 .rs-c text{paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}
 .rs-c .a{font:600 12.5px Figtree,sans-serif;fill:var(--lab)}.rs-c .b{font:500 10px Figtree,sans-serif;fill:var(--lab2)}
 .rs-c .dot{fill:var(--lab);stroke:var(--halo);stroke-width:1.5}.rs-c.cap .dot{fill:var(--rumS)}.rs-c[data-c=Ktesifon] .dot{fill:var(--per)}
+.rs-c.gizli text,.rs-rl.gizli text{visibility:hidden}
 .rs-c .ring{fill:none;stroke:var(--per);stroke-width:2.2;opacity:0}
 .rs-c.pu .a{font-size:14px;font-weight:700}.rs-c.pu .dot{fill:var(--per)}
 .rs-c.pu .ring{animation:rsR 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -425,6 +426,8 @@ mark{background-size:0% 100%;background-repeat:no-repeat;transition:background-s
 .rs-cells li:nth-child(n+3):nth-child(-n+9){border-color:color-mix(in srgb,#2fa36b 55%,var(--line))}
 .rs-sz.bon .rs-cells li.bh{background:color-mix(in srgb,var(--per) 30%,var(--panel));color:var(--ink);border-color:var(--per)}
 .rs-cells li.in{background:var(--rum);color:#0b0d1a;border-color:var(--rumS);transform:translateY(-2px)}
+/* 3-9 yılı aşan yıllar dolu değil kesik çerçeveli görünür */
+.rs-cells li.in.as{background:transparent;color:var(--ink);border:1.5px dashed var(--rumS)}
 .rs-cl{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:4px;font-size:11px;color:var(--faint)}
 .rs-cl span{text-align:center;border-top:2px solid var(--line);padding-top:2px}.rs-cl .w{border-color:#2fa36b;color:#3dbb7d}
 .rs-btag{position:absolute;top:-1px;left:calc(2/13*100% + 2px);font-size:10.5px;color:var(--per);font-weight:600;opacity:0;transition:opacity .5s}.rs-sz.bon .rs-btag{opacity:1}
