@@ -1,0 +1,111 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet hangi sahnenin içinde duruyor?",
+   "paragraflar": [
+    {
+     "m": "Ayetten hemen önce Sûr'a üfürülmesi anlatılır. Göklerde ve yerde bulunanların dehşete kapılacağı söylenir:",
+     "k": [],
+     "ayet": "27:87",
+     "parca": "Sur'a üfürüldüğü gün"
+    },
+    {
+     "m": "Ardından söz dağlara gelir. Bakan kişi onları yerinde durur sanır, ama onlar bulutlar gibi yürümektedir. Ayet bunu Allah'ın sanatı diye niteler.",
+     "k": []
+    },
+    {
+     "m": "Bu yüzden asıl soru zamanla ilgilidir: Dağların yürümesi kıyamette olacak bir şey mi, yoksa bugün de süren bir hareket mi?",
+     "k": []
+    }
+   ]
+  },
+  {
+   "baslik": "Müfessirler ne diyor?",
+   "paragraflar": [
+    {
+     "m": "Diyanet'in Kur'an Yolu tefsiri iki görüş aktarır. Birincisine göre ayet, dünyanın güneş etrafındaki dönüşüne işaret eder. Dağlar dünyayla birlikte yol alır, biz ise bunu fark etmeyiz. Tefsir bu görüş için Celal Kırca'ya gönderme yapar.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "İkinci görüşe göre ayet kıyameti anlatır: Sûr'a üflendikten sonra dağlar yerlerinden sökülüp yok edilir. Tefsirin öne çıkardığı görüş budur. İbn Âşûr'a ve kıyamette yeryüzünün ve dağların hâlini anlatan başka ayetlere (İbrâhîm 48, Kehf 47, Tâhâ 105-107, Kâria 5) gönderir. Sonraki ayetlerin de bu okumayı desteklediğini söyler.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Ayetin sonundaki “Allah'ın sanatı” sözü ise evrendeki her şeyin O'nun ilmi ve kudretiyle düzenlendiği şeklinde açıklanır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Dağlar bugün gerçekten hareket ediyor mu?",
+   "paragraflar": [
+    {
+     "m": "Evet. Yerkabuğu levhalardan oluşur ve dağlar bu levhaların üstünde taşınır. ABD Jeoloji Araştırmaları Kurumu, levhaların kabaca tırnaklarımızın uzama hızıyla ilerlediğini söyler. Her levhanın hızı ve yönü farklıdır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bu, gözle görülemeyecek kadar yavaş bir harekettir. Dağa bakan birinin onu yerinde durur sanması bu yüzden doğaldır.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bu kadar yavaş bir hareket nasıl ölçülüyor?",
+   "paragraflar": [
+    {
+     "m": "Bugün uydularla. GPS ölçümleri yerkabuğunun hareketini yılda bir milimetreden küçük farklarla yakalayabilir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Geçmişteki hız ise okyanus tabanından okunur. Dünya'nın manyetik alanı zaman zaman yön değiştirmiştir ve deniz tabanındaki kayalar bunun izini saklar. Bir dönemin ne kadar sürdüğü bilinince, levhanın o sürede ortalama ne hızla ilerlediği hesaplanır.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: Dağlar, üzerinde durdukları levhalarla birlikte yavaşça yer değiştirir. Bu ölçülmüş bir bilgidir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: Ayetin bu hareketi anlattığı. Kur'an Yolu tefsirinin aktardığı bilimsel yorum levhalarla değil, dünyanın güneş etrafındaki dönüşüyle ilgilidir. Tefsirin kendisi de kıyamet okumasını öne çıkarır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Ayetin sözleri okuru levha hareketini düşünmeye götürebilir. Yine de ayetin bağlamı ve tefsirin tercihi bilinmeden kurulan bir bağ eksik kalır.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Kur'an Yolu Tefsiri, Neml 88 (Diyanet İşleri Başkanlığı)",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Neml-suresi/3247/88-ayet-tefsiri"
+  },
+  {
+   "ad": "USGS, Levhalar ne kadar hızlı hareket eder? (İngilizce)",
+   "url": "https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move"
+  }
+ ]
+}

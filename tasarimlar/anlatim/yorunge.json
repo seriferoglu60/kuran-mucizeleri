@@ -1,0 +1,138 @@
+{
+ "bolumler": [
+  {
+   "baslik": "“Felek” ne demektir?",
+   "paragraflar": [
+    {
+     "m": "Kelimenin kökeni çok eskidir. TDV İslâm Ansiklopedisi onu Akkadcada iğ ağırşağı, yani ip eğirirken dönen yuvarlak parça anlamındaki bir kelimeye bağlar. Kelime zamanla yıldızların döndüğü yer için kullanılmıştır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu iki ayette felek, gök cisimlerinin üzerinde hareket ettiği yolu anlatır. Aynı kökten gelen “fülk” ise gemi demektir. Bu da ayetteki yüzme benzetmesini akla getirir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Eski müfessirler bunu nasıl anladı?",
+   "paragraflar": [
+    {
+     "m": "İbn Kesîr, yüzmeyi göklerdeki yörüngelerde dönmek diye açıklar. İbn Abbas ve ilk nesillerden başkalarının yörüngeyi dönen bir çıkrığa benzettiğini aktarır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Feleğin ne olduğu ise tartışılmıştır. Dahhâk'a göre felek bir cisim değildir, gezegenlerin döndüğü yerdir. Çoğunluk ise onu gezegenleri taşıyan, saydam ve dönen bir cisim saymıştır. Fahreddin er-Râzî, Arapçada dönen her şeye felek dendiğini belirtir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Güneş nereye akıyor?",
+   "paragraflar": [
+    {
+     "m": "Yâsîn 38'deki “belirlenen yer” için İbn Kesîr iki açıklama verir. Birincisi bir yerdir: Arş'ın altı. İkincisi bir zamandır: Güneş'in kıyamette dolacak olan süresi.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "İbn Mes'ûd ve İbn Abbas'tan farklı bir okuyuş da aktarılır. O okuyuşa göre Güneş'in duracağı bir yer yoktur; kıyamete kadar durmadan hareket eder.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Süre anlamı, Zümer suresindeki şu ifadeyle de yan yana okunabilir:",
+     "k": [],
+     "ayet": "39:5",
+     "parca": "Her biri belli bir süreye kadar akıp gider."
+    }
+   ]
+  },
+  {
+   "baslik": "O çağda gökyüzü nasıl düşünülüyordu?",
+   "paragraflar": [
+    {
+     "m": "Batlamyus'a dayanan eski astronomide Dünya ortada hareketsiz dururdu. Çevresinde iç içe dokuz küre vardı. Ay, Merkür, Venüs, Güneş, Mars, Jüpiter ve Satürn'ün her birinin kendi küresi bulunurdu.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Yani Güneş'in ve Ay'ın döndüğü fikri biliniyordu. Gökte her gün görülen hareket de bunu düşündürür. Ayetin farkı ayrıntılı bir model kurmamasıdır: küre sayısı vermez, neyin çevresinde dönüldüğünü söylemez.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bugün ne biliyoruz?",
+   "paragraflar": [
+    {
+     "m": "Güneş, gezegenleriyle birlikte Samanyolu'nun merkezi çevresinde dolanır. Ortalama hızı saatte 720.000 kilometredir. Bir tur yaklaşık 230 milyon yıl sürer.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Güneş aynı zamanda kendi ekseni etrafında döner. Katı olmadığı için her yeri aynı hızla dönmez: ekvatorunda bir dönüş yaklaşık 25, kutuplarında 36 Dünya günüdür.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Türkçe kaynaklardan birinin Vega yönündeki hareket için yazdığı saatte 720.000 kilometre, NASA'nın galaksi çevresindeki dolanım için verdiği hızla aynıdır.",
+     "k": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: Ayetler Güneş'in ve Ay'ın hareket ettiğini, her birinin kendi yolunda yüzdüğünü söyler. Bugünkü astronomiye göre de ikisi gerçekten hareket hâlindedir.",
+     "k": [
+      2,
+      3
+     ]
+    },
+    {
+     "m": "Yorum olan: Bu hareketin Güneş'in galaksi çevresindeki yolculuğu olduğu. Ayet galaksiden, hızdan ya da merkezden söz etmez. Eski müfessirler de aynı sözleri kendi çağlarının gök bilgisiyle anlamıştır.",
+     "k": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "TDV İslâm Ansiklopedisi, “Felek” (İlhan Kutluer), c. 12, s. 303-306",
+   "url": "https://islamansiklopedisi.org.tr/felek"
+  },
+  {
+   "ad": "İbn Kesîr tefsirinin muhtasarı, Yâsîn 36:38-40 (quran.com, İngilizce)",
+   "url": "https://quran.com/tr/yasin/38/tafsirs/en-tafisr-ibn-kathir"
+  },
+  {
+   "ad": "NASA, Güneş hakkında bilgiler (İngilizce)",
+   "url": "https://science.nasa.gov/sun/facts"
+  },
+  {
+   "ad": "Kur'an'ın Bilimsel Mucizeleri, s. 17"
+  }
+ ]
+}

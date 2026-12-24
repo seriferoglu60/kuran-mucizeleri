@@ -1,0 +1,36 @@
+{
+ "id": "hiyeroglif",
+ "bolumler": [
+  {"baslik": "Ayet neyi anlatıyor?", "paragraflar": [
+   {"m": "Duhân suresi, Firavun'un kavminin geride bıraktığı bahçeleri ve konakları tek tek sayar. Ardından bu görkemin arkasından kimsenin yas tutmadığını söyler:", "k": [], "ayet": "44:29", "parca": "Gök ve yer onların ardından ağlamadı"},
+   {"m": "İbn Kesîr bunu iyi amelle açıklar. Bu insanların göğe yükselen salih bir ameli de yeryüzünde Allah'a kulluk ettikleri bir yer de yoktu. Bu yüzden yoklukları ne gökte ne yerde hissedildi. Bu açıklama Mısır metinlerine hiç başvurmaz.", "k": [1]}
+  ]},
+  {"baslik": "Mısır'da gök gerçekten ağlar mıydı?", "paragraflar": [
+   {"m": "Evet, bu söz Mısır'ın dinî dilinde vardı. İsis ve Neftis Şarkıları'nda iki tanrıça Osiris'e gök ile yerin onun için ağladığını söyler. Şarkılar Abidos'taki Osiris tapınağında, bir bayramda okunurdu.", "k": [2]},
+   {"m": "Benzer bir söz çok daha eski Piramit Metinleri'nde de bulunur. 553 numaralı metin krala şöyle seslenir: “Gök senin için ağlar; yer senin için titrer.” Bu metinlerin ilk örnekleri, MÖ 2686-2181 arasına konan Eski Krallık'ın son döneminde, Unas'ın piramidine yazılmıştır.", "k": [3, 4]},
+   {"m": "Bu ikinci örnek önemlidir. Sözün Osiris şarkılarıyla sınırlı kalmadığını, ölen kral için de kullanıldığını gösterir. Ayetin kral Firavun'dan söz etmesi, benzerliği daha da dikkat çekici kılar.", "k": [2, 3]}
+  ]},
+  {"baslik": "Bu metni kim okuyabilirdi?", "paragraflar": [
+   {"m": "Şarkıların bulunduğu papirüs British Museum'dadır. Teb'de bulunmuştur; sonundaki kayıt MÖ 305 yılını verir. Yazısı, hiyeroglifin elle yazılan biçimi olan hiyeratiktir.", "k": [2, 5]},
+   {"m": "Bilinen son hiyeroglif yazıt MS 394 tarihlidir ve Philae Tapınağı'ndadır. Kur'an ise 7. yüzyılın başında indi. Arada iki yüzyıldan uzun bir süre vardır.", "k": [6]},
+   {"m": "Yazının okunamaması, içindeki her sözün unutulduğu anlamına gelmez. Bir ifade ağızdan ağıza da yaşayabilir. Böyle bir aktarımı gösteren bir belgeye bu çalışmada rastlamadık; ama yazının unutulması tek başına bu ihtimali kapatmaz.", "k": []}
+  ]},
+  {"baslik": "Kesin bir cevap mı, ortak bir söyleyiş mi?", "paragraflar": [
+   {"m": "Meriç'e göre ayet bu Mısır metnine doğrudan cevap verir. Bunun lehine olan şey, iki tarafta da gök ile yerin birlikte anılması ve konunun Firavun olmasıdır.", "k": [2, 7]},
+   {"m": "Öte yandan doğanın yas tutması, kolay anlaşılan bir mecazdır. Müfessirler ayeti Mısır ağıtlarını bilmeden de açıklayabilmiştir. Kur'an bir metne cevap verdiğini de söylemez.", "k": [1]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: Mısır metinlerinde göğün ve yerin ölen için yas tuttuğu söylenir. Kur'an da Firavun'un kavmi için bunun tersini söyler. Hiyeroglif yazı, Kur'an'ın inişinden önce kullanımdan kalkmıştı.", "k": [2, 3, 6]},
+   {"m": "Yorum olan: ayetin bu metinlere bilerek verilmiş bir cevap olduğu. Benzerlik gerçektir ve düşündürücüdür, fakat tek başına aradaki bağı göstermez.", "k": [1, 7]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Duhân 44:29 (quran.com, İngilizce)", "url": "https://quran.com/tr/%E7%83%9F%E9%9B%BE/29/tafsirs"},
+  {"ad": "İsis ve Neftis Şarkıları, Faulkner çevirisi (attalus.org, İngilizce)", "url": "https://attalus.org/egypt/isis_nephthys.html"},
+  {"ad": "Piramit Metinleri, 553. metin, 1365c, Mercer çevirisi (İngilizce)", "url": "https://sacred-texts.com/egy/pyt/pyt33.htm"},
+  {"ad": "University College London, Digital Egypt: Piramit Metinleri (İngilizce)", "url": "https://www.ucl.ac.uk/museums-static/digitalegypt//literature/religious/pyramid.html"},
+  {"ad": "British Museum, Bremner-Rhind Papirüsü, EA10188,13 (İngilizce)", "url": "https://www.britishmuseum.org/collection/object/Y_EA10188-13"},
+  {"ad": "University of Memphis, Philae Tapınağı ve son hiyeroglif yazıt (İngilizce)", "url": "https://www.memphis.edu/egypt/resources/colortour/philae2.php"},
+  {"ad": "Meriç, Peygamberliğin İspatı, s. 141"}
+ ]
+}

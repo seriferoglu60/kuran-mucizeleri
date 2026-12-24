@@ -1,6 +1,7 @@
 /* ================= 3 · GÖKTEN YERE =================
-   41 konu bir liste değil, tek bir iniş: uzaydan atmosfere, yeryüzünden denize, yerin altından geçmişin katmanlarına ve temele. */
+   41 konu bir liste değil, tek bir iniş. Önce temel (mucize nedir, nasıl tartılır), sonra uzaydan atmosfere, yeryüzünden denize, yerin altından geçmişin katmanlarına. */
 const KAT=[
+ {ad:'Temeller',pal:'gece',ids:['giris','korunmusluk','meydan-okuma','sayisal'],r:{bg:'#121314',pn:'#1E2022',p2:'#2B2E31',ink:'#F2F3F3',so:'#BABFC2',fa:'#8F9599',ac:'#E8D9A8',on:'#1C1700',vz:'#2C2A20'}},
  {ad:'Uzay',pal:'gece',ids:['genisleme','ayrilma','zaman','gul','pulsar','yorunge','yuvarlak','uclar'],r:{bg:'#070A18',pn:'#10152B',p2:'#1B2240',ink:'#F1F3FB',so:'#B5BDD6',fa:'#8790AE',ac:'#FFC46B',on:'#201300',vz:'#2B2414'}},
  {ad:'Atmosfer',pal:'gece',ids:['tavan','geri-donduren','direksiz','yukselme','bulut','ruzgar'],r:{bg:'#123A6B',pn:'#1B4A82',p2:'#285A95',ink:'#F4F9FF',so:'#C5DAF0',fa:'#9FBEDD',ac:'#FFD98A',on:'#1E1600',vz:'#1F4F86'}},
  {ad:'Dağlar',pal:'parsomen',ids:['dag-hareket','dag-kazik'],r:{bg:'#DCE9EC',pn:'#CBDDE1',p2:'#BCD1D6',ink:'#17282D',so:'#41565C',fa:'#5C7076',ac:'#9A4A12',on:'#ffffff',vz:'#F0DFCB'}},
@@ -8,8 +9,9 @@ const KAT=[
  {ad:'İnsan',pal:'parsomen',ids:['meni','embriyo','parmak-izi','uyku','on-lob','aci'],r:{bg:'#EFE7D3',pn:'#E3D8BF',p2:'#D5C8AA',ink:'#2A2318',so:'#5A4E3B',fa:'#6C5F4A',ac:'#8F3F1C',on:'#ffffff',vz:'#F3DFC4'}},
  {ad:'Deniz',pal:'gece',ids:['berzah','sudan','dalga'],r:{bg:'#05324A',pn:'#0A4260',p2:'#125475',ink:'#EEFAFD',so:'#B4D5E0',fa:'#8AB4C3',ac:'#7FE3D0',on:'#00201C',vz:'#0C4B5E'}},
  {ad:'Yerin altı',pal:'gece',ids:['yeralti','petrol','demir'],r:{bg:'#33211A',pn:'#442E24',p2:'#573D30',ink:'#FBF2EA',so:'#D9C3B4',fa:'#B39A8A',ac:'#FFAE6A',on:'#241000',vz:'#54331F'}},
- {ad:'Tarih ve gaybden haberler',pal:'gece',ids:['rum','tebbet','kevser','hiyeroglif','firavun','irem'],r:{bg:'#241A12',pn:'#35281C',p2:'#473727',ink:'#FAF1E0',so:'#D5C3A6',fa:'#AD9A7E',ac:'#EFC46F',on:'#221500',vz:'#45321A'}},
- {ad:'Temeller',pal:'gece',ids:['meydan-okuma','sayisal','korunmusluk','giris'],r:{bg:'#121314',pn:'#1E2022',p2:'#2B2E31',ink:'#F2F3F3',so:'#BABFC2',fa:'#8F9599',ac:'#E8D9A8',on:'#1C1700',vz:'#2C2A20'}}];
+ {ad:'Tarih ve gaybden haberler',pal:'gece',ids:['rum','tebbet','kevser','hiyeroglif','firavun','irem'],r:{bg:'#241A12',pn:'#35281C',p2:'#473727',ink:'#FAF1E0',so:'#D5C3A6',fa:'#AD9A7E',ac:'#EFC46F',on:'#221500',vz:'#45321A'}}];
+// iki sürüm var: temeller başta (TEMELBASTA) ya da ilk hâlindeki gibi en altta
+const BASTA=typeof TEMELBASTA!=='undefined';if(!BASTA){const t=KAT.shift();t.ids=['meydan-okuma','sayisal','korunmusluk','giris'];KAT.push(t)}
 const YOL=KAT.flatMap((k,q)=>k.ids.map(id=>({k,q,s:S.sections.find(s=>s.id===id)}))),yer=id=>YOL.findIndex(y=>y.s.id===id);
 const boya=k=>{const d=document.documentElement;d.dataset.palet=k.pal;const m={bg:'bg',panel:'pn',panel2:'p2',ink:'ink',soft:'so',faint:'fa',gold:'ac',green:'ac',sea:'ac',onacc:'on',vz:'vz'};for(const a in m)d.style.setProperty('--'+a,k.r[m[a]])};
 const azH=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let donus=null;
@@ -23,6 +25,12 @@ const cizim=(()=>{
  const yildiz=(W,H,n,R,alt=1)=>{let o='';for(let i=0;i<n;i++){const y=R()*H,k=(1-y/H*alt),r=.5+R()*R()*2;o+=`<circle cx="${f(R()*W)}" cy="${f(y)}" r="${f(r)}" fill="${['#fff','#cfe0ff','#ffe6c0'][i%3]}" opacity="${f(Math.max(0,(.25+R()*.75)*k))}"/>`}return o};
  const bulut=(x,y,w,R,c,o)=>{let s='';const n=9;for(let i=0;i<n;i++){const u=i/(n-1);const h=Math.sin(u*Math.PI)*w*.16+w*.045;s+=`<ellipse cx="${f(x+(u-.5)*w)}" cy="${f(y-h*.5*(0.6+R()*.6))}" rx="${f(w*.11+R()*w*.05)}" ry="${f(h)}"/>`}return `<g fill="${c}" opacity="${o}">${s}<rect x="${f(x-w*.56)}" y="${f(y-w*.05)}" width="${f(w*1.12)}" height="${f(w*.1)}" rx="${f(w*.05)}"/></g>`};
  const CZ=[
+ (W,H,R)=>{ // temel: geçme desen, altta uzayın karanlığına karışır
+  const k=Math.max(120,W/9);let o=`<rect width="${W}" height="${H}" fill="#17191a"/>`;const y8=(x,y,r,q)=>{let d='';for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16*0,rr=i%2?r*.765:r;d+=(i?'L':'M')+f(x+Math.cos(a)*rr)+' '+f(y+Math.sin(a)*rr)}return `<path d="${d}Z"/>`};
+  let g='';for(let a=0;a*k<W+k;a++)for(let b=0;b*k<H+k;b++){g+=y8(a*k,b*k,k*.5)+y8(a*k,b*k,k*.24)}
+  o+=`<g fill="none" stroke="#E8D9A8" stroke-width="1.4" opacity=".11">${g}</g>`;
+  if(!BASTA)return `<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241B13"/><stop offset="1" stop-color="#241B13" stop-opacity="0"/></linearGradient>`+o+`<rect width="${W}" height="${H*.3}" fill="url(#tg)"/>`;
+  return `<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03040B" stop-opacity="0"/><stop offset="1" stop-color="#03040B"/></linearGradient>`+o+`<rect y="${H*.6}" width="${W}" height="${H*.4+1}" fill="url(#tg)"/>`},
  (W,H,R)=>{ // uzay
   const gx=W*.78,gy=H*.12,gr=Math.min(W*.42,330);let g='';for(let i=0;i<260;i++){const u=Math.pow(R(),.6),a=(i%2)*Math.PI+u*5.2+(R()-.5)*.7,r=u*gr;g+=`<circle cx="${f(Math.cos(a)*r)}" cy="${f(Math.sin(a)*r)}" r="${f(.6+R()*1.7*(1.2-u))}" fill="${u<.25?'#ffe9c4':u<.6?'#c9b8ff':'#8fb6ff'}" opacity="${f(.9-u*.6)}"/>`}
   const sx=W*.16,sy=H*.66;const hal=[.09,.15,.22,.31].map((k,i)=>`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(Math.max(W,700)*k*1.6)}" ry="${f(Math.max(W,700)*k*.5)}" fill="none" stroke="#fff" stroke-opacity=".17"/>`).join('');
@@ -79,14 +87,10 @@ const cizim=(()=>{
   o+=`<path d="M${f(W*.03)} ${f(H*.75)}L${f(W*.03+130)} ${f(H*.75-170)}L${f(W*.03+260)} ${f(H*.75)}Z" fill="#c29a58"/><path d="M${f(W*.03+130)} ${f(H*.75-170)}L${f(W*.03+260)} ${f(H*.75)}H${f(W*.03+150)}Z" fill="#9a7639"/><rect x="${f(W*.03+96)}" y="${f(H*.75-44)}" width="70" height="26" rx="13" fill="#2a1c0e"/>`;
   // irem sütunları
   for(let i=0;i<7;i++)o+=sutun(W*(.6+i*.065),H*.95,90+R()*90,(R()-.5)*(i%3===1?46:8));
-  return o+`<rect x="${f(W*.58)}" y="${f(H*.955)}" width="${f(W*.44)}" height="12" fill="#a98d5c"/>`},
- (W,H,R)=>{ // temel: kayaya oyulmuş geçme desen
-  const k=Math.max(120,W/9);let o=`<rect width="${W}" height="${H}" fill="#17191a"/>`;const y8=(x,y,r,q)=>{let d='';for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16*0,rr=i%2?r*.765:r;d+=(i?'L':'M')+f(x+Math.cos(a)*rr)+' '+f(y+Math.sin(a)*rr)}return `<path d="${d}Z"/>`};
-  let g='';for(let a=0;a*k<W+k;a++)for(let b=0;b*k<H+k;b++){g+=y8(a*k,b*k,k*.5)+y8(a*k,b*k,k*.24)}
-  o+=`<g fill="none" stroke="#E8D9A8" stroke-width="1.4" opacity=".2">${g}</g>`;
-  return `<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241B13"/><stop offset=".25" stop-color="#241B13" stop-opacity="0"/></linearGradient>`+o+`<rect width="${W}" height="${H*.3}" fill="url(#tg)"/>`}];
- const ZEMIN=['linear-gradient(#03040B,#0A0F2A 55%,#142452)','linear-gradient(#142452,#1F5597 30%,#5E9FD4 66%,#A9D3E8)','linear-gradient(#A9D3E8,#DDEFF3 60%)','none','none','linear-gradient(#2E8FA8 90px,#0D6285 30%,#053A58 58%,#02131F)','none','none','none'];
- return (el,q)=>{const W=el.clientWidth,H=el.clientHeight;el.style.background=ZEMIN[q];el.querySelector('svg').outerHTML=`<svg class="mz" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${CZ[q](W,H,rs(97+q*31))}</svg>`};
+  return o+`<rect x="${f(W*.58)}" y="${f(H*.955)}" width="${f(W*.44)}" height="12" fill="#a98d5c"/>`}];
+ const ZEMIN=['none','linear-gradient(#03040B,#0A0F2A 55%,#142452)','linear-gradient(#142452,#1F5597 30%,#5E9FD4 66%,#A9D3E8)','linear-gradient(#A9D3E8,#DDEFF3 60%)','none','none','linear-gradient(#2E8FA8 90px,#0D6285 30%,#053A58 58%,#02131F)','none','none'];
+ if(!BASTA){CZ.push(CZ.shift());ZEMIN.push(ZEMIN.shift())}
+ return (el,q)=>{const W=el.clientWidth,H=el.clientHeight;el.style.background=ZEMIN[q];el.querySelector('svg').outerHTML=`<svg class="mz" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${CZ[q](W,H,rs(97+(BASTA?(q+KAT.length-1)%KAT.length:q)*31))}</svg>`};
 })();
 
 const KATLAR=KAT.map(k=>({ad:k.ad,konular:k.ids.map(id=>S.sections.find(s=>s.id===id))})),listeKur3=()=>O.listeKur(KATLAR);
@@ -94,11 +98,21 @@ document.querySelector('.ust .ad').addEventListener('click',()=>{donus=null}); /
 home=function(){
  navMark('m');document.body.className='yolda';boya(KAT[0]);
  let n=0;
- $('app').innerHTML=`<div class="yol" id="yol"><svg class="iz" id="iz" aria-hidden="true"><path class="i0"/><path class="i1" pathLength="1"/></svg><div class="bas"><h1>Kur'an mucizeleri</h1><p>Doğa konuları gökten yere dizildi; tarih, gaybden haberler ve temel konular en altta. Toplam ${S.sections.length} konu.</p><div class="bas-t"><button type="button" id="inB">Yolculuğa başla</button><a href="${yol('giris')}">Önce ölçüler: ${esc(S.sections[0].baslik)}</a></div></div>
- ${KAT.map((k,q)=>`<section class="kat k${q}${k.pal==='gece'?' koyu':''}" id="kat${q}" data-q="${q}" aria-label="${esc(k.ad)}"><svg class="mz"></svg><h2 class="kat-ad">${esc(k.ad)}</h2>${k.ids.map(id=>{const s=S.sections.find(x=>x.id===id),r=KRESIM[id],y=n++%2;return `<a class="dur ${y?'sag':'sol'}" id="d-${id}" href="${yol(id)}"><span class="lom">${r?`<img src="${r}" alt="" width="220" height="220">`:`<span class="lom-y" lang="ar">${esc(S.ayet[s.hero[0]].ar.split(' ')[0])}</span>`}</span><span class="dur-y"><small>${esc(refOf(s.hero))}</small><b>${esc(s.baslik)}</b><span>${esc(s.kisa)}</span></span></a>`}).join('')}</section>`).join('')}
+ const durak=id=>{const s=S.sections.find(x=>x.id===id),r=KRESIM[id],y=n++%2;return `<a class="dur ${y?'sag':'sol'}" id="d-${id}" href="${yol(id)}"><span class="lom">${r?`<img src="${r}" alt="" width="220" height="220">`:`<span class="lom-y" lang="ar">${esc(S.ayet[s.hero[0]].ar.split(' ')[0])}</span>`}</span><span class="dur-y"><small>${esc(refOf(s.hero))}</small><b>${esc(s.baslik)}</b><span>${esc(s.kisa)}</span></span></a>`};
+ // açılış: sitenin mantığı. Ölçüler ve tanım sitenin kendi metninden gelir, yolculuk bundan sonra başlar
+ const olcu=['Teoriye dayanmama','Metinde açık atıf','Metinlerin karşılaştırılması'].map(b=>S.olculer.find(o=>o.baslik===b)),bk=S.quotes['tr-bilim-kitabi-degil'];
+ const temel=k=>`<div class="bas"><h1>Kur'an mucizeleri</h1><p>Önce temel: mucize nedir, bir iddia nasıl tartılır? Sonra gökten yere inerek ${S.sections.length-k.ids.length} konu.</p><div class="bas-t"><button type="button" id="inT">Temelden başla</button><button type="button" class="ikinci" id="inU">Doğrudan yolculuğa geç</button></div></div>
+  <div class="tml" id="tml"><h2>Önce temel</h2><p class="tml-g">${esc(S.sections.find(s=>s.id==='giris').lead.split('. ')[0]+'.')} Bu sitede her konuya şu üç ölçüyle bakılır:</p>
+  <ol class="tml-o">${olcu.map(o=>`<li><b>${esc(o.baslik)}</b><span>${esc(o.aciklama)}</span></li>`).join('')}</ol>
+  <p class="tml-q">“${esc(bk.metin)}” <small>${esc(S.kisa[bk.kaynak])}, s. ${esc(bk.sayfa)}</small></p>
+  <div class="tml-k">${k.ids.map(id=>{const s=S.sections.find(x=>x.id===id);return `<a id="d-${id}" href="${yol(id)}"><small>${esc(refOf(s.hero))}</small><b>${esc(s.baslik)}</b><span>${esc(s.kisa)}</span></a>`}).join('')}</div>
+  <button type="button" class="tml-b" id="inB">Yolculuğa başla: ${esc(KAT[1].ad)}</button></div>`;
+ // ilk hâli: açılış uzayda, temeller en altta
+ const uzayBas=`<div class="bas"><h1>Kur'an mucizeleri</h1><p>Doğa konuları gökten yere dizildi; tarih, gaybden haberler ve temel konular en altta. Toplam ${S.sections.length} konu.</p><div class="bas-t"><button type="button" id="inB">Yolculuğa başla</button><a href="${yol('giris')}">Önce ölçüler: ${esc(S.sections[0].baslik)}</a></div></div>`;
+ $('app').innerHTML=`<div class="yol" id="yol"><svg class="iz" id="iz" aria-hidden="true"><path class="i0"/><path class="i1" pathLength="1"/></svg>${KAT.map((k,q)=>`<section class="kat k${q}${q?'':BASTA?' temel':' ilk'}${k.pal==='gece'?' koyu':''}" id="kat${q}" data-q="${q}" aria-label="${esc(k.ad)}"><svg class="mz"></svg>${!q&&!BASTA?uzayBas:''}${q||!BASTA?`<h2 class="kat-ad">${esc(k.ad)}</h2>${k.ids.map(durak).join('')}`:temel(k)}</section>`).join('')}
  </div><nav class="der" id="der" aria-label="Katmanlar"><button type="button" class="der-s" aria-expanded="false"></button><ol>${KAT.map((k,q)=>`<li><button type="button" data-q="${q}"><span>${esc(k.ad)}</span><i></i></button></li>`).join('')}</ol></nav>`;
  const Y=$('yol'),KE=[...document.querySelectorAll('.kat')],DR=[...document.querySelectorAll('.dur')],i0=document.querySelector('.i0'),i1=document.querySelector('.i1'),der=$('der');let P=[],sonW=0,top=0,q=-1,hazir=false;
- let LUT=null;const kur=()=>{if(!hazir)return;const W=Y.clientWidth;if(W===sonW)return;sonW=W;LUT=null;KE.forEach((e,j)=>cizim(e,j));const r0=Y.getBoundingClientRect();P=[[W/2,document.querySelector('.bas-t').getBoundingClientRect().bottom-r0.top+40]];DR.forEach(d=>{const r=d.querySelector('.lom').getBoundingClientRect();P.push([r.left+r.width/2-r0.left,r.top+r.height/2-r0.top])});
+ let LUT=null;const kur=()=>{if(!hazir)return;const W=Y.clientWidth;if(W===sonW)return;sonW=W;LUT=null;KE.forEach((e,j)=>cizim(e,j));const r0=Y.getBoundingClientRect();P=[[W/2,$('inB').getBoundingClientRect().bottom-r0.top+14]];DR.forEach(d=>{const r=d.querySelector('.lom').getBoundingClientRect();P.push([r.left+r.width/2-r0.left,r.top+r.height/2-r0.top])});
   let d='M'+P[0];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a[1]+b[1])/2;d+=`C${a[0]} ${m} ${b[0]} ${m} ${b[0]} ${b[1]}`}
   $('iz').setAttribute('width',W);$('iz').setAttribute('height',Y.scrollHeight);i0.setAttribute('d',d);i1.setAttribute('d',d);top=i1.getTotalLength();kay()};
  // çizginin doluluğu: ekran ortasının denk geldiği noktaya kadar
@@ -108,7 +122,7 @@ home=function(){
  const yolda=y=>{if(!LUT||LUT.w!==sonW){LUT=[];const N=300,L=i1.getTotalLength();for(let i=0;i<=N;i++)LUT.push(i1.getPointAtLength(L*i/N).y);LUT.w=sonW}const i=LUT.findIndex(v=>v>=y);return i<0?1:i/(LUT.length-1)};
  let bek=0;const onS=()=>{if(!bek)bek=requestAnimationFrame(()=>{bek=0;kay()})};addEventListener('scroll',onS,{passive:true});const ro=new ResizeObserver(kur);ro.observe(Y);cleanup.push(()=>{removeEventListener('scroll',onS);ro.disconnect();cancelAnimationFrame(bek)});
  const inK=j=>KE[j].scrollIntoView({behavior:azH()?'auto':'smooth',block:'start'});
- $('inB').addEventListener('click',()=>DR[0].scrollIntoView({behavior:azH()?'auto':'smooth',block:'center'}));
+ if(!BASTA)$('inB').addEventListener('click',()=>DR[0].scrollIntoView({behavior:azH()?'auto':'smooth',block:'center'}));else for(const b of ['inB','inU'])$(b).addEventListener('click',()=>inK(1));if(BASTA)$('inT').addEventListener('click',()=>$('tml').scrollIntoView({behavior:azH()?'auto':'smooth',block:'start'}));
  der.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className==='der-s'){const a=der.classList.toggle('acik');b.setAttribute('aria-expanded',a);return}der.classList.remove('acik');der.querySelector('.der-s').setAttribute('aria-expanded',false);inK(+b.dataset.q)});
  // yazı tipleri hazır olunca bir kez çizilir
  document.fonts.ready.then(()=>{if(!Y.isConnected)return;hazir=true;kur();const d=donus&&$('d-'+donus);if(d)d.scrollIntoView({block:'center',behavior:'instant'})});listeKur3();
@@ -122,11 +136,13 @@ section=function(s){
   ${sv?`<div class="drk-s">${O.sahne(s)}<p class="note">Çizimler temsilîdir.</p></div>`:''}
   <div class="drk-m"><p class="intro">${esc(s.lead)}</p>
    ${s.id==='demir'?`<section class="blm dan">${O.demirAnlati().map(h=>`<div>${h}</div>`).join('')}</section>`:''}
+   ${O.anlatim(s)}
    ${z?`<section class="blm">${z}</section>`:''}
    ${O.modVar(s)?`<section class="blm">${O.modBaslik(s)}${O.mod(s)}</section>`:''}
-   <section class="blm"><h2>Kitaplardan, birebir</h2>${O.alintilar(s).join('')}<details class="kay"><summary>Kaynak kitaplar (${s.kaynaklar.length})</summary>${O.kaynakca(s)}</details></section>
+   <section class="blm"><h2>Kitaplardan, birebir</h2>${O.alintilar(s).join('')}<details class="kay"><summary>Kaynak kitaplar (${O.kaynakSay(s)})</summary>${O.kaynakca(s)}</details></section>
    <section class="blm"><h2>Sorular ve itirazlar</h2><p class="lede">Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.</p>${O.sorular(s,0)}${s.id==='demir'?`<p class="dan-s">${esc(O.demirAnlati().soru)}</p>`:''}</section>${PAYLAS()}</div></article>
   <nav class="koml" aria-label="Komşu duraklar">${kom(on,'ust-d')}${kom(son,'alt')}</nav>`;
+ O.anlatimBagla(s);
  listeKur3();paylasInit(s,S.sections.indexOf(s));O.modAc(s);O.sahneAc(s);O.tuslar(e=>{if($('liste').open)return 'dur';if(O.sahneTus(e))return true;if(e.key==='ArrowRight'&&son){git(son.s.id);return true}if(e.key==='ArrowLeft'&&on){git(on.s.id);return true}return false});
 };
 demirPage=section;

@@ -1,0 +1,31 @@
+{
+ "bolumler": [
+  {"baslik": "Ayet neye dikkat çekiyor?", "paragraflar": [
+   {"m": "Ra'd suresinde direksiz gök, uzun bir cümlenin ilk halkasıdır. Ardından Güneş'in ve Ay'ın belirli bir süreye kadar akıp gitmesi gelir. Cümle amacını da söyler: insanın Rabbine kavuşacağına kesin olarak inanması.", "k": []},
+   {"m": "Yani göğün düzeni burada ahiret inancına götüren bir işaret olarak anılır.", "k": []}
+  ]},
+  {"baslik": "“Görmekte olduğunuz” sözü neden tartışıldı?", "paragraflar": [
+   {"m": "Arapça cümle iki türlü bağlanabilir. Birinde “görülen” göktür: gökleri direksiz görüyorsunuz. Ötekinde “görülmeyen” direktir: direk var ama göremiyorsunuz.", "k": [1]},
+   {"m": "İbn Kesîr ikinci okumayı İbn Abbas, Mücâhid, Hasan-ı Basrî ve Katâde'den aktarır. İyâs b. Muâviye ise göğü yeryüzünün üstünde bir kubbeye benzetir ve direk olmadığını söyler. Katâde'den buna yakın bir söz de nakledilir.", "k": [1]},
+   {"m": "İbn Kesîr'in tercihi direğin hiç olmadığıdır. Bunu Allah'ın kudretini daha iyi gösteren anlam sayar ve Hac suresini delil getirir:", "k": [1], "ayet": "22:65", "parca": "Göğü de, kendi izni olmadıkça yer üzerine düşmekten korur."}
+  ]},
+  {"baslik": "Hava neden uzaya dağılmıyor?", "paragraflar": [
+   {"m": "“Gök” sözünden atmosferi anlarsak cevap yer çekimidir. Dünya'nın çekimi havayı tutacak kadar güçlüdür. Mars'ın kütlesi Dünya'nınkinin yaklaşık onda biridir; bu yüzden fazla hava tutamaz ve atmosferi bizimkinin yaklaşık yüzde biri yoğunluktadır.", "k": [2]},
+   {"m": "Hava yukarı doğru seyrelir, çünkü alttaki havayı üstündeki hava sıkıştırır. Bütün havanın yaklaşık yüzde 99'u ilk 30 kilometrededir. Dünya bir plaj topu kadar olsaydı, soluduğumuz hava tabakası kâğıt inceliğinde kalırdı.", "k": [2]}
+  ]},
+  {"baslik": "Gök cisimlerini ne dengede tutuyor?", "paragraflar": [
+   {"m": "Diyanet'in yayımladığı Kur'an Yolu tefsiri, göğün korunmasını anlatırken bugünkü bilgiden yararlanır: uzayda merkezkaç kuvvet ile kütle çekimi bir denge kurar, bu denge dağılmayı önler. Aynı yerde Fâtır suresinin 41. ayetine gönderir.", "k": [3]},
+   {"m": "Çekimi “görünmeyen direk” saymak da bu düşünceye yakındır. Ama ilk müfessirler görünmeyen direkten söz ederken kütle çekimini tarif etmiyordu; bu bağ sonradan kuruldu.", "k": [1, 4]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: göğü taşıyan maddi bir direk yoktur. Atmosferi Dünya'ya bağlayan şey yer çekimidir.", "k": [2]},
+   {"m": "Yorum olan: ayetin çekim kuvvetine işaret ettiği. Cümle buna elverir, fakat eskiden beri iki ayrı biçimde okunmuştur ve İbn Kesîr görünmeyen direk okumasını tercih etmez.", "k": [1]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Ra'd 13:2 (quran.com, İngilizce)", "url": "https://quran.com/ar-rad/2/tafsirs/en-tafisr-ibn-kathir"},
+  {"ad": "NOAA NESDIS, atmosfer neden uzaya dağılmaz? (İngilizce)", "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-the-atmosphere-not-drift-space"},
+  {"ad": "Kur'an Yolu tefsiri, Enbiyâ 30-33 (Diyanet İşleri Başkanlığı)", "url": "https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-ayet-tefsiri"},
+  {"ad": "Karaçam, En Büyük Mucize, s. 416"}
+ ]
+}

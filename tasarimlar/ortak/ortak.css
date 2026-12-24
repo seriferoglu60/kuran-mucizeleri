@@ -37,3 +37,12 @@ main:focus,h1:focus{outline:0}
 @media(max-width:640px){.tk{border-radius:0}}
 /* rûm: adım metinleri çok farklı uzunlukta; telefonda düğmeler yerinden oynamasın, uzun metin kendi içinde kaysın */
 @media(max-width:899px){.rum-yer .rs.dz .rs-map{height:calc(var(--h)*.36)}.rum-yer .rs.dz .rs-hud{min-height:70px}.rum-yer .rs.dz .dz-alan{height:calc(var(--h)*.52);min-height:0}.rum-yer .dz-yazi{overflow:auto;align-content:start;padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}}
+
+/* ayrıntılı anlatım */
+.an{max-width:42em}.an h3{font-size:1.4rem;line-height:1.2;margin:34px 0 8px}.an p{font-size:1.1rem;line-height:1.65;margin:0 0 14px;max-width:none}
+.ank a{display:inline-block;min-width:1.7em;text-align:center;margin-left:4px;padding:1px 5px;border-radius:7px;background:var(--panel2,var(--panel));color:var(--ink);font-size:.82rem;font-weight:700;line-height:1.5;text-decoration:none}
+.an-a{margin:0 0 16px;padding:14px 18px;border-radius:12px;background:var(--panel);font-size:1.12rem;line-height:1.5}.an-a small{display:block;color:var(--soft);font-size:.92rem;margin-top:4px}
+.an-k{margin-top:22px}.an-k ol{padding-left:1.6em}.an-k li{margin:0 0 10px;line-height:1.45;scroll-margin-top:80px}.an-k a{color:var(--ink);overflow-wrap:anywhere}
+.an{scroll-margin-top:76px}
+/* ana sitede bilgisayarda çizim sağa kayar, kart sola oturur; tasarımlarda çizim bütün genişliği kullanır, başlık şeridi üstüne biner */
+.sahne-wrap{--sol:0px;--ust:0px}.sahne::before{display:none}.dz .hud{height:auto;align-content:start}.hud .ses{position:static}.hud:has(.ses) .hud-l{padding-right:0}

@@ -1,0 +1,31 @@
+{
+ "bolumler": [
+  {"baslik": "Kur'an'ın kelimelerini saymak yeni mi?", "paragraflar": [
+    {"m": "Hayır. Ayetleri, kelimeleri ve harfleri sayma işi sahabe döneminde başladı, sonraki kuşakta sürdü. Bu konuda kitaplar yazıldı; en önemlilerinden biri Ebû Amr ed-Dânî'nin (ö. 444) eseridir.", "k": [1]},
+    {"m": "Ğanim Kadduri el-Hamd'ın incelemesine göre bu ilk âlimler sayılardan bir mucize iddiası çıkarmadı.", "k": [1]}
+  ]},
+  {"baslik": "Sayımlar neden birbirinden farklı?", "paragraflar": [
+    {"m": "Ayet sayısı Kûfe sayımında 6236, Basra sayımında 6204, Şam sayımında 6226'dır. Kelime sayısı için de 77.437 ve 76.641 gibi farklı rakamlar aktarılır.", "k": [1]},
+    {"m": "Bu, metnin farklı olduğu anlamına gelmez. Fark, nerede durulacağından ve neyin ayrı birim sayılacağından doğar. İhlâs suresi bunun kolay bir örneğidir: bazı sayımlarda dört, bazılarında beş ayettir. Sayı, sayma kuralına bağlıdır.", "k": [1]}
+  ]},
+  {"baslik": "Kelime çiftleri fikri nereden geldi?", "paragraflar": [
+    {"m": "Abdürrezzâk Nevfel, 1975'te Kahire'de basılan üç ciltlik eserinde eş sayıda geçen kelimeleri topladı. En bilinen örneği dünya ve âhiret kelimeleridir; ikisi için de 115 sayısını verdi.", "k": [1]},
+    {"m": "El-Hamd, Nevfel'in rakamlarının çoğunu doğru bulur ve bu çalışmayı 19 iddiasından ayrı tutar. Zıt anlamlı kelimelerin eşit sayıda geçmesini de dikkate değer görür.", "k": [1]}
+  ]},
+  {"baslik": "19 iddiası neden eleştirildi?", "paragraflar": [
+    {"m": "Bu iddiayı 1970'lerden başlayarak Reşad Halife yaydı. Surelerin başındaki harflerin 19'un katları kadar geçtiğini ve 19'un Kur'an'ın ortak böleni olduğunu söyledi. Dayanaklarından biri Müddessir suresindeki on dokuz sayısıydı. Müfessirler bu sayıyı cehennemde görevli melekler diye açıklar.", "k": [1]},
+    {"m": "İtirazların merkezinde sayma yöntemi var. Besmele yazılışta 19, okunuşta 18 harf eder. Alak suresinin 19 ayet olması da her sayımda geçerli değildir: Mekke ve Medine sayımında 20, Şam sayımında 18 ayettir. El-Hamd, 19'u temel alan başka bir kitapta da bazı ayet sonlarının tutarsız biçimde sayıldığını gösterir.", "k": [1]}
+  ]},
+  {"baslik": "Bir sayı uyumu nasıl tartılır?", "paragraflar": [
+    {"m": "Üç soru işe yarar. Sayma kuralı sonuca bakılmadan önce mi kondu? Aynı kural bütün kelimelere uygulandı mı? Tutmayan örnekler de gösterildi mi?", "k": []},
+    {"m": "Bu sorular önemlidir, çünkü tekil, çoğul ve ekli biçimler arasında seçim yapıldıkça olası sonuçların sayısı artar. Seçenek çoğaldıkça bir uyumun rastlantıyla çıkması da kolaylaşır.", "k": []}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+    {"m": "Kesin olan: kelimeler sayılabilir ve bir kural konduğunda sonucu herkes denetleyebilir. Farklı kurallar farklı sayılar verir.", "k": [1]},
+    {"m": "Yorum olan: bulunan uyumların bilerek yerleştirilmiş bir işaret olduğu. Müslüman araştırmacılar bu konuda aynı görüşte değildir. El-Hamd sayı uyumunun bir yönünü gerçek görür, 19 iddiasını ise kuruntu sayar. Ona göre bu iddianın çürütülmesi Kur'an'ın değerinden bir şey eksiltmez.", "k": [1]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "Ğanim Kadduri el-Hamd, “Kur'an-ı Kerim'in Sayı İ'cazı Tevehhüm mü Gerçek mi?”, çev. Halil Sağlamoğlu, KSÜ İlahiyat Fakültesi Dergisi 25 (2015), s. 147-174", "url": "https://dergipark.org.tr/en/download/article-file/211634"}
+ ]
+}

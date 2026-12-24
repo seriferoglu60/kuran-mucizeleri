@@ -1,0 +1,30 @@
+{
+ "bolumler": [
+  {"baslik": "Ayet denizi niçin anlatıyor?", "paragraflar": [
+    {"m": "Bu ayet, bir benzetmenin ikinci yarısıdır. Hemen önceki ayette çölde serap gören susuz bir insan vardır: su sandığı yere varır, hiçbir şey bulamaz. Ardından denizdeki karanlık gelir.", "k": [1]},
+    {"m": "İbn Kesîr tefsirinin muhtasarına göre bunlar iki ayrı insanı anlatır. Serap, yanlış yolda olduğu hâlde iyi iş yaptığını sananın hâlidir. Deniz ise ne yaptığını bilmeden başkalarının peşinden gidenin hâlidir. Nereye gittiği sorulunca “onlarla” der, ama onların nereye gittiğini bilmez.", "k": [1]}
+  ]},
+  {"baslik": "Eski tefsir karanlıkları nasıl saydı?", "paragraflar": [
+    {"m": "Tefsir, ayetteki denizi engin ve derin bir deniz olarak açıklar. Dalgalar ve bulut, karanlığı kat kat artıran öğelerdir. Kişi elini bile zor görür, çünkü karanlık çok yoğundur.", "k": [1]},
+    {"m": "Sahabeden Übey b. Kâ'b bu katları manevi anlamda okur: kişinin sözü, işi, girişi, çıkışı ve kıyamet günü varacağı yer karanlıktır. Aktarılan açıklama, okyanusun fiziki yapısından söz etmez.", "k": [1]}
+  ]},
+  {"baslik": "Işık denizde nereye kadar iner?", "paragraflar": [
+    {"m": "Amerikan okyanus kurumu NOAA denizi ışığa göre üçe ayırır. İlk 200 metre “güneşli” bölgedir. 200 ile 1000 metre arası “alacakaranlık” bölgesidir; ışık burada hızla azalır ve fotosenteze yetmez.", "k": [2]},
+    {"m": "1000 metrenin altına güneş ışığı hiç inmez. Uygun şartlarda bile sınır burasıdır. Yani gündüz yüzey aydınlıkken derin deniz sürekli karanlıktır.", "k": [2]}
+  ]},
+  {"baslik": "“Dalga üstüne dalga” iç dalgalar mı?", "paragraflar": [
+    {"m": "Denizin içinde yoğunluğu farklı su katmanları bulunur. Bu katmanlı suyun içinde “iç dalgalar” oluşur. Hiç Tükenmeyen Mucize ayetteki iki dalgayı böyle okur: biri derinde, biri yüzeyde.", "k": [3]},
+    {"m": "Daha yalın bir okuma da mümkündür: fırtınalı denizde birbiri ardınca yükselen, üst üste binen dalgalar. Ayetin cümlesi suyun altındaki dalgadan açıkça söz etmez.", "k": [], "ayet": "24:40", "parca": "onu dalga üstüne dalga kaplıyor; üstünde de bulut..."}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+    {"m": "Kesin olan: derin deniz karanlıktır ve karanlık derinlikle artar. Ayetin asıl konusu da inançsızlığın karanlığıdır; deniz bunun benzetmesidir.", "k": [1, 2]},
+    {"m": "Yorum olan: ayetin iç dalgaları ve ışık katmanlarını haber verdiği. Okuduğumuz tefsirde bu anlam yoktur; bugünkü bilgiyle yapılmış bir okumadır.", "k": [1, 3]},
+    {"m": "Yine de benzetme, bugün bildiğimiz derin denizle dikkat çekici biçimde uyuşur.", "k": []}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Nûr 24:39-40 (quran.com, İngilizce)", "url": "https://quran.com/tr/nur/40/tafsirs"},
+  {"ad": "NOAA, ışık denizde ne kadar derine iner? (İngilizce)", "url": "https://oceanservice.noaa.gov/facts/light_travel.html"},
+  {"ad": "Kur'an Hiç Tükenmeyen Mucize, s. 135"}
+ ]
+}

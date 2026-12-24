@@ -1,0 +1,114 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Benzetme neyi anlatıyor?",
+   "paragraflar": [
+    {
+     "m": "Nebe suresi önce yeryüzünü bir döşeğe benzetir, hemen ardından dağları anar:",
+     "k": [],
+     "ayet": "78:7",
+     "parca": "Dağları da birer kazık."
+    },
+    {
+     "m": "Çadır kazığı, bir kısmı toprağın içinde duran ve çadırı yerinde tutan parçadır. İbn Âşûr da ayetteki benzetmeyi çadır kazığıyla açıklar.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Eski müfessirler ne düşündü?",
+   "paragraflar": [
+    {
+     "m": "Hüseyin Yakar'ın 2020 tarihli makalesi, dağlarla ilgili ayetlerin tefsirlerini üç kümede toplar: rivayete dayananlar, klasik dönemde akıl yürütmeyle açıklayanlar ve modern dönemdekiler.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Taberî ve İbn Kesîr rivayetleri aktarır: Yer sarsılıyordu, dağlar yaratılınca sabitlendi. Râzî ise kendi çağının tabiat bilgisiyle düşünür. Dağların yerin merkezine doğru kazık gibi işlediğini ve yerin küre biçiminde dönmesini engellediğini savunur.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu son açıklama bugünkü bilgiye uymaz, çünkü Dünya döner. Örnek, her müfessirin ayeti çağının bilgisiyle anladığını gösterir.",
+     "k": []
+    }
+   ]
+  },
+  {
+   "baslik": "Modern yorumlar aynı şeyi mi söylüyor?",
+   "paragraflar": [
+    {
+     "m": "Hayır. İbn Âşûr dağların rüzgârın hızını azalttığını ve dünyanın dönüşünü dengelediğini söyler. Seyyid Kutub yerkabuğundaki denge üzerinde durur. Vahidüddin Han ayetleri izostasiyle, yani kabuğun alttaki daha yoğun tabaka üzerinde dengede durmasıyla ilişkilendirir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Kelimeler üzerinde de tartışma vardır. Başka ayetlerde geçen ve çoğunlukla “sağlam dağlar” diye anlaşılan “revâsî” sözünü Mehmet Okuyan yer altındaki ağır metaller olarak okur. Ebû Hacer ise sözün dağ anlamında kalması gerektiğini savunur.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bilimle bağ nerede kuruluyor?",
+   "paragraflar": [
+    {
+     "m": "Yakar benzetmeyi görünüşte değil, işlevde arar. Dağların görünen kısmından daha büyük köklere sahip olduğunun bilindiğini hatırlatır ve benzetmeyi bu açıdan çağdaş bilimle uyumlu bulur.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Aynı yazar bir sınır da çizer: Dağlar sarsıntıyı tamamen önlemez. Ona göre sarsıntıyı kısmen emer ve yeryüzünü daha yaşanabilir kılar. Bu, makalenin kendi değerlendirmesidir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Hiç Tükenmeyen Mucize daha ileri gider. Kazıklar çadırı toprağa nasıl sabitliyorsa dağların da yerkabuğunu öyle sabitlediğini yazar.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: Ayet dağları kazığa benzetir ve büyük dağ sıralarının yer altında kökleri vardır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Yorum olan: Ayetin bu kökleri haber verdiği ve dağların yerkabuğunu sabitlediği. Yakar da metnin farklı bakışlarla farklı anlaşılmaya açık olduğunu, yorumcunun kendi dünyasının sonuca etki ettiğini söyler.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Kazık benzetmesi ile dağ kökü arasındaki benzerlik dikkat çekicidir. Fakat klasik tefsirler onu kök bilgisiyle değil, yerin sarsılmaması düşüncesiyle açıklamıştır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Hüseyin Yakar, “Kur'an'da Dağların Oluşumu ve İşlevine Dair Ayetlerin Tefsir Kaynakları ve Bilimsel Veriler Üzerinden Değerlendirilmesi”, Usûl İslam Araştırmaları 33 (2020), s. 103-130",
+   "url": "https://dergipark.org.tr/en/download/article-file/1195195"
+  },
+  {
+   "ad": "Kur'an Hiç Tükenmeyen Mucize, s. 138"
+  }
+ ]
+}

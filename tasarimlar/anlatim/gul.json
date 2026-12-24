@@ -1,0 +1,32 @@
+{
+ "bolumler": [
+  {"baslik": "Ayet hangi günü anlatıyor?", "paragraflar": [
+   {"m": "Cümle bir zaman bildirir: göğün yarılacağı an.", "k": [], "ayet": "55:37", "parca": "Gök yarılıp da kızarmış yağ renginde gül gibi olduğu zaman,"},
+   {"m": "İbn Kesîr bu anı kıyamet günü olarak açıklar. Göğün o gün yarılacağını bildiren başka ayetleri de hatırlatır; bunlar Hâkka, Furkân ve İnşikâk surelerindedir.", "k": [1]}
+  ]},
+  {"baslik": "Gül mü, boya mı, erimiş maden mi?", "paragraflar": [
+   {"m": "Eski açıklamalarda ağırlık renktedir. Süddî gül rengini ve yağ tortusunu anar. Mücâhid ise benzetmeyi boyaların renkleriyle açıklar.", "k": [1]},
+   {"m": "İbn Kesîr iki şeyi birleştirir: erime ve renk değiştirme. Gök, ısıtılan gümüş gibi eriyecek; kumaşın boyanması gibi kimi zaman kırmızı, kimi zaman sarı, mavi ya da yeşil olacaktır. Ona göre bu değişim o günün dehşetini gösterir.", "k": [1]},
+   {"m": "Kelimenin bir anlamı da boyanmış deridir. Kur'an'ın Bilimsel Mucizeleri bu anlamı yağ anlamıyla birlikte verir.", "k": [2]}
+  ]},
+  {"baslik": "Gül Bulutsusu nedir?", "paragraflar": [
+   {"m": "Rosette, uzayda gerçekten var olan bir gaz ve toz bulutudur; teleskop görüntüleri güle benzetilir. NASA onu yaklaşık 5.000 ışık yılı uzakta gösterir. Yani bugün gördüğümüz ışık, oradan yaklaşık 5.000 yıl önce yola çıkmıştır.", "k": [3, 4]},
+   {"m": "Burası bir yıldız doğum bölgesidir. Bulutun gazından yeni yıldızlar oluşur.", "k": [3, 4]}
+  ]},
+  {"baslik": "Benzetmenin zorlandığı yer", "paragraflar": [
+   {"m": "Ayetin çevresi bir sonu, göğün bozulmasını anlatır. Bulutsu ise bir başlangıcı, yıldızların doğuşunu gösterir. Bu yüzden Gül Bulutsusu'nu “ölen yıldızın gülü” diye sunmak yanlış olur.", "k": [1, 3]},
+   {"m": "Bir fark daha var. Ayet göğün kendisinin değişeceğini söyler. Bulutsu ise bugün göğün küçük bir köşesinde duran tek bir cisimdir ve göğün yarılmasıyla ilgisi yoktur. Onu ayete bağlayan yazar, “yarılma”yı teleskopla uzağa bakmak diye yorumlayarak bu boşluğu kapatmaya çalışır.", "k": [2, 3]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: okuduğumuz klasik tefsir ayeti kıyametle açıklar. Uzayda güle benzeyen bir bulutsu vardır ve orada yıldızlar doğar.", "k": [1, 3]},
+   {"m": "Yorum olan: ayetin bu bulutsuyu anlattığı. Ortak nokta gül benzetmesidir; zaman ve olay birbirini tutmaz.", "k": [1, 2]},
+   {"m": "Bulutsuyu ayetin açıklaması saymak yerine, gül benzetmesini göz önüne getiren güzel bir görüntü olarak görmek daha sağlamdır.", "k": []}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Rahmân 55:37 (quran.com, İngilizce)", "url": "https://quran.com/ar-rahman/37/tafsirs/en-tafisr-ibn-kathir"},
+  {"ad": "Kur'an'ın Bilimsel Mucizeleri, s. 55-56"},
+  {"ad": "NASA Photojournal, Gül Bulutsusu (İngilizce)", "url": "https://science.nasa.gov/photojournal/every-rose-has-a-thorn/"},
+  {"ad": "NASA, günün gökbilim görüntüsü: NGC 2237, 14 Şubat 2025 (İngilizce)", "url": "https://science.nasa.gov/image-article/apod-2025-february-14-a-cosmic-rose-ngc-2237-in-monoceros/"}
+ ]
+}

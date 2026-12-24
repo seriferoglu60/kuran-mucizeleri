@@ -1,0 +1,124 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet suyu niçin anlatıyor?",
+   "paragraflar": [
+    {
+     "m": "Zümer 21 kısa bir yolculuk çizer. Su gökten iner, yerdeki kaynaklara girer, ekinleri yeşertir. Sonra ekin sararır ve ufalanır. Ayetin son sözü bir derstir:",
+     "k": [],
+     "ayet": "39:21",
+     "parca": "Şüphesiz bunlarda akıl sahipleri için bir öğüt vardır."
+    },
+    {
+     "m": "İbn Kesîr tefsiri bu dersi dünya hayatına bağlar. Hayat da ekin gibi yeşerir, güzelleşir, yaşlanır ve biter. Yani ayetin ana konusu su bilimi değil, geçiciliktir; su bu anlatımın ilk basamağıdır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Müfessirler kaynak suyunu nasıl açıkladı?",
+   "paragraflar": [
+    {
+     "m": "Aynı tefsirde Saîd b. Cübeyr ve Şa'bî'nin görüşü aktarılır: yeryüzündeki bütün suyun aslı göktendir. Saîd b. Cübeyr bunu karla açıklar. Kar dağlarda birikir, dibe yerleşir, kaynaklar da dağların eteğinden çıkar.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu bilgi önemlidir. Yağış ile kaynak arasındaki bağ, modern bilimden sonra ayete eklenmiş bir okuma değildir; klasik tefsirde de vardır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bugün ne biliyoruz?",
+   "paragraflar": [
+    {
+     "m": "Yağmurun ve eriyen karın bir kısmı toprağa sızar. Bunun bir bölümü yüzeye yakın kalır, bir bölümü derindeki su taşıyan katmanları besler. Kumlu toprak suyu killi topraktan hızlı emer. Dik yamaçta ve betonda ise suyun çoğu akıp gider.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yeraltındaki su düzeyi bir yamaçta ya da vadi tabanında yüzeye ulaşırsa orada kaynak çıkar. Kaynağın gücü, kayadaki açıklıkların büyüklüğüne, yeraltındaki basınca, besleyen alanın genişliğine ve yağışa bağlıdır.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Yolculuğun süresi çok değişir. Yağışlı bir kıyı ovasında sığ su hemen yenilenebilir. ABD'nin Teksas ve New Mexico eyaletlerinin altındaki büyük su katmanının bugünkü hızla dolması ise yüzyıllar sürer.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bu bağ ne zaman ölçüldü?",
+   "paragraflar": [
+    {
+     "m": "Eski dünyada tek bir görüş yoktu. Aristo'dan önceki bazı Yunan düşünürleri su döngüsünü büyük ölçüde doğru anlatmıştı. Aristo onlara karşı çıktı. Büyük nehirlerin suyunun yağışla açıklanamayacak kadar çok olduğunu düşünüyordu.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Bu itiraza sayıyla cevap 17. yüzyılda geldi. Pierre Perrault 1674'te yayımlanan kitabında, yağışın yaklaşık altıda birinin nehirleri beslemeye yettiğini gösterdi. Edme Mariotte bu yöntemi 1686'da geliştirdi.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "İlginç bir ayrıntı: Perrault bu hesabı yaptığı hâlde kaynakların kökeni konusunda Aristo'nun yeraltı buharlaşması fikrini bırakmadı. Doğru ölçüm, eski açıklamayı bir anda silmedi.",
+     "k": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: kaynakları besleyen su, yağmur ve kar olarak yere inip toprağa sızan sudur. Ayet de gökten inen su ile yerdeki kaynakları art arda anar.",
+     "k": [
+      2,
+      3
+     ]
+    },
+    {
+     "m": "Yorum olan: bunun, o çağda bilinemeyecek bir bilgi olduğu. Doğruya yakın görüşler daha önce de vardı. Ayet sızmanın nasıl olduğunu, ne kadar sürdüğünü ya da miktarını anlatmaz.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Ayetin suyu kaynaklara bağlaması bugünkü bilgiyle uyumludur. Bundan ötesi okuyanın değerlendirmesidir.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "İbn Kesîr tefsiri, Zümer 39:21 (quran.com, İngilizce)",
+   "url": "https://quran.com/39/21/tafsirs"
+  },
+  {
+   "ad": "ABD Jeoloji Araştırmaları Kurumu (USGS), suyun toprağa sızması (İngilizce)",
+   "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"
+  },
+  {
+   "ad": "ABD Jeoloji Araştırmaları Kurumu (USGS), kaynaklar ve su döngüsü (İngilizce)",
+   "url": "https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"
+  },
+  {
+   "ad": "Barontini ve Settura, Hydrology and Earth System Sciences 24 (2020) (İngilizce)",
+   "url": "https://hess.copernicus.org/articles/24/1907/2020/"
+  }
+ ]
+}

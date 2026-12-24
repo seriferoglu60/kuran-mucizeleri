@@ -1,0 +1,131 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Benzetme neyi anlatıyor?",
+   "paragraflar": [
+    {
+     "m": "Ayette iki taraf yan yana konur. Bir yanda Allah'tan başkasına güvenip ona sığınanlar, öbür yanda kendine yuva kuran örümcek vardır. İkisi de bir yere dayanır, ama dayandıkları şey onları korumaz.",
+     "k": []
+    },
+    {
+     "m": "Söz bir dilekle kapanır. Asıl mesele, insanın neye güvendiğini bilmesidir:",
+     "k": [],
+     "ayet": "29:41",
+     "parca": "Keşke bilselerdi!"
+    }
+   ]
+  },
+  {
+   "baslik": "Müfessirler çürüklüğü nasıl açıkladı?",
+   "paragraflar": [
+    {
+     "m": "Mehmet Demirci'nin derlediği tefsirlerde ortak düşünce şudur: ev, içindekini korumak içindir; örümceğin evi bunu yapamaz.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Râzî, güvenilen putları ne barındıran ne de oturmaya elverişli olan bu eve benzetir. Kurtubî, dil bilgini Ferrâ'dan yuvanın koruyamayacağı açıklamasını aktarır. Hicâzî bir evden beklenenleri sayar: gölge, sıcağa ve soğuğa karşı korunma, düşmandan sakınma. Örümcek ağı bunların hiçbirini vermez.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Konyalı Vehbi başka bir yöne bakar: örümcek onca emekle ördüğü evi sonra bırakıp gider, emeği boşa çıkar.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Çürük olan ip mi, ev mi?",
+   "paragraflar": [
+    {
+     "m": "Demirci, ayetin ipten değil evden söz ettiğine dikkat çeker. İpliğin dayanıklı olması bu yüzden ayetle çelişmez. Sağlam bir malzemeden de korumayan bir ev yapılabilir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu ayrım eski tefsirlerle de uyuşur. Onlar da zayıflığı daha çok evin işe yaramamasıyla anlatır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Erkek örümcek hiç ağ örmez mi?",
+   "paragraflar": [
+    {
+     "m": "Örer. Nebraska Üniversitesi'nin tanıttığı bir araştırma, ağını avının üzerine atan bir örümceği inceler. Bu türde erkekler de gençken ağla avlanır. Erişkin olunca ağla avlanmayı bırakıp yerde dolaşarak dişi ararlar; dişiler ise avlanmayı sürdürür.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bu, Hiç Tükenmeyen Mucize'nin genel anlatımına uyan bir örnektir. Kitap da erkeklerin gençken ağ ördüğünü, sonra işin dişilere kaldığını yazar. Yine de tek bir örnekten bütün örümcekler için kural çıkmaz.",
+     "k": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Dişi fiil bir işaret mi?",
+   "paragraflar": [
+    {
+     "m": "Demirci öyle düşünür: fiilin dişi kipte gelmesini, evi dişi örümceğin kurduğuna işaret sayar ve Râzî'nin başka bir ayetteki benzer açıklamasına dayanır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Karşı görüş de güçlüdür; kelimenin Arapçada çoğunlukla dişil kullanıldığı sayfadaki soru-cevaplarda anlatılır.",
+     "k": []
+    },
+    {
+     "m": "Demirci bir uyarı da yapar: Kur'an'ı bütün bilimleri içeren bir ansiklopedi gibi okumak doğru değildir. Yorumda geçici kuramlara değil, kesinleşmiş bilgiye dayanmak gerekir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: ayet bir benzetmedir ve müfessirler zayıflığı evin korumamasıyla açıklar. Bazı türlerde erişkin erkeğin ağla avlanmayı bıraktığı da gözlenmiştir.",
+     "k": [
+      1,
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: dişi fiilin bu biyoloji bilgisini haber verdiği. Dilbilgisi başka bir açıklamaya da izin verir.",
+     "k": []
+    },
+    {
+     "m": "Benzetmenin gücü bu tartışmaya bağlı değildir. Korumayan bir eve sığınma fikri, örümcek ağını görmüş herkes için açıktır.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Mehmet Demirci, “Zağlul en-Neccar'ın Tefsiru'l-Ayati'l-Kevniyye'si Örneğinde Ankebut Suresi 41. Ayetin İlmî Tefsir Geleneği Bağlamında Tahlili”, KSÜ İlahiyat Fakültesi Dergisi 25 (2015), s. 123-146",
+   "url": "https://dergipark.org.tr/tr/download/article-file/211633"
+  },
+  {
+   "ad": "Nebraska-Lincoln Üniversitesi, ağ atan örümceklerin erişkinlikte küçülen gözleri, 2017 (İngilizce)",
+   "url": "https://news.unl.edu/article/jeepers-creepers-massive-spider-eyes-shrink-25-in-adulthood"
+  },
+  {
+   "ad": "Kur'an Hiç Tükenmeyen Mucize, s. 170"
+  }
+ ]
+}

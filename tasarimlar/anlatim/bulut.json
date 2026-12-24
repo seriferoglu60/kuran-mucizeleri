@@ -1,0 +1,120 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet hangi sırayı izliyor?",
+   "paragraflar": [
+    {
+     "m": "Nûr 43 bir gök olayını adım adım anlatır: bulutlar sürülür, bir araya getirilir, üst üste yığılır. Ardından yağmur, dolu ve şimşek gelir.",
+     "k": [],
+     "ayet": "24:43",
+     "parca": "sonra onları bir araya getirip üstüste yığıyor"
+    },
+    {
+     "m": "Zemahşerî, yığılma için kullanılan kelimeyi kat kat bulut diye açıklar. Yağmurun çıktığı yer de bulutların arasındaki aralıklardır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "“Gökteki dağlar” ne demek?",
+   "paragraflar": [
+    {
+     "m": "Müfessirler burada birleşmedi. Beyzâvî dağları, dolu taşıyan büyük bulut kümeleri olarak anlar. Bulut benzetmesi demek ki yeni değildir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Mâtürîdî daha temkinlidir. Gökte kar ve doludan dağlar bulunabileceği görüşünü aktarır, ama ayetin bunu açıkça söylemediğini ve yerlerinin bilinmediğini belirtir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Eskiler yağmurun nasıl oluştuğunu biliyor muydu?",
+   "paragraflar": [
+    {
+     "m": "Bir ölçüde evet. Râzî, tabiat bilginlerinin yağmuru, karı ve doluyu buharın soğuyup yoğunlaşmasıyla açıkladığını aktarır. Kendisi bunu inanç gerekçeleriyle eleştirir ve asıl yaratanın Allah olduğunu vurgular.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Beyzâvî de soğuk tabakaya çıkan buharın yağmur, kar ya da doluya dönüştüğünü yazar. Yani yoğunlaşma bilgisi klasik tefsirlere girmişti.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Dolu bulutta nasıl büyür?",
+   "paragraflar": [
+    {
+     "m": "Fırtınanın yukarı çıkan havası yağmur damlalarını çok soğuk katlara taşır ve damlalar donar. Buz tanesi, üzerine çarpıp donan su damlalarıyla büyür.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yukarı akım taneyi artık taşıyamayınca dolu yere düşer.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Dolu, bulutun en tepesinde büyümez. Yaklaşık eksi 40 derecenin altında büyümesi için gereken sıvı su kalmaz.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Dağ benzetmesi neden dikkat çekiyor?",
+   "paragraflar": [
+    {
+     "m": "Ahmet Vefa Temel, ayetlerdeki hava olaylarını incelediği makalesinde benzetmeyi fırtına bulutunun görünüşüyle uyumlu bulur. Bu bulutlar dikey büyür ve dağı andırır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu görünüş yerden de seçilebilir. Benzetme bu yüzden hem eski okura hem bugünküne seslenir.",
+     "k": []
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: ayet bulutların birleşip yığılmasını, ardından yağmur ve doluyu anlatır. Dolu da güçlü yukarı akımı olan fırtına bulutlarında oluşur.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: ayetin fırtına bulutunun iç işleyişini haber verdiği. Eski müfessirler aynı sözleri gözlemle ve çağlarının tabiat bilgisiyle açıkladı.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Ahmet Vefa Temel, “Kur'ân'daki Meteorolojik Kavramların Değerlendirilmesi”, Diyanet İlmî Dergi 57/1 (2021), s. 75-104",
+   "url": "https://dergipark.org.tr/tr/download/article-file/1254963"
+  },
+  {
+   "ad": "NOAA Ulusal Şiddetli Fırtınalar Laboratuvarı, dolu nasıl oluşur? (İngilizce)",
+   "url": "https://nssl.noaa.gov/education/svrwx101/hail"
+  }
+ ]
+}

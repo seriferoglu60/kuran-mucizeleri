@@ -1,0 +1,37 @@
+{
+ "id": "irem",
+ "bolumler": [
+  {"baslik": "Fecr suresi neden İrem'i anar?", "paragraflar": [
+   {"m": "Sure, güçlü oldukları hâlde yok olan toplulukları art arda hatırlatır: Âd, Semûd ve Firavun. İrem adı Kur'an'da burada, Âd'ın hemen yanında geçer. Anlatılan bir yer tarifi değil, güce güvenmenin sonudur.", "k": [1]},
+   {"m": "Ayet İrem'i eşsiz bir güçle anar:", "k": [], "ayet": "89:8", "parca": "Ki ülkeler içinde onun benzeri yaratılmamıştı,"}
+  ]},
+  {"baslik": "Şehir mi, kabile mi?", "paragraflar": [
+   {"m": "Müslüman tarihçiler İrem'i önce bir kişi adı olarak tanır: Nuh'un oğlu Sâm'ın soyundan gelen bir ata. Bir görüşe göre Âd'ın bir kolu adını bu atadan almıştır. İslam öncesi şiirde de İrem adlı bir Arap kabilesi geçer.", "k": [1]},
+   {"m": "İbn Kesîr, “benzeri yaratılmamış” sözünün binaları değil kabileyi anlattığı görüşünü doğru bulur. İbn Haldûn da bu adda bir şehir olmadığını, İrem'in kabile adı olduğunu savunur.", "k": [1, 2]},
+   {"m": "En yaygın anlatı ise başkadır: Hadramut ile San'a arasında, Şeddâd'ın kurduğu görkemli bir şehir. Bu anlatı zamanla efsanelerle süslenmiştir. Şehrin kalıntılarını bulduğu söylenen Abdullah b. Kılâbe'nin hikâyesine dayanak yapılan hadis de sahih sayılmaz.", "k": [1]}
+  ]},
+  {"baslik": "“Direkler” neyi anlatıyor?", "paragraflar": [
+   {"m": "Bir açıklamaya göre Âd, sağlam direkler üzerinde yükselen evlerde yaşıyordu. Sitedeki meal parantez içinde “yüksek binaları” der. Başka bir açıklama, bu sözün Âd'ın hükümdarlık evini anlattığıdır.", "k": [2]}
+  ]},
+  {"baslik": "Yeri için neler söylendi?", "paragraflar": [
+   {"m": "İskenderiye ve Dımaşk (Şam) eskiden önerilmiş adaylardandır. Taberî ikisini de kabul etmez, çünkü Kur'an Âd'ı Ahkâf bölgesiyle anar ve bu şehirler o tarife uymaz.", "k": [1]},
+   {"m": "Bazı çağdaş araştırmacılar İrem'i Akabe'nin yaklaşık 25 kilometre doğusundaki Rem dağıyla ilişkilendirir. Bu görüş de adayı Yemen'den çok uzağa, Arabistan'ın kuzeybatısına taşır.", "k": [1]}
+  ]},
+  {"baslik": "Uzaydan bulunan şehir İrem miydi?", "paragraflar": [
+   {"m": "1980'lerde belgeselci Nicholas Clapp, efsanelerdeki Ubar'ı aramak için NASA'nın uzmanlarına başvurdu. Uydu ve radar görüntülerindeki eski çöl yolları izlenince Umman'daki Şisr'a varıldı. Kazıda surlar, kuleler ve bir kale ortaya çıktı. Kale, zemindeki kireç taşının çökmesiyle yıkılmış görünüyor.", "k": [3, 4]},
+   {"m": "Burası günlük (tütsü) taşıyan kervanların durağıydı. NASA'nın bir sayfası yerleşimi MÖ 2800 ile MS 300 arasına koyar; bir başkası çöküşü MS 300-500 arasında gösterir. Efsanelerde Ubar'ın İrem diye de anılması, iki adın birleştirilmesine yol açtı.", "k": [3, 4]},
+   {"m": "Ancak kazıda yerin adını veren bir yazıt çıkmadı. NASA'dan Ron Blom bilmediklerini açıkça söyler; ona göre burası, efsanedeki şehirden küçük bir ticaret durağıydı. Kazının arkeoloğu Juris Zarins de Ubar'ı bir şehrin değil, bir bölgenin ve halkın adı sayar.", "k": [3, 5]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: Şisr'da çok eski ve önemli bir kervan durağı bulundu. Orada İrem ya da Ubar adını taşıyan bir yazıt ise bulunmadı.", "k": [3]},
+   {"m": "Yorum olan: buranın İrem olduğu, hatta İrem'in bir şehir olduğu. Müfessirler bile bu konuda ayrı düşünür. Ayetin ibret mesajı bu tartışmanın sonucuna bağlı değildir.", "k": [1, 2]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “İrem” (Ömer Faruk Harman)", "url": "https://islamansiklopedisi.org.tr/irem"},
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Fecr 89:8 (quran.com, İngilizce)", "url": "https://quran.com/tr/fecr/8/tafsirs"},
+  {"ad": "NASA Earth Observatory, uzay arkeolojisinin kökenleri (İngilizce)", "url": "https://earthobservatory.nasa.gov/Features/SpaceArchaeology"},
+  {"ad": "NASA JPL, kayıp şehir Ubar'ın radar görüntüsü, PIA01721 (İngilizce)", "url": "https://www.jpl.nasa.gov/images/pia01721-space-radar-image-of-the-lost-city-of-ubar/"},
+  {"ad": "PBS NOVA, Juris Zarins ile söyleşi (İngilizce)", "url": "https://www.pbs.org/wgbh/nova/ubar/zarins/"}
+ ]
+}

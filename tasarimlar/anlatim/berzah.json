@@ -1,0 +1,38 @@
+{
+ "bolumler": [
+  {"baslik": "“İki deniz” Kur'an'da nerelerde geçiyor?", "paragraflar": [
+   {"m": "“İki deniz” sözü Kur'an'da beş yerde geçer: Kehf, Furkân, Neml, Fâtır ve Rahmân surelerinde. Kehf'teki yer farklıdır. Orada Hz. Mûsâ'nın yolculuğu anlatılırken iki denizin birleştiği bir yerden söz edilir.", "k": [1]},
+   {"m": "Suların birinin tatlı, ötekinin tuzlu olduğu yalnız Furkân ve Fâtır surelerinde açıkça söylenir. Rahmân suresi aradaki engeli anar, ama suların tadından söz etmez.", "k": [1]},
+   {"m": "Ayetlerin amacı bir coğrafya dersi vermek değildir. Rahmân suresinde bu sahne nimetler arasında sayılır ve ardından şu soru gelir:", "k": [], "ayet": "55:21", "parca": "O halde Rabbinizin nimetlerinden hangisini yalanlayabilirsiniz?"}
+  ]},
+  {"baslik": "Aradaki engel nedir?", "paragraflar": [
+   {"m": "Müfessirler bu soruya tek bir cevap vermedi. İlk dönem müfessirlerinden Mücâhid'e göre berzah, gözle görünmeyen bir engeldir; tatlı suyla tuzlu suyun karışmasını önler.", "k": [1]},
+   {"m": "Fahreddin er-Râzî ise daha somut düşünür: ona göre berzah, denizlerin arasındaki kara parçasıdır. Bu okumada iki su yan yana gelip karışmadan durmaz, aralarında toprak vardır.", "k": [1]},
+   {"m": "TDV İslâm Ansiklopedisi'ndeki maddenin yazarı Celal Kırca, yeni deniz araştırmalarının Mücâhid'in görüşünü destekler nitelikte olduğunu yazar ve Bucaille'e dayanır. Bu, yazarın değerlendirmesidir; Râzî'nin okuması da tefsir geleneğinin bir parçasıdır.", "k": [1]}
+  ]},
+  {"baslik": "Hangi sular kastediliyor?", "paragraflar": [
+   {"m": "Bu da kesin değildir. Bazı tefsirler “tatlı deniz” sözünü büyük nehirler olarak anlar ve Dicle ile Nil'i örnek verir. O zaman sahne, nehrin denize döküldüğü yerdir.", "k": [1]},
+   {"m": "Cebelitarık örneği bu okumaya tam uymaz. Orada buluşan iki su da tuzludur: Atlas Okyanusu ve Akdeniz. Bu yüzden Cebelitarık, tatlı suyu açıkça anan Furkân 53'ün örneği sayılamaz; olsa olsa Rahmân suresi için düşünülebilir.", "k": [1, 2]}
+  ]},
+  {"baslik": "Sular neden hemen karışmıyor?", "paragraflar": [
+   {"m": "İşin temelinde ağırlık farkı var. Suda çözünen tuz suyu ağırlaştırır; aynı hacimdeki tatlı su daha hafiftir.", "k": [3]},
+   {"m": "Büyük nehirler denize çok su taşır. Mississippi ve Yangtze gibi nehirlerde tatlı suyun tuzlu suyla karışması çoğu zaman kıyıdan çok uzakta tamamlanır. Yani engel, suları sonsuza kadar ayıran bir duvar değildir; karışmayı geciktiren bir sınırdır.", "k": [4]}
+  ]},
+  {"baslik": "Eskiler bunu biliyor muydu?", "paragraflar": [
+   {"m": "Bir bölümünü evet. Aristoteles, Kur'an'dan yaklaşık bin yıl önce tuzlu suyun tatlı sudan ağır olduğunu yazmıştı. Aynı yükü taşıyan geminin nehirde neredeyse battığını, denizde ise rahatça yüzdüğünü söyler. Çok tuzlu suda yumurtanın yüzdüğünü de örnek verir.", "k": [3]},
+   {"m": "Bucaille de tatlı ve tuzlu suyun hemen karışmamasını iyi bilinen ve sık görülen bir olay sayar. Demek ki nehir ağzındaki manzara, orada yaşayanların gözlemine kapalı değildi.", "k": [5]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: tuzlu su daha ağırdır, tatlı suyla tuzlu su bazı büyük nehir ağızlarında hemen karışmaz. Sonunda ise karışırlar.", "k": [3, 4, 5]},
+   {"m": "Yorum olan: ayetlerdeki engelin bu yoğunluk sınırı olduğu. Mücâhid'in görünmeyen engel açıklaması buna yakındır, Râzî'nin kara parçası açıklaması ise başka bir yön gösterir.", "k": [1]},
+   {"m": "Ayetin tasviri, nehirle denizin buluştuğu yerde görülen manzaraya güzel uyar. Bunu o çağda hiç bilinemeyecek bir bilgi diye sunmak ise eldeki kaynaklarla desteklenmez.", "k": [3, 5]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Bahreyn” (Celal Kırca), c. 4, s. 491-492", "url": "https://islamansiklopedisi.org.tr/bahreyn--kuran"},
+  {"ad": "Kur'an Hiç Tükenmeyen Mucize, s. 131"},
+  {"ad": "Aristoteles, Meteoroloji, 2. kitap, 2-3. bölümler (MIT Classics, İngilizce)", "url": "https://classics.mit.edu/Aristotle/meteorology.2.ii.html"},
+  {"ad": "Bucaille, The Bible, The Qur'an and Science, s. 120"},
+  {"ad": "Bucaille, The Bible, The Qur'an and Science, s. 119"}
+ ]
+}

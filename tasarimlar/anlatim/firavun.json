@@ -1,0 +1,33 @@
+{
+ "id": "firavun",
+ "bolumler": [
+  {"baslik": "Ayet hangi anı anlatıyor?", "paragraflar": [
+   {"m": "Yûnus 90-92, denizdeki son anı anlatır. Firavun boğulurken iman ettiğini söyler, ama bu söz artık geç kalmıştır. Ardından bedeninin kurtarılacağı bildirilir. Kurtulan, canı değil cansız bedenidir.", "k": [1, 2]},
+   {"m": "Ayet amacı da açıklar:", "k": [], "ayet": "10:92", "parca": "Senden sonra geleceklere ibret olması için"}
+  ]},
+  {"baslik": "İlk müfessirler ne anladı?", "paragraflar": [
+   {"m": "İbn Kesîr'in İbn Abbas'tan ve başka ilk dönem âlimlerinden aktardığına göre, İsrailoğullarından bazıları Firavun'un öldüğüne inanamadı. Bunun üzerine deniz, onun cansız bedenini yüksekçe bir yere attı. Üzerinde tanınan zırhı vardı. Böylece ölümünden emin oldular.", "k": [2]},
+   {"m": "Bu açıklamada kurtarma, o gün olup biten bir olaydır. Ancak beden, sonraki kuşaklar için de bir işaret sayılır. Bedenin yüzyıllar boyu saklanacağı ise bu tefsirde söylenmez.", "k": [2]}
+  ]},
+  {"baslik": "“Firavun” bir isim mi?", "paragraflar": [
+   {"m": "Hayır, bir unvandır. Mısır dilinde “büyük ev” anlamına gelen bir sözden gelir ve önce sarayı anlatırdı. Kral için kullanılması yaklaşık MÖ 1370'lerden sonradır.", "k": [1]},
+   {"m": "Kur'an bu unvanı yalnız Musa dönemindeki kral için kullanır. Yusuf dönemindeki hükümdardan ise “melik”, yani kral diye söz eder.", "k": [1]},
+   {"m": "Unvan kişiyi göstermediği için kimlik tartışması açıktır. En çok anılan adaylar II. Ramses ile oğlu Merneptah'tır. İslam rivayetlerinde ise Ebü'l-Abbas b. Velîd gibi başka adlar geçer.", "k": [1]}
+  ]},
+  {"baslik": "Mumyalar bu konuda ne söylüyor?", "paragraflar": [
+   {"m": "Kahire'deki müzede duran tanıtım yazısı, Merneptah'ın MÖ 1213-1203 arasında hüküm sürdüğünü ve yaklaşık 60 yaşında öldüğünü söyler. Damar sertliği, eklem iltihabı ve diş çürükleri de orada anılır.", "k": [3]},
+   {"m": "Bu bilgiler yaşlı ve hasta bir kralı gösterir. Boğulduğunu göstermez. Bucaille boğulma ya da şiddetli darbe ihtimalini öne çıkarır, ama bu onun değerlendirmesidir.", "k": [3, 4]},
+   {"m": "Mısır'da kralların mumyalanması olağandı. Bu yüzden bir kral bedeninin bugüne ulaşması tek başına ayırt edici sayılmaz. TDV İslâm Ansiklopedisi başka bir yol izler: Ayetteki Firavun'un mumyalanmadan korunduğunu belirtir. Bu görüş, bilinen kral mumyalarıyla kurulan bağdan ayrılır.", "k": [1]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: Ayet, boğulan Firavun'un bedeninin sonrakilere ibret olsun diye kurtarılacağını söyler. Eski Mısır krallarından bazılarının bedenleri de bugün görülebilir.", "k": [2, 3]},
+   {"m": "Yorum olan: ayetteki kişinin bu mumyalardan biri, özellikle de Merneptah olduğu. Okuduğumuz kaynaklar bunu gösteren kesin bir belge sunmuyor. Ayetin ilk anlaşılan anlamı, bedenin o gün kıyıya çıkarılmasıdır; mumya okuması buna sonradan eklenmiştir.", "k": [1, 2, 4]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Firavun”", "url": "https://islamansiklopedisi.org.tr/firavun"},
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Yûnus 10:92 (quran.com, İngilizce)", "url": "https://quran.com/10/92/tafsirs"},
+  {"ad": "Kaliforniya Üniversitesi Irvine, Mısır mumyalarında damar sertliği araştırması (İngilizce)", "url": "https://news.uci.edu/?p=18859"},
+  {"ad": "Bucaille, The Bible, The Qur'an and Science, s. 156-157"}
+ ]
+}

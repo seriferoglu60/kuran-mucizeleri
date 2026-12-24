@@ -1,0 +1,133 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet arıya ne söylüyor?",
+   "paragraflar": [
+    {
+     "m": "İki ayet bir yol çizer: önce ev, sonra yiyecek, sonra yollar, en sonda bal. Arının ev kuracağı yerler de sayılır: dağlar, ağaçlar ve insanların yaptığı çardaklar. Yani hem yabani arı hem insanın baktığı arı sözün içindedir.",
+     "k": []
+    },
+    {
+     "m": "Anlatım bir çağrıyla biter. Okuyandan istenen, arıya bakıp düşünmesidir:",
+     "k": [],
+     "ayet": "16:69",
+     "parca": "Elbette bunda düşünen bir kavim için büyük bir ibret vardır."
+    }
+   ]
+  },
+  {
+   "baslik": "Arıya vahiy gelir mi?",
+   "paragraflar": [
+    {
+     "m": "Ayetin aslında arı için vahiy kökünden bir fiil kullanılır. Diyanet tefsiri bunu peygamberlere gelen vahiy gibi anlamaz; ilham diye açıklar. Allah canlıya, yararlı olanı alıp zararlıdan kaçınma ve geçimini sağlama becerisi vermiştir. Tefsir, psikolojinin buna içgüdü dediğini de ekler.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Aynı tefsir, arının kendi balmumuyla altıgen gözler kurmasını bu beceriye örnek gösterir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Evin malzemesi nereden gelir?",
+   "paragraflar": [
+    {
+     "m": "Arı, yuvasının malzemesini kendi bedeninde üretir. Yaklaşık 6-12 günlük işçi arılar, karınlarındaki dört çift bezden ince balmumu pulları salgılar. Bu pulları çiğner, tükürükleriyle karıştırır ve işlenebilir hâle getirirler.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "İşçi arının görevi yaşıyla değişir. Genç işçiler ana arıyı ve öteki işçileri besler. Yaşlı işçiler dışarıda yiyecek toplar; bezleri de artık şekeri parçalayan bir enzim üretir.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "“Yollar” hangi yollar?",
+   "paragraflar": [
+    {
+     "m": "Diyanet tefsiri bu ifadeyi arıların yön bulmasıyla birlikte ele alır. Arılar uçarken güneşin konumu gibi işaretlerden yararlanır, kovanda daire ya da sekiz çizerek yol tarif eder.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bucaille daha temkinlidir. Arıların dansla haberleştiğini anlatır, ama emrin tam olarak neyi kastettiğini bilmenin zor olduğunu söyler.",
+     "k": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Eskiler arıların dişi olduğunu biliyor muydu?",
+   "paragraflar": [
+    {
+     "m": "Bu bilgi tam yerleşmiş değildi, ama büsbütün bilinmez de değildi. Aristoteles, İslam'dan yaklaşık bin yıl önce arılar hakkındaki görüşleri sıralarken, bazılarının erkek arılara erkek, öteki arılara dişi dediğini aktarır. Ana arıya “anne” diyenleri de anar.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Yaygın kanı ise başkaydı: kovanı erkek bir kralın yönettiği sanılıyordu. Charles Butler 1609'da kovanın başındaki arının dişi olduğunu doğru söyledi. Tartışmayı Swammerdam'ın 1737'de basılan çalışması kapattı.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Bu yüzden “o dönemde hiç kimse bilemezdi” demek fazla kesin olur. Doğru görüş vardı, ama tartışmalıydı ve kanıtlanmamıştı.",
+     "k": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: peteği yapan, yiyecek toplayan ve balı hazırlayan arılar işçilerdir; işçi arılar da dişidir.",
+     "k": [
+      2,
+      5
+     ]
+    },
+    {
+     "m": "Yorum olan: ayetteki dişi kipin bunu bildirdiği. Arapçada bu kip, kelimenin dilbilgisindeki cinsinden de gelebilir; konu sayfadaki soru-cevaplarda anlatılır.",
+     "k": []
+    },
+    {
+     "m": "Ayetin kendi vurgusu daha geniştir. Küçük bir canlının düzenli işine bakıp düşünmeye çağırır.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Diyanet, Kur'an Yolu tefsiri, Nahl 16:68-69",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Nahl-suresi/1969/68-69-ayet-tefsiri"
+  },
+  {
+   "ad": "Michigan State Üniversitesi, bal arısı anatomisi (İngilizce)",
+   "url": "https://bees.msu.edu/honey-bee-anatomy"
+  },
+  {
+   "ad": "Bucaille, The Bible, The Qur'an and Science, s. 128-129"
+  },
+  {
+   "ad": "Michael S. Engel, “Aristotle's Historia Animalium and Apis reproduction”, Journal of Melittology 4, 2013 (İngilizce)",
+   "url": "https://journals.ku.edu/melittology/article/download/4455/4163"
+  },
+  {
+   "ad": "Kur'an Hiç Tükenmeyen Mucize, s. 163"
+  }
+ ]
+}

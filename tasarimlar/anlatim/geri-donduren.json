@@ -1,0 +1,32 @@
+{
+ "bolumler": [
+  {"baslik": "Yemin neyle tamamlanıyor?", "paragraflar": [
+   {"m": "Bu ayet tek başına durmaz, bir çiftin ilk yarısıdır. Ardından gelen ayette bu kez yarılan yere yemin edilir.", "k": [2]},
+   {"m": "TDV İslâm Ansiklopedisi bu çifti şöyle açıklar: bir yanda çeşitli hava olaylarına sahne olan gök, öbür yanda bağrından bitkiler çıkaran yer.", "k": [1]},
+   {"m": "Gökten inen yağmur ile yerden çıkan bitki böylece yan yana gelir. Diyanet Vakfı meali de yağmuru parantez içinde belirtir:", "k": [], "ayet": "86:11", "parca": "Dönüş sahibi olan (yağmur yağdıran) göğe, yemin ederim ki,"}
+  ]},
+  {"baslik": "İlk müfessirler “dönüş”ü nasıl anladı?", "paragraflar": [
+   {"m": "İbn Kesîr tefsirinin kısaltılmış baskısı, İbn Abbas'tan iki açıklama aktarır. Birine göre kelime yağmur demektir, ötekine göre yağmur taşıyan bulut. Yağmurun yağıp sonra yeniden yağması da ondan nakledilir.", "k": [2]},
+   {"m": "Katâde ise işe rızık yönünden bakar. Gök, canlıların rızkını her yıl yeniden getirir; bu olmasa insanlar da hayvanları da yok olurdu.", "k": [2]},
+   {"m": "Sonraki ayetteki yarılan yer de bu kaynakta bitkinin çıkması için açılan toprak diye açıklanır. İbn Abbas'ın yanında İkrime, Dahhâk, Hasan-ı Basrî ve Katâde de böyle anlar.", "k": [2]}
+  ]},
+  {"baslik": "Dönüş fikri yeni mi?", "paragraflar": [
+   {"m": "Tekrarlanan bir dönüş düşüncesi, bu eski açıklamaların içinde zaten vardır. Ama burada dönen şey yağmur ve rızıktır; atmosfer katmanlarından ya da ışınlardan söz edilmez.", "k": [2]},
+   {"m": "Bugünkü yazarlar aynı kelimeyi genişletir. Hiç Tükenmeyen Mucize, buharlaşan suyun uzayda neden kaybolmadığını sorar ve ayeti atmosferin alt katmanıyla ilişkilendirir.", "k": [3]}
+  ]},
+  {"baslik": "Manyetik alan geri mi çeviriyor?", "paragraflar": [
+   {"m": "Dünya'nın manyetik bölgesi, Güneş'ten sürekli gelen parçacık akımına ve Güneş fırtınalarına karşı gezegeni korur. Bu yönüyle “geri çevirme” sözü akla gelebilir.", "k": [4]},
+   {"m": "Fakat işin bir yanı daha var: gelen parçacıkların bir kısmı geri dönmez, yakalanır. Van Allen kuşakları bu yakalanmış parçacıklardan oluşur ve ancak 1958'de bulundu. Demek ki “gök her şeyi geri çevirir” demek doğru olmaz.", "k": [4]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: yağmur anlamı ilk dönem müfessirlerinden beri bilinir ve ardından gelen, bitkiden söz eden ayetle uyumludur.", "k": [1, 2]},
+   {"m": "Yorum olan: kelimenin radyo dalgalarını, ışınları ya da manyetik alanı anlattığı. Kelimenin “döndürmek” anlamı böyle düşünmeye kapı açar, ama ayet bunları saymaz.", "k": [3]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Târık Sûresi” (Bekir Topaloğlu), c. 40, s. 22-23", "url": "https://islamansiklopedisi.org.tr/tarik-suresi"},
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, Târık 86:11-17 (quran.com, İngilizce)", "url": "https://quran.com/tarik/11/tafsirs"},
+  {"ad": "Kur'an Hiç Tükenmeyen Mucize, s. 97-98"},
+  {"ad": "NASA, Van Allen kuşakları (İngilizce)", "url": "https://science.nasa.gov/biological-physical/stories/van-allen-belts/"}
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet kime sesleniyor?",
+   "paragraflar": [
+    {
+     "m": "Ayetler, kendini yeterli görüp azan ve başkalarını ibadetten alıkoyan bir insanı uyarır. Tefsirlerde bu kişi Ebû Cehil'dir. Uyarı şarta bağlıdır: vazgeçmezse yakalanacaktır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Diyanet'in Kur'an Yolu tefsiri buradan genel bir sonuç da çıkarır. Böyle davranan kişi bir süre serbest bırakılsa bile sonunda karşılığını görür.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Ceza dünyada mı, ahirette mi?",
+   "paragraflar": [
+    {
+     "m": "Ayet bunu açıkça söylemez. Bu yüzden tefsire göre ikisini birden kapsadığı düşünülebilir. Ebû Cehil'in Müslümanlar karşısındaki yenilgileri, dünyadaki karşılık olarak anılır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Tefsir, perçemden yakalama sözünü mecaz sayar ve farklı açıklamaları aktarır: cehenneme atılmak, yüzün kararması, alnın damgalanması, alçaltılmak. Bunların hiçbiri beyinle ilgili değildir; hepsi cezanın ağırlığını anlatır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Beyin taramaları yalanı görebiliyor mu?",
+   "paragraflar": [
+    {
+     "m": "Christ ve arkadaşları, insanların yalan söylerken ve doğru söylerken beyin etkinliğini karşılaştıran 12 çalışmayı bir araya getirdi. Yalanda daha çok çalışan bölgelerin çoğu, alnın arkasındaki ön bölgede ya da yakınındaydı.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Araştırmacılar yalanda özellikle çalışma belleğinin, yani bilgiyi kısa süre akılda tutma becerisinin önemli göründüğünü yazar. Aynı bölgeler yalanla ilgisi olmayan işlerde de çalışır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bölgelerin hepsi önde değildir; yan ve arka tarafta, çeper lobunda da yalanla ilişkili alanlar çıkmıştır.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bu çalışmaların sınırı ne?",
+   "paragraflar": [
+    {
+     "m": "Laboratuvarda istenen yalan, gerçek hayattaki yalana benzemeyebilir. İnceleme de ham verileri yeniden çözümlemedi, yayımlanmış sonuçları birleştirdi. Yazarlar, ortak ön bölgelerin yalanda tam olarak ne yaptığını söylemenin zor olduğunu belirtir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bu yüzden “ön lob yalanın merkezidir” cümlesi, bilimin bugün söylediğinden fazlasını söyler. Bölgelerin çoğu, dikkat ve davranışı yönetme gibi genel zihin işleriyle ortaktır.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Yorum nerede zorlanıyor?",
+   "paragraflar": [
+    {
+     "m": "Bilimsel yorum için ölçüt koyan al-Muslih iki şey ister: metindeki işaret açık olmalı ve kelime, ilk muhatapların anladığı anlam gözetilerek okunmalıdır. Burada geçen kelime alın ya da perçemdir. Beyne geçmek için okuyucunun bir adım daha atması gerekir.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Yorumu savunan için dikkat çekici olan, yalan ile alnın yan yana gelmesidir. Karşı görüş ise sıfatların kişiye ait olduğunu, alnın da onu temsil ettiğini hatırlatır. Tefsirdeki mecaz açıklaması ikinci okumaya yakındır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: yalan söylerken beynin ön bölgeleri de çalışır. Ayet ise ibadeti engelleyen, yalancı ve günahkâr bir insanı uyarır.",
+     "k": [
+      1,
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: “alın” kelimesinin beynin ön lobunu anlattığı. Ayet beyinden söz etmez, bilim de yalana ayrılmış tek bir merkez göstermez.",
+     "k": [
+      2,
+      3
+     ]
+    },
+    {
+     "m": "Bu benzerlik üzerinde düşünülebilir. Ama ayetin asıl sözü beyin hakkında değil, insanın yaptıklarından sorumlu olduğu hakkındadır.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Diyanet, Kur'an Yolu Tefsiri, Alak 15-16",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Alak-suresi/6121/15-16-ayet-tefsiri"
+  },
+  {
+   "ad": "Christ ve ark., yalan üzerine 12 beyin görüntüleme çalışmasının birleşik incelemesi, Cerebral Cortex 19/7 (2009), s. 1557-1566 (İngilizce)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2693617"
+  },
+  {
+   "ad": "al-Muslih, Scientific Miracles: Guidelines, s. 30-31"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet neyi anlatıyor?",
+   "paragraflar": [
+    {
+     "m": "Zâriyât 47 göğün kuruluşundan söz eder. Hemen ardından gelen ayet yeryüzünün döşenmesine geçer. Râzî bu ikiliyi bir benzetmeyle açıklar: gök bir binaya, yer bir döşeğe benzer.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Mealde “ellerimizle” diye geçen kelime “güç” anlamına da gelir. İki okuma da aynı yere çıkar: göğün yapısı Allah'ın kudretine bağlanır.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "“Genişleticiyiz” sözü kaç türlü anlaşıldı?",
+   "paragraflar": [
+    {
+     "m": "Diyanet'in tefsiri üç açıklama sıralar. Birincisi güçle ilgilidir: Allah'ın gücü geniştir ve yarattıkları bu gücü azaltmaz.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "İkincisi rızıkla ilgilidir: Allah bolluk verir, darlığı giderir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Üçüncüsü evrenle ilgilidir: ayet, evrenin büyümesine işaret eder. Tefsir bunu bugünkü genişleme teorisiyle ilişkilendirir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Göğün genişletilmesi yalnız modern bir okuma mı?",
+   "paragraflar": [
+    {
+     "m": "Tam olarak değil. Hayati Aydın'ın aktardığına göre, “Allah göğü genişletti” açıklaması Taberî'nin tefsirinde de nakledilir. Demek ki kelimeyi gökle birlikte düşünmek teleskoplardan çok eskidir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yine de bu eski açıklama, gökadaların birbirinden uzaklaştığını söylemez. O bağlantıyı bugünün okurları kurar. Aydın da tercihini açıkça gerekçelendirir: bugünkü bilimsel verilerin bu yorumu desteklemesi onun için bir tercih sebebidir.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bilim genişlemeye nasıl ulaştı?",
+   "paragraflar": [
+    {
+     "m": "Önce hesap geldi. Friedmann ve Lemaître, evrenin durağan olmadığını denklemlerle gösterdi. Gözlem desteği 1929'da eklendi.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Fikir hemen benimsenmedi. Kendi denklemleri bu sonuca götürdüğü hâlde Einstein bile başta buna inanmadı.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Zamanla kavram yerleşti. Bucaille, tartışmanın artık yalnız genişlemenin hangi biçimde gerçekleştiği üzerine olduğunu yazar.",
+     "k": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Ayeti bilimle açıklarken nerede durmalı?",
+   "paragraflar": [
+    {
+     "m": "Diyanet'in tefsiri başka bir ayeti, Enbiyâ 30'u açıklarken genel bir uyarı yapar: ayetleri bilimsel teorilerle açıklamak her zaman ve her ayet için isabetli bir yöntem değildir. Aynı yerde bu bilgilerin ayeti daha iyi anlamaya yardım edebileceğini de söyler.",
+     "k": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: evren genişliyor ve bilim bunu 20. yüzyılda anladı.",
+     "k": [
+      3,
+      5
+     ]
+    },
+    {
+     "m": "Yorum olan: ayetteki kelimenin bu olayı anlattığı. Kelime göğün genişletilmesi anlamına elverişlidir ve bu anlam eskiden de bilinir. Ama güç ve rızık açıklamaları da tefsirlerde yerini korur.",
+     "k": [
+      1,
+      2
+     ]
+    },
+    {
+     "m": "Bu yüzden ayetle keşif arasındaki yakınlık dikkat çekicidir, fakat tek başına kesin bir delil sayılmamalıdır.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Diyanet İşleri Başkanlığı, Zâriyât 51:47-49 tefsiri",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Z%C3%A2riy%C3%A2t-suresi/4722/47-49-ayet-tefsiri"
+  },
+  {
+   "ad": "Hayati Aydın, “Bilimsel Tefsirle İlgili Bazı Analizler”, BÜİFD, sayı 12 (2018/2), s. 31-44",
+   "url": "https://dergipark.org.tr/tr/download/article-file/616432"
+  },
+  {
+   "ad": "Kur'an'ın Bilimsel Mucizeleri, s. 7"
+  },
+  {
+   "ad": "Kur'an Hiç Tükenmeyen Mucize, s. 24"
+  },
+  {
+   "ad": "Bucaille, The Bible, The Qur'an and Science, s. 111"
+  },
+  {
+   "ad": "Diyanet İşleri Başkanlığı, Enbiyâ 21:30-33 tefsiri",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-33-ayet-tefsiri"
+  }
+ ]
+}

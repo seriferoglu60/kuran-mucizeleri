@@ -1,0 +1,31 @@
+{
+ "bolumler": [
+  {"baslik": "Dağınık sayfalardan tek kitaba", "paragraflar": [
+    {"m": "İslam kaynaklarına göre vahiy önce dağınık parçalara yazıldı. Hz. Ebû Bekir döneminde bu yazılar bir araya getirildi. Bu ilk derlemeden çoğunlukla “suhuf”, yani sayfalar diye söz edilir.", "k": [1]},
+    {"m": "Hz. Osman döneminde, Hz. Hafsa'daki sayfalar esas alınarak yeni nüshalar yazdırıldı. Sureler Fâtiha'dan Nâs'a sıralandı. Kişilerin elindeki özel nüshaların ise yok edilmesi istendi. İbn Mes'ûd ve Ammâr b. Yâsir buna itiraz etti.", "k": [1]}
+  ]},
+  {"baslik": "Hz. Osman kaç mushaf yazdırdı?", "paragraflar": [
+    {"m": "Kaynaklar farklı sayılar verir. Yazım farklarına bakılınca en az altı nüsha olduğu anlaşılıyor: Mekke, Medine, Kûfe, Basra, Şam ve halifenin kendi yanında tuttuğu “imam” mushaf. Yemen, Bahreyn ve Mısır gibi yerlere gönderildiği söylenenler için böyle bir kayıt yok.", "k": [1]}
+  ]},
+  {"baslik": "Bu nüshalardan biri bugün elimizde mi?", "paragraflar": [
+    {"m": "Topkapı ve Taşkent'teki mushaflar için uzun süre bu söylendi. Tayyar Altıkulaç'ın incelemeleri bu iddiayı doğrulamadı. TDV İslâm Ansiklopedisi, bunların da içinde olduğu birkaç eski yazmayı yaklaşık olarak 7. yüzyıl sonu ile 8. yüzyıl arasına yerleştirir.", "k": [1]},
+    {"m": "Yani bu yazmalar çok eskidir, ama Hz. Osman'ın yazdırdığı nüshaların kendisi olarak gösterilemiyor.", "k": [1]}
+  ]},
+  {"baslik": "Birmingham yapraklarını önemli yapan ne?", "paragraflar": [
+    {"m": "Birmingham Üniversitesi'ndeki parşömen, 18, 19 ve 20. surelerden bölümler taşır. Yazısı, Arap yazısının erken biçimlerinden olan hicâzîdir.", "k": [2]},
+    {"m": "2014'te Oxford Üniversitesi'nde yapılan ölçüm, parşömeni %95,4 olasılıkla 568-645 yılları arasına tarihledi. Bu aralık Hz. Muhammed'in yaşadığı döneme çok yakındır. Üniversite, ölçümün metni değil parşömeni tarihlediğini belirtir. Yazı deriden sonra yazılmış olmalıdır; ne kadar sonra olduğunu bu test söylemez.", "k": [2]}
+  ]},
+  {"baslik": "Eski yazı bugünkünden neden farklı görünür?", "paragraflar": [
+    {"m": "Harekeler ve benzer harfleri ayıran noktalar zamanla geliştirildi. Ebü'l-Esved ed-Düelî harekeleri noktalarla gösterdi. Nasr b. Âsım ve İbn Ya'mer benzer harfleri noktaladı. Halîl b. Ahmed'in katkılarıyla işaretler çoğaldı.", "k": [1]},
+    {"m": "Bazı kelimelerin yazılışı da okunuşuna tam uymaz. Kimi âlimler bunu kâtiplerin yetersizliğine, kimileri dönemin yazı alışkanlığına bağladı. Bu yazımın vahye dayandığını savunanlar da oldu.", "k": [1]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+    {"m": "Kesin olan: Kur'an metnini taşıyan çok erken yazmalar var. Birmingham parşömeninin derisi büyük olasılıkla 7. yüzyılın ortasından öncesine ait.", "k": [2]},
+    {"m": "Yorum olan: bunun ilahî korumanın sonucu olduğu. Hicr suresindeki söz bir inanç bildirimidir; yazmalar metnin tarihini aydınlatır, bu inancı ise laboratuvar ölçemez.", "k": [], "ayet": "15:9", "parca": "elbette onu yine biz koruyacağız."}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Mushaf” (Mehmet Emin Maşalı ve diğerleri), c. 31", "url": "https://islamansiklopedisi.org.tr/mushaf"},
+  {"ad": "Birmingham Üniversitesi, Birmingham Kur'an yazması nedir? (İngilizce)", "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/what-is"}
+ ]
+}

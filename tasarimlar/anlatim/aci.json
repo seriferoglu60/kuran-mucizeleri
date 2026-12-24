@@ -1,0 +1,131 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Ayet neyi anlatıyor?",
+   "paragraflar": [
+    {
+     "m": "Ayet, inkâr edenlerin ahirette göreceği azabı anlatır. Derileri yanıp piştikçe yerine başka deriler verilir. Bunun sebebini de kendisi söyler:",
+     "k": [],
+     "ayet": "4:56",
+     "parca": "acıyı duysunlar"
+    },
+    {
+     "m": "Hemen ardından gelen ayet ise iman edip iyi işler yapanların cennetine geçer. Yani iki ayet bir uyarı ile bir müjdeyi yan yana koyar.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Klasik tefsir derinin değişmesini nasıl anladı?",
+   "paragraflar": [
+    {
+     "m": "İbn Kesîr tefsirinin muhtasarı, ateşin bedenin her yanını saracağını söyler. Deri yandıkça yenilenir ki azap kesilmeden sürsün. Vurgu, azabın devam etmesindedir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Aynı yerde bu yenilenmenin nasıl ve ne sıklıkta olacağına dair İbn Ömer ve Hasan-ı Basrî'den gelen sözler aktarılır. Okuduğumuz sayfa bunların sağlamlık derecesini belirtmez.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Bu açıklamada sinirlerden ya da derinin duyu organı oluşundan söz edilmez.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Deri acıyı nasıl haber verir?",
+   "paragraflar": [
+    {
+     "m": "Deride, zarar verebilecek etkilere karşılık veren özel sinir lifleri bulunur. Bunların bir bölümü yalnız sert ve dokuyu zedeleyen etkilere tepki verir. Bir bölümü ise ısıya, güçlü basınca ve aside birlikte duyarlıdır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Sıcak ya da sivri bir şeye dokununca önce ani, ardından gecikmeli ikinci bir acı duyulabilir. Bunun sebebi, haberi taşıyan liflerin farklı hızda olmasıdır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Doku zedelenince bu lifler daha da hassaslaşabilir. Yaralı yere dokunmanın daha çok acıtması bununla ilgilidir.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Acı yalnız deride mi olur?",
+   "paragraflar": [
+    {
+     "m": "Hayır. Acı sırasında beynin birkaç bölgesinde etkinlik görülür. Beyinden omuriliğe inen yollar da gelen acı haberini bastırabilir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Savaş alanındaki gözlemler, yaralanan herkesin mutlaka acı duymadığını göstermiştir. Demek ki deri haberin başladığı yerlerden biridir; acı ise sinir sisteminin bütünüyle ortaya çıkar.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Ayetle tıp arasındaki bağ nasıl kuruluyor?",
+   "paragraflar": [
+    {
+     "m": "Tıp kaynağı, derinin bütün kalınlığını tutan yanıkta sinirlerin de hasar gördüğünü ve o noktada his kalmadığını yazar. Bağı kuranlar buradan yola çıkar: His kaybolunca acının sürmesi için derinin yenilenmesi gerekir.",
+     "k": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: Deride acı haberini başlatan sinir lifleri vardır. Ayet de derinin yenilenmesini acının duyulmasına bağlar.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: Ayetin sinir uçlarını haber verdiği. Ayet sinirden söz etmez ve bu dünyadaki bir yanığı değil, ahireti anlatır. Yanan derinin acı verdiğini herkes kendi tecrübesiyle de bilir.",
+     "k": []
+    },
+    {
+     "m": "Deri ile acı arasındaki bağ ayette açıktır. Bundan tıbbi bir ayrıntı çıkarmak ise okurun yorumudur.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "İbn Kesîr tefsirinin muhtasarı, Nisâ 4:56-57 (quran.com, İngilizce)",
+   "url": "https://quran.com/tr/nisa/56/tafsirs"
+  },
+  {
+   "ad": "E. R. Perl, “Pain mechanisms: A commentary on concepts and issues”, Progress in Neurobiology 94/1 (2011), s. 20-38 (İngilizce)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3138063"
+  },
+  {
+   "ad": "StatPearls, Burn Classification, s. 1"
+  },
+  {
+   "ad": "Nafis, Skin as a Pain Receptor (2019), s. 1"
+  }
+ ]
+}

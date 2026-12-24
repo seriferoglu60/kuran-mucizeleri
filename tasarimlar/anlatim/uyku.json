@@ -1,0 +1,134 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Mağaradakiler kimdi?",
+   "paragraflar": [
+    {
+     "m": "Kıssa, putperest bir toplumda Allah'a inanan birkaç genci anlatır. Gençler taşlanma ya da zorla dinlerinden döndürülme tehlikesi karşısında bir mağaraya sığınır. Köpekleriyle birlikte derin bir uykuya dalar ve yıllar sonra uyanırlar.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Hıristiyan kaynaklarında benzer bir anlatı vardır: Efes'in yedi uyurları. Orada gençler İmparator Decius'un baskısından kaçar. Uyanınca içlerinden biri şehre iner; elindeki eski para şaşkınlığa yol açar. TDV maddesine göre iki anlatının ana hatları uyuşur. Kur'an imparatorun adını vermez.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Ne kadar uyudular, mağara nerede?",
+   "paragraflar": [
+    {
+     "m": "Surede üç yüz yıl ve buna eklenen dokuz yıl geçer. Dokuz yıllık fark, güneş ve ay takvimleri arasındaki farkla açıklanabilir. Bazı müfessirler ise bu sayının, konuyu tartışan insanların sözü olduğunu düşünür; gerçek süreyi Allah bilir. Hıristiyan rivayetlerinde de 158 yıldan 353 yıla kadar değişen süreler vardır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Mağara için Efes, Tarsus ve Amman yakını gibi yerler öne sürülür. Kur'an yeri bildirmez. Râzî de yerin kesin olarak bilinemeyeceğini söyler.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Uyuyan insan sesleri duyar mı?",
+   "paragraflar": [
+    {
+     "m": "Ayetteki “kulağa vurmak” sözü, duymanın engellenmesi diye açıklanır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bugünkü araştırmalar uykuda duyuların tümüyle kapanmadığını gösteriyor. Beynin ortasındaki talamus, uykuda beyin kabuğuna giden bilgiyi azaltan bir kapı gibi düşünülür. Yine de uyaranlar en azından ilk duyu bölgelerine ulaşır.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Ses yeterince güçlüyse uykuyu böler ve insanı uyandırır. Kokular bunu insanda daha az yapar. Derin ve uzun bir uyku anlatılırken kulağın anılması bu yüzden yerinde bir ayrıntıdır; ama gürültünün insanı uyandırdığını herkes gündelik hayattan da bilir.",
+     "k": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Yatak yarası ne zamandır biliniyor?",
+   "paragraflar": [
+    {
+     "m": "Ayet, uyuyan gençler için şu ayrıntıyı verir:",
+     "k": [],
+     "ayet": "18:18",
+     "parca": "Onları sağa sola çevirirdik."
+    },
+    {
+     "m": "Uzun süre hareketsiz yatmanın yara açtığı çok eskiden beri görülüyordu. Beş bin yıldan eski bazı Mısır mumyalarında basınç yarası bulundu. Hipokrat, felçli hastalardaki yaraları tarif etti.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Yaranın basınçla ilişkisi ise çok daha sonra sınandı. Brown-Séquard on dokuzuncu yüzyılda kobaylarla yaptığı çalışmada, basınç önlenince yaranın oluşmadığını gösterdi.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Hemşire Doreen Norton'ın 1950'lerdeki araştırması, hastayı çevirerek basıncı azaltmanın en iyi korunma ve tedavi yolu olduğunu ortaya koydu. Bunun ardından hastaları en az iki saatte bir çevirmek hemşirelikte yerleşti.",
+     "k": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: uzun süre aynı yanda yatmak yara açabilir ve basıncı azaltmak bunu önlemeye yardım eder. Uyuyan beyin de sesi bir ölçüde işlemeyi sürdürür.",
+     "k": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "m": "Yorum olan: ayetlerin bu tıbbi bilgileri öğretmek için indiği. Yaranın kendisi eskiden beri biliniyordu; ayet de çevirmenin sebebini söylemez.",
+     "k": [
+      4
+     ]
+    },
+    {
+     "m": "Yüzyıllar süren bu uyku, kıssada olağanüstü bir olaydır ve tıpla açıklanması beklenmez. Çevrilme ayrıntısı bugünkü bakım bilgisiyle uyumlu, dikkat çekici bir ayrıntı olarak okunabilir.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "TDV İslâm Ansiklopedisi, “Ashâb-ı Kehf” (İsmet Ersöz), c. 3, s. 465-467",
+   "url": "https://islamansiklopedisi.org.tr/ashab-i-kehf"
+  },
+  {
+   "ad": "Kur'an'ın Bilimsel Mucizeleri, s. 44"
+  },
+  {
+   "ad": "Gaeta ve Wilson (2022), uyku ve koku duyusu derlemesi (İngilizce)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9813672"
+  },
+  {
+   "ad": "Basınç yaraları üzerine derleme, tarihçe bölümü, PMC3495374 (İngilizce)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3495374"
+  },
+  {
+   "ad": "İngiliz Geriatri Derneği (BGS), Doreen Norton (İngilizce)",
+   "url": "https://bgs.org.uk/node/3343"
+  }
+ ]
+}

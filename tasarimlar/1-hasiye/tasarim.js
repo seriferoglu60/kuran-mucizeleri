@@ -36,7 +36,7 @@ section=function(s){
   s.id==='demir'&&['kelime','Kelime',`<h2>Kelime ve maden</h2><div class="dan">${O.demirAnlati().map(h=>`<div>${h}</div>`).join('')}</div>`],
   z&&['zaman',GAP[s.id].count?'Sayı':'Zaman',`<h2>${GAP[s.id].count?'Rakamlarla':'Aradan geçen zaman'}</h2>`+z],
   O.modVar(s)&&['incele','İnceleyin',O.modBaslik(s)+O.mod(s)],
-  ['kaynak','Kaynaklar',`<h2>Kitaplardan, birebir</h2>${A.join('')}<details class="kay"><summary>Kaynak kitaplar (${s.kaynaklar.length})</summary>${O.kaynakca(s)}</details>`],
+  ['kaynak','Kaynaklar',`<h2>Kitaplardan, birebir</h2>${A.join('')}<details class="kay"><summary>Kaynak kitaplar (${O.kaynakSay(s)})</summary>${O.kaynakca(s)}</details>`],
   ['itiraz','İtirazlar',`<h2>Sorular ve itirazlar</h2><p class="lede">Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.</p>${O.sorular(s,0)}${s.id==='demir'?`<p class="dan-s">${esc(O.demirAnlati().soru)}</p>`:''}`]].filter(Boolean);
  $('app').innerHTML=`<div class="sayfa">
   <aside class="metin" aria-label="Ayet"><div class="cetvel"><div class="m-u"><span>${esc(refOf(s.hero))}</span><button type="button" id="mAc" aria-expanded="false">Tamamını oku</button></div>

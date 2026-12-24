@@ -1,0 +1,127 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Sure hangi olay üzerine indi?",
+   "paragraflar": [
+    {
+     "m": "Sure Mekke'de, İslam'ın ilk yıllarında indi. TDV maddesine göre Hz. Peygamber'e en yakın akrabasını uyarması emredilmişti. O da Safâ tepesine çıkıp Kureyş'i çağırdı. Amcası Ebu Leheb onu herkesin önünde azarladı. Sure bunun ardından indi.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Ebu Leheb maddesi ise daha geniş bir arka plan verir: ailenin uzun süren eziyetleri. İki anlatım birbirini dışlamaz.",
+     "k": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Bir amca nasıl düşman oldu?",
+   "paragraflar": [
+    {
+     "m": "Asıl adı Abdüluzzâ, künyesi Ebu Utbe idi. Ebu Leheb “alev babası” demektir. Bu adı ona babası vermişti; yüzünün parlaklığı ya da öfkelenince yanaklarının kızarması sebep gösterilir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Peygamberlikten önce araları iyiydi. İki oğlu, Hz. Peygamber'in iki kızıyla evlendirilmişti. Sonra her şey değişti. Ebu Leheb onu yalancılıkla suçladı, peşinden gidip sözlerini yalanladı, evini taşlattı. Surenin inmesinden sonra oğullarına eşlerini boşattı.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Hâşimoğulları boykot edilince kendi ailesini bırakıp karşı tarafa geçti. Kabile bağının çok güçlü olduğu bir toplumda bu dikkat çekici bir tutumdu.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Karısı surede neden anılıyor?",
+   "paragraflar": [
+    {
+     "m": "Karısı Ümmü Cemîl de bu düşmanlığa katılıyordu. Hz. Peygamber'in geçeceği yola dikenler serdiği aktarılır. Surenin son iki ayeti onun hakkındadır:",
+     "k": [
+      1
+     ],
+     "ayet": "111:4",
+     "parca": "Odun taşıyıcı olarak karısı da (ateşe girecek)."
+    }
+   ]
+  },
+  {
+   "baslik": "Haber nasıl sonuçlandı?",
+   "paragraflar": [
+    {
+     "m": "Ebu Leheb Bedir savaşına katılmadı, yerine başka birini gönderdi. Yenilgi haberinden birkaç gün sonra Mekke'de bulaşıcı bir hastalıktan öldü. Oğulları hastalık korkusuyla cenazesine yaklaşmadı; onu ücretle tutulan kişiler gömdü.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Surenin inişi ile bu ölüm arasında yaklaşık on yıl vardır. Bu süre içinde iman etmedi. Aile ise bütünüyle onun yolunda kalmadı: kızı Dürre Medine'ye hicret etti.",
+     "k": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Müfessirler bunu nasıl değerlendirdi?",
+   "paragraflar": [
+    {
+     "m": "Bu okuma yeni değildir. Mâtürîdî, sureyi peygamberliğin ilk delilleri arasında sayar. Birinci gerekçesi, Ebu Leheb'in sonunun önceden bildirilmesi ve onun inkâr üzere ölmesidir.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Diğer gerekçeleri ortamla ilgilidir. Müslümanlar çok azken Hâşimoğulları'nın ileri gelenine böyle sert bir söz söylenmiştir. Üstelik bu sert söz, nezaketiyle bilinen bir peygamberin dilinden duyulmuştur.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Tarih kaynaklarının aktardığı: sure Ebu Leheb hayattayken indi, o da iman etmeden öldü.",
+     "k": [
+      1,
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: bunun bir gelecek haberi sayılması. İlk üç ayetin üslubu bedduadır; iman etmeyeceği sonucu, ateşe gireceği sözünden çıkarılır.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Karşı görüş, inatçı bir düşmanın tavrını sürdürmesinin zaten beklenebileceğini söyler. Öbür yandan insanlar değişebiliyordu: Ebu Leheb'in iki oğlu, Mekke'nin fethinden sonra Müslüman oldu.",
+     "k": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "TDV İslâm Ansiklopedisi, “Tebbet Sûresi” (Abdulhamit Birışık), c. 40, s. 212",
+   "url": "https://islamansiklopedisi.org.tr/tebbet-suresi"
+  },
+  {
+   "ad": "TDV İslâm Ansiklopedisi, “Ebû Leheb” (Mehmet Ali Kapar), c. 10, s. 178-179",
+   "url": "https://islamansiklopedisi.org.tr/ebu-leheb"
+  }
+ ]
+}

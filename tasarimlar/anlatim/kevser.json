@@ -1,0 +1,35 @@
+{
+ "id": "kevser",
+ "bolumler": [
+  {"baslik": "Sure hangi ortamda indi?", "paragraflar": [
+   {"m": "Kevser, üç ayetiyle Kur'an'ın en kısa suresidir. Yaygın görüşe göre Mekke döneminde, Âdiyât suresinden sonra indi. Medine'de indiğini söyleyenler de vardır, ama surenin konusu ve üslubu bu görüşü zayıflatır.", "k": [1]},
+   {"m": "Bu tarih tartışması konumuz için önemlidir. Sure Mekke'de indiyse, Müslümanların zayıf olduğu yıllarda gelmiş demektir. Genel kanaat, Peygamber'i teselli etmek için indirildiği yönündedir.", "k": [1, 4]}
+  ]},
+  {"baslik": "Ona “ebter” diyen kimdi?", "paragraflar": [
+   {"m": "Rivayetler tek bir olayda birleşmez. Birinde bu sözü Âs b. Vâil söyler. Bir başkasında Kureyş müşrikleri, Kâ'b b. Eşref'le konuşurken kendilerini üstün gösterip Peygamber'i böyle niteler. Üçüncüsünde söz, erkek çocuğunun vefatından sonra düşmanlarının ağzından çıkar.", "k": [1]},
+   {"m": "Kişiler değişse de ortak nokta aynıdır: Peygamber'in ardında kimsenin kalmayacağı öne sürülmüştür. Sure bu söze karşılık verir ve kelimeyi söyleyenlere çevirir:", "k": [1, 3], "ayet": "108:3", "parca": "Asıl sonu kesik olan, şüphesiz sana hınç besleyendir."}
+  ]},
+  {"baslik": "“Ebter” yalnız çocuksuz demek mi?", "paragraflar": [
+   {"m": "Sözlükte soyu kesik kişi anlamına gelir. İlk dönem müfessirleri kelimeyi farklı açıklamıştır. Süddî onu erkek evladı olmayan kişi diye anlar. Katâde'ye göre hor ve değersiz kişidir. İkrime ise yalnız kalan kişi der.", "k": [1, 2]},
+   {"m": "Bazı araştırmacılar anlamı daha geniş tutar: Kesilen şey kişinin davası, ünü ve hayrıdır. Ali Rıza Güneş buna bir gerekçe de gösterir. Mekke'deki müşriklerin çocukları ölmemiş, birçoğu sonradan Müslüman olmuştur. Yani ayet biyolojik soyla sınırlanırsa açıklamak zorlaşır.", "k": [2, 3]}
+  ]},
+  {"baslik": "Kevser: ırmak mı, bol hayır mı?", "paragraflar": [
+   {"m": "Kelime sözlükte “pek çok” ve “iyilik, hayır” anlamlarını taşır. Hadislerde Kevser, cennette Peygamber'e vaat edilen bir ırmak olarak anılır.", "k": [1]},
+   {"m": "Âlimler bunun yanında daha geniş bir anlam da vermiştir. Peygamberlik, Kur'an, ilim, güzel ahlak, şefaat ve ümmetin çokluğu bu hayırlar arasında sayılır. Surenin gelecekten haber verdiği görüşü, en çok bu geniş anlama dayanır.", "k": [1]}
+  ]},
+  {"baslik": "Sonra ne oldu?", "paragraflar": [
+   {"m": "Peygamber'in çocuklarından kızı Fâtıma'nın soyu devam etti. Onunla alay edenlerin davası ise sürmedi.", "k": [1, 2]},
+   {"m": "Surenin ortasındaki ayet, bu iki haberin arasında bir görev verir: yalnız Rabbe kulluk etmek ve kurban kesmek. Müfessirler bunu, ibadetin Allah'tan başkasına yapılmaması olarak açıklar.", "k": [1, 2], "ayet": "108:2", "parca": "Şimdi sen Rabbine kulluk et ve kurban kes."}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: Sure Peygamber'e bir bolluk verildiğini, ona hınç besleyenin ise sonunun kesik olduğunu söyler. Bugün Peygamber'in adı ve dini yaşamaktadır.", "k": [1]},
+   {"m": "Yorum olan: bunun gelecekten verilmiş bir haber sayılması. Meriç böyle okur. Surenin iniş zamanı hakkındaki farklı görüşler ve “ebter” kelimesinin birden çok anlamı, bu okumada göz önünde tutulmalıdır. Sure aynı zamanda bir teselli olarak da anlaşılabilir.", "k": [1, 2, 4]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Kevser Sûresi”", "url": "https://islamansiklopedisi.org.tr/kevser-suresi"},
+  {"ad": "Ali Binol, “Kevser suresi bağlamında yeni anlam arayışları”, RumeliDE Dil ve Edebiyat Araştırmaları Dergisi 36 (2023), s. 1126-1152", "url": "https://dergipark.org.tr/tr/download/article-file/3447369"},
+  {"ad": "Ali Rıza Güneş, “Tevhit Vurgusu Bağlamında Kevser Suresinin Meali ve Analizi”, Tokat İlmiyat Dergisi 10/2 (2022), s. 537-552", "url": "https://dergipark.org.tr/en/download/article-file/2568087"},
+  {"ad": "Meriç, Peygamberliğin İspatı, s. 433"}
+ ]
+}

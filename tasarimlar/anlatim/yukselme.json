@@ -1,0 +1,33 @@
+{
+ "bolumler": [
+  {"baslik": "Ayette iki kalp yan yana", "paragraflar": [
+   {"m": "Ayet bir karşıtlık kurar. Bir yanda açılan, ferahlayan bir gönül vardır, öbür yanda iyice daralan bir gönül. Göğe çıkma sözü ikincisini anlatmak için gelir:", "k": [], "ayet": "6:125", "parca": "kimi de saptırmak isterse göğe çıkıyormuş gibi kalbini iyice daraltır."},
+   {"m": "İbn Kesîr açılmayı, İslam'ın kişiye kolay gelmesi ve ona yönelme isteğinin güçlenmesi diye açıklar. İbn Abbas'tan da kalbin tevhide ve imana açılması anlamı aktarılır.", "k": [1]},
+   {"m": "Daralma ise kişinin doğru yolu kabul edecek hâlde olmamasıdır. Faydalı iman böyle bir kalbe yol bulamaz.", "k": [1]}
+  ]},
+  {"baslik": "Müfessirler “göğe çıkma”yı nasıl anladı?", "paragraflar": [
+   {"m": "İkrime'nin İbn Abbas'tan aktardığı açıklama imkânsızlığa dayanır. İnsan nasıl göğe çıkamazsa, Allah izin vermedikçe iman da o kalbe giremez.", "k": [1]},
+   {"m": "Saîd b. Cübeyr, İslam'ın o kalpte her yolu kapalı bulduğunu söyler. Taberî de sözü, imana kapanmış kalp için verilmiş bir örnek sayar.", "k": [1]},
+   {"m": "Bu açıklamalarda hava, basınç ya da nefes geçmez. Benzetmenin gücü, yapılamayacak bir işin zorluğundan gelir.", "k": [1]}
+  ]},
+  {"baslik": "Yükseldikçe hava neden azalır?", "paragraflar": [
+   {"m": "Yere yakın hava, üstündeki havanın ağırlığıyla sıkışır. Yukarı çıktıkça bu ağırlık azalır ve hava seyrelir. Bütün havanın yaklaşık yüzde 99'u ilk 30 kilometrededir.", "k": [2]},
+   {"m": "ABD Ulusal Okyanus ve Atmosfer Dairesi'ne (NOAA) göre 3.000-4.500 metre arasında hava, çoğu insanın yeterli oksijen almakta zorlanacağı kadar incelir.", "k": [2]}
+  ]},
+  {"baslik": "Bu, o dönemde bilinebilir miydi?", "paragraflar": [
+   {"m": "Zorlanmanın başladığı yükseklik, yüksek dağların boyudur. Bunu yaşamak için uçağa binmek gerekmez. Bucaille da Arap Yarımadası'nda iki milden (yaklaşık 3.200 metreden) yüksek zirveler bulunduğunu hatırlatır.", "k": [2, 3]},
+   {"m": "Nefesin daraldığını hissetmek ile sebebini bilmek ise ayrı şeylerdir. Hiç Tükenmeyen Mucize'nin verdiği bilgiye göre hava basıncını ilk kez Torricelli 1643'te ölçtü.", "k": [4]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: yükseldikçe hava seyrelir ve nefes almak zorlaşır. Ayetin konusu da imana açılan ve kapanan kalptir.", "k": [1, 2]},
+   {"m": "Yorum olan: benzetmenin bu nefes darlığına dayandığı. Daralma ile yükselmenin yan yana gelmesi bu okumayı anlaşılır kılar. Yine de İbn Kesîr'in aktardığı eski açıklamalar başka bir noktaya, insanın göğe çıkamamasına bakar.", "k": [1, 4]},
+   {"m": "İki okuma da ayetin verdiği derse zarar vermez. Biri çekilen sıkıntıyı, öteki aşılamayan engeli öne çıkarır.", "k": []}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "İbn Kesîr tefsirinin muhtasarı, En'âm 6:125 (quran.com, İngilizce)", "url": "https://quran.com/tr/enam/125/tafsirs"},
+  {"ad": "NOAA NESDIS, atmosfer neden uzaya dağılmaz? (İngilizce)", "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-the-atmosphere-not-drift-space"},
+  {"ad": "Bucaille, The Bible, The Qur'an and Science, s. 122"},
+  {"ad": "Kur'an Hiç Tükenmeyen Mucize, s. 152"}
+ ]
+}

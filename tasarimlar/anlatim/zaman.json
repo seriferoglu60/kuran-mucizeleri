@@ -1,0 +1,128 @@
+{
+ "bolumler": [
+  {
+   "baslik": "Üç ayet, üç ayrı konu",
+   "paragraflar": [
+    {
+     "m": "Bu ayetler çoğu zaman yan yana anılır, ama aynı şeyi anlatmazlar. Hac 47, azabın hemen gelmesini isteyenlere cevap verir. Vaadin gecikmesi, sözden dönüldüğü anlamına gelmez:",
+     "k": [],
+     "ayet": "22:47",
+     "parca": "Allah vadinden asla dönmez."
+    },
+    {
+     "m": "Secde 5 işlerin düzenlenip Allah'a yükselmesinden, Meâric 4 ise meleklerin ve Ruh'un yükselmesinden söz eder. İlk ikisinde bin, üçüncüsünde elli bin yıl geçer.",
+     "k": []
+    }
+   ]
+  },
+  {
+   "baslik": "“Bin yıl gibi” ne demek?",
+   "paragraflar": [
+    {
+     "m": "Hac 47'deki “gibi” sözü bir karşılaştırma kurar. İnsana çok uzun gelen bir süre, Allah katında öyle değildir. Ayetin ilk mesajı budur: insan acele eder, ama ölçü onun ölçüsü değildir.",
+     "k": [],
+     "ayet": "22:47",
+     "parca": "Rabbinin nezdinde bir gün sizin saymakta olduklarınızdan bin yıl gibidir."
+    }
+   ]
+  },
+  {
+   "baslik": "Elli bin yıl neyi gösteriyor?",
+   "paragraflar": [
+    {
+     "m": "Müfessirler bu sayıda birleşmedi. Kimi onu dünyanın ömrüyle, kimi kıyamet gününün uzunluğuyla, kimi de ahiretteki hesapla açıkladı.",
+     "k": [
+      1
+     ]
+    },
+    {
+     "m": "Diyanet'in Kur'an Yolu tefsiri bu açıklamaları ikna edici bulmaz. Ona göre sayı mecazdır: yükselinen makamların ne kadar yüce olduğunu anlatır. Bu okumada elli bin yıl, saatle ölçülecek bir süre değildir.",
+     "k": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Görelilik bu konuya nasıl girdi?",
+   "paragraflar": [
+    {
+     "m": "Einstein'ın kuramına göre zaman herkes için aynı hızda akmaz. Çok hızlı giden biri için daha az zaman geçer. Güçlü çekim de zamanı yavaşlatır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Bazı İslam âlimleri, ayetlerin asıl anlamının yanında buna da işaret ettiğini düşünür.",
+     "k": [
+      3
+     ]
+    },
+    {
+     "m": "Konu akademik çalışmalarda da ele alınıyor. Büşra Özdemir'in 2024 tarihli makalesi, Hac 47 için klasik tefsirlerin söylediklerini inceler ve bunların özel görelilikle nasıl ilişkilendirilebileceğini tartışır.",
+     "k": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Benzerlik nerede bitiyor?",
+   "paragraflar": [
+    {
+     "m": "Görelilikte zaman farkı, hız ve çekim gibi ölçülebilen nedenlere bağlıdır. Ayetler ise hızdan ya da çekimden söz etmez; Allah katındaki ölçüyü ve yükselişi anlatır.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Üstelik “yevm” kelimesi uzun bir dönem anlamına da gelebilir. Bucaille, Secde ve Meâric ayetlerini göreliliğe başvurmadan, bu anlama örnek olarak verir.",
+     "k": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "baslik": "Peki ne söyleyebiliriz?",
+   "paragraflar": [
+    {
+     "m": "Kesin olan: ayetler insanın gün ölçüsünün mutlak olmadığını söyler. Fizik de zamanın akışının harekete ve çekime göre değiştiğini gösterir.",
+     "k": [
+      2
+     ]
+    },
+    {
+     "m": "Yorum olan: ayetlerin bu fizik kuralını anlattığı. Bin ve elli bin sayılarından bir hız hesabı çıkarmak ayetin söylediğinin ötesine geçer. Sayıyı mecaz ya da uzun bir dönem olarak anlayanlar da vardır.",
+     "k": [
+      1,
+      5
+     ]
+    },
+    {
+     "m": "İki anlatım arasında bir yakınlık kurulabilir. Ama ayetlerin ana konusu fizik değil, Allah'ın yüceliği ve vaadidir.",
+     "k": []
+    }
+   ]
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Diyanet İşleri Başkanlığı, Kur'an Yolu Tefsiri, Meâric 70:1-4, c. 5, s. 453-454",
+   "url": "https://kuran.diyanet.gov.tr/tefsir/Me%C3%A2ric-suresi/5376/1-4-ayet-tefsiri"
+  },
+  {
+   "ad": "Kur'an Hiç Tükenmeyen Mucize, s. 68"
+  },
+  {
+   "ad": "Karaçam, En Büyük Mucize, s. 438"
+  },
+  {
+   "ad": "Büşra Özdemir, Hac 22/47 ve özel görelilik üzerine makale, Genç Mütefekkirler Dergisi 5/3 (2024), s. 852-867 (özetinden)",
+   "url": "https://dergipark.org.tr/en/pub/gemder/article/1542396"
+  },
+  {
+   "ad": "Bucaille, The Bible, The Qur'an and Science, s. 91-92"
+  }
+ ]
+}

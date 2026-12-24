@@ -9,7 +9,7 @@ const O=(()=>{
  // ayetin vurgulanan parçası (yoksa ilk ayetin tamamı)
  const parca=s=>MARK[s.id]||S.ayet[s.hero[0]].tr;
  const alinti=id=>{const q=S.quotes[id];if(!q)return '';const warn=!!q.kisi&&q.aktarim,en=q.dil==='en';
-  return `<blockquote class="pq">${warn?'<span class="tag">Kitaplarda aktarılan, ilk kaynağı verilmemiş</span>':''}<p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc((/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin)}”</p>${q.ceviri?`<p class="cev">Çeviri: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, s. ${esc(q.sayfa)}</span></blockquote>`};
+  return `<blockquote class="pq">${warn?'<span class="tag">Kitaplarda aktarılan, ilk kaynağı verilmemiş</span>':''}<p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc((/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin)}”</p>${q.ceviri?`<p class="cev">Çeviri: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, s. ${esc(q.sayfa)}</span>${qNot(q)}</blockquote>`};
  const hadis=s=>s.hadis?S.hadis.map(h=>`<blockquote class="pq"><span class="tag h">Hadis · kaynağın verdiği referansla</span><p class="t en" lang="en">“${esc(h.metin)}”</p><p class="cev">Çeviri: ${esc(h.ceviri)}</p><span class="who">${esc(h.ref)}</span></blockquote>`):[];
  // demir sayfasının elle yazılmış anlatısı: ana sitedeki kartlar olduğu gibi okunur [Bugün, Kelime, Kanımızdaki demir, sıcaklık]
  const asilDemir=demirPage;let DA=null;
@@ -22,7 +22,7 @@ const O=(()=>{
  const META='Arapça: Uthmani metin. Meal: Türkiye Diyanet Vakfı. İkisi de alquran.cloud üzerinden alındı.';
  const digerAyetler=s=>s.ayetler.map(([t,ks])=>`<details><summary>${esc(t)}</summary><p class="ar" lang="ar" dir="rtl">${ks.map(k=>esc(S.ayet[k].ar)).join(' ۝ ')}</p><p class="tr">${ks.map(k=>(ks.length>1?'<b>'+k.split(':')[1]+'.</b> ':'')+esc(S.ayet[k].tr)).join(' ')}</p></details>`).join('')+(s.ayetNot?`<p class="vnote">${esc(s.ayetNot)}</p>`:'')+`<p class="vnote">${META}</p>`;
  const sorular=(s,acik)=>s.sorular.map(([q,a],j)=>`<details${acik===true||acik===j?' open':''} data-j="${j}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
- const kaynakca=s=>`<ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}</ol>`;
+ const kaynakca=s=>`<ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}${ekKaynak(s)}</ol>`,kaynakSay=s=>s.kaynaklar.length+(s.ekKaynak||[]).length;
  const zaman=s=>{const g=GAP[s.id];if(!g)return '';return `<div class="zm"><div class="zm-b"><b>${g.text?esc(g.text):(g.count??(g.to-g.from)).toLocaleString('tr-TR')}</b> <span>${esc(g.unit)}</span></div>
   <div class="zm-c" aria-hidden="true"><i></i><i></i></div><div class="zm-u"><span><b>${esc(g.fromL)}</b>${esc(g.fromS)}</span><span><b>${esc(g.toL)}</b>${esc(g.toS)}</span></div><p>${esc(g.sub)}</p></div>`};
  // görsel anlatım: adımlar her tasarımda dokunarak ilerler
@@ -53,7 +53,11 @@ const O=(()=>{
  const listeKur=gr=>{const eski=$('liste');if(eski)eski.remove();$('app').insertAdjacentHTML('beforeend',listeHtml(gr));const d=$('liste'),q=$('lq');
   const sur=()=>{const t=duz(q.value.trim());let N=0;d.querySelectorAll('section').forEach(x=>{let n=0;x.querySelectorAll('a').forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t);if(!a.hidden)n++});x.hidden=!n;N+=n});d.querySelector('.li-0').hidden=N>0};
   $('tumu').onclick=()=>{q.value='';sur();d.showModal();if(matchMedia('(pointer:fine)').matches)q.focus()};$('liK').onclick=()=>d.close();q.addEventListener('input',sur);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a'))d.close()})};
- return {META,duz,sigdir,listeKur,ayetVar,demirAnlati,AR,ar,meal,parca,alinti,alintilar,digerAyetler,sorular,kaynakca,zaman,metin,sahneVar,sahne,sahneAc,modVar,modBaslik,mod,modAc,tuslar,sahneTus}
+ // ayrıntılı anlatım: her paragrafın sonunda kaynağına giden numara; ayet yalnız S.ayet'teki mealden
+ const anlatim=s=>{const a=ANLATIM[s.id];if(!a)return '';const no=ks=>ks&&ks.length?` <span class="ank">${ks.map(k=>`<a href="#ak${k}" data-ak="${k}" aria-label="Kaynak ${k}">${k}</a>`).join('')}</span>`:'';
+  return `<section class="blm an" id="anlatim"><h2>Ayrıntılı anlatım</h2>${a.bolumler.map(b=>`<h3>${esc(b.baslik)}</h3>${b.paragraflar.map(p=>`<p>${esc(p.m)}${no(p.k)}</p>${p.ayet?`<blockquote class="an-a">«${esc(p.parca)}» <small>${esc(refOf([p.ayet]))} · Meal: Türkiye Diyanet Vakfı</small></blockquote>`:''}`).join('')}`).join('')}<details class="an-k" id="anK"><summary>Bu anlatımın kaynakları (${a.kaynaklar.length})</summary><ol>${a.kaynaklar.map((k,i)=>`<li id="ak${i+1}" tabindex="-1">${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`:esc(k.ad)}</li>`).join('')}</ol></details></section>`};
+ const anlatimBagla=s=>{if(ANLATIM[s.id])$('anlatim').addEventListener('click',e=>{const b=e.target.closest('[data-ak]');if(!b)return;e.preventDefault();$('anK').open=true;const l=$('ak'+b.dataset.ak);l.scrollIntoView({block:'center'});l.focus({preventScroll:true})})};
+ return {anlatim,anlatimBagla,META,duz,sigdir,listeKur,ayetVar,demirAnlati,AR,ar,meal,parca,alinti,alintilar,digerAyetler,sorular,kaynakca,kaynakSay,zaman,metin,sahneVar,sahne,sahneAc,modVar,modBaslik,mod,modAc,tuslar,sahneTus}
 })();
 
 // yeni sayfa açılınca klavye ve ekran okuyucu başlıktan başlasın

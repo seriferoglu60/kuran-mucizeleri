@@ -1,0 +1,30 @@
+{
+ "bolumler": [
+  {"baslik": "Ayet nerede geçiyor?", "paragraflar": [
+   {"m": "Enbiyâ suresinin 30-33. ayetleri evrene bakmaya çağırır. Göklerle yerin ayrılması, su, dağlar, gök, gece ile gündüz, Güneş ile Ay art arda anılır. “Korunmuş tavan” sözü bu dizinin içindedir.", "k": [1]},
+   {"m": "Ayetin ikinci yarısı bir sitemdir. İnsanların bu işaretlere bakıp geçtiği söylenir:", "k": [], "ayet": "21:32", "parca": "Onlar ise, gökyüzünün ayetlerinden yüz çevirirler."}
+  ]},
+  {"baslik": "Tavan neyden korunuyor?", "paragraflar": [
+   {"m": "Diyanet'in yayımladığı Kur'an Yolu tefsiri benzetmeyi iki alanda düşünür: atmosfer ve daha ötedeki uzay. Uzay için söylediği, gök cisimlerinin merkezkaç kuvvet ve kütle çekimiyle dengede tutulduğu, böylece dağılmaktan korunduğudur.", "k": [1]},
+   {"m": "Tefsir bu noktada Fâtır suresine gönderir. Orada göklerin ve yerin düzenini Allah'ın ayakta tuttuğu anlatılır:", "k": [1], "ayet": "35:41", "parca": "Şüphesiz Allah gökleri ve yeri, nizamları bozulmasın diye tutuyor."},
+   {"m": "Bu okumada korunan, göğün kendisidir. Atmosferin insanı koruması ise ayrı bir okumadır.", "k": []}
+  ]},
+  {"baslik": "Gökten ne kadar taş yağıyor?", "paragraflar": [
+   {"m": "NASA'ya göre Dünya'ya her gün yaklaşık 44 ton göktaşı malzemesi düşer. Bir futbol sahasından küçük kayaların çoğu atmosferde parçalanır. İlk kütlenin genellikle yüzde 5'inden azı yere ulaşır.", "k": [2]},
+   {"m": "Koruma sınırsız değildir. 2013'te Rusya'nın Çelyabinsk kenti üzerinde bir gök cismi yaklaşık 22 kilometre yüksekte patladı; çoğu cam kırıklarından olmak üzere 1.600'den fazla kişi yaralandı. Yaklaşık 65 milyon yıl önceki dev çarpmanın da dinozorların yok oluşunda payı olduğu düşünülüyor.", "k": [2]}
+  ]},
+  {"baslik": "Görünmeyen kalkan: manyetik alan", "paragraflar": [
+   {"m": "Dünya'yı saran manyetik bölge, Güneş'ten sürekli esen parçacık akımına ve Güneş fırtınalarına karşı gezegeni korur. Yüksek enerjili parçacıkların bir kısmını da yakalar.", "k": [3]},
+   {"m": "Yakalanan parçacıklar, Dünya'nın çevresinde halka biçimli iki kuşak oluşturur. Bunları 1958'de James Van Allen buldu. Kuşakların kendisi tehlikelidir: astronotlar buradan hızla geçmek zorundadır, uyduların elektroniği de özel koruma ister.", "k": [3]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+   {"m": "Kesin olan: atmosfer küçük gök cisimlerinin çoğunu parçalar, manyetik alan da zararlı parçacıklara karşı kalkan olur. İkisi de büyük bir çarpmaya karşı tam güvence vermez.", "k": [2, 3]},
+   {"m": "Yorum olan: ayetin bu iki kalkanı anlattığı. Ayet göğün korunduğunu söyler, neyden ve nasıl korunduğunu açıklamaz. Atmosferi de uzaydaki dengeyi de düşünen tefsirler vardır.", "k": [1]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "Kur'an Yolu tefsiri, Enbiyâ 30-33 (Diyanet İşleri Başkanlığı)", "url": "https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-ayet-tefsiri"},
+  {"ad": "NASA, göktaşları hakkında bilgiler (İngilizce)", "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"},
+  {"ad": "NASA, Van Allen kuşakları (İngilizce)", "url": "https://science.nasa.gov/biological-physical/stories/van-allen-belts/"}
+ ]
+}

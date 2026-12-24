@@ -1,0 +1,32 @@
+{
+ "bolumler": [
+  {"baslik": "Kur'an mucizeye ne ad verir?", "paragraflar": [
+    {"m": "“Mucize” kelimesi Kur'an'da geçmez. Kur'an bunun yerine âyet (işaret), beyyine (açık delil), burhan (kanıt), sultan ve furkan gibi kelimeler kullanır. Hadislerde de peygamberlik delilleri çoğu zaman “âyet” diye anılır.", "k": [1]},
+    {"m": "Bu ad seçimi bir ipucu verir: işaret, kendisinden çok gösterdiği şey için vardır. Ankebût suresinde işaret isteyenlere verilen karşılık da okunan kitaba yönelir:", "k": [], "ayet": "29:51", "parca": "Kendilerine okunmakta olan Kitab'ı sana indirmemiz onlara yetmemiş mi?"}
+  ]},
+  {"baslik": "Âlimler hangi olaya mucize dedi?", "paragraflar": [
+    {"m": "Bugünkü anlamıyla “mucize”, kelâm (inanç ilmi) âlimlerinin terimidir. Onlara göre her şaşırtıcı olay mucize sayılmaz; bazı şartlar aranır.", "k": [1]},
+    {"m": "Olay Allah'ın fiili olmalı ve alışılmış düzenin dışına çıkmalıdır. Peygamberlik iddiasında bulunan kişinin elinde, bu iddiadan ve meydan okumadan sonra ortaya çıkmalıdır. Onun güvenilirliğini de zedelememelidir. Bu şartlara uymayan olaylar için keramet gibi başka adlar kullanılır.", "k": [1]}
+  ]},
+  {"baslik": "Kaç tür mucize var?", "paragraflar": [
+    {"m": "Yaygın ayrım üç türden söz eder. Birincisi duyulara hitap eden mucizelerdir; Hz. Mûsâ'nın asâsı ve Hz. Sâlih'in devesi bunlara örnektir. İkincisi gaybdan, yani insanın kendi başına bilemeyeceği şeylerden haber vermektir. Üçüncüsü akla hitap eder; peygamberin ahlakı, öğretisinin üstünlüğü ve Kur'an metninin eşsizliği bu gruba girer.", "k": [1]},
+    {"m": "Mucizeler amaçlarına göre de ayrılır: inkâr edenleri ikna etmek, inananlara yardım etmek ya da inatçı bir kavmi cezalandırmak.", "k": [1]}
+  ]},
+  {"baslik": "Hz. Muhammed'in asıl mucizesi hangisi?", "paragraflar": [
+    {"m": "TDV İslâm Ansiklopedisi bunun Kur'an olduğunu belirtir. Âlimlerin çoğu, ona duyularla algılanan mucizeler de verildiğini kabul eder. Muhammed Esed ve İzzet Derveze gibi bazı yazarlar ise bunu kabul etmez.", "k": [1]},
+    {"m": "Bu tür olayları anlatan rivayetlerin çoğu, az sayıda kişinin aktardığı “âhâd” haberlerdir. Bu yüzden kesin bilgi verdikleri söylenmez.", "k": [1]}
+  ]},
+  {"baslik": "İman için mucize şart mı?", "paragraflar": [
+    {"m": "Bu da tartışılmıştır. Ehl-i sünnet âlimlerine göre sağduyulu bir insan, peygamberi sözünden ve ahlakından tanıyabilir; mucize daha çok inat edenler için gereklidir. Mu'tezile ise mucizeyi herkes için gerekli görür.", "k": [1]},
+    {"m": "Çoğunluğa göre mucize, üzerinde düşünülerek varılan bir bilgi sağlar. Yani mucizeyi görmek yetmez, ondan sonuç çıkarmak da gerekir. Mucize fikrine felsefeden itirazlar da gelmiştir; David Hume bunların en bilinenlerindendir.", "k": [1]}
+  ]},
+  {"baslik": "Peki ne söyleyebiliriz?", "paragraflar": [
+    {"m": "Kesin olan: “mucize” sonradan yerleşmiş bir terimdir, Kur'an'ın kendi kelimesi “âyet”tir. Gelenekte Hz. Muhammed'in asıl mucizesi Kur'an sayılır.", "k": [1]},
+    {"m": "Yorum olan: bir ayetin bugünkü bilimsel bir bilgiye işaret ettiği. Al-Muslih bu eşleştirmelerin yalnız kesinleşmiş olgularla yapılmasını ister. Sitedeki konular da bu ölçüyle okunmalıdır.", "k": [2]}
+  ]}
+ ],
+ "kaynaklar": [
+  {"ad": "TDV İslâm Ansiklopedisi, “Mûcize”", "url": "https://islamansiklopedisi.org.tr/mucize"},
+  {"ad": "al-Muslih, Scientific Miracles: Guidelines, s. 29-30"}
+ ]
+}
