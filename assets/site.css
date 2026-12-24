@@ -311,20 +311,26 @@ sup a[data-tip]{position:relative}
 @media(hover:hover) and (pointer:fine){sup a[data-tip]:hover::after,sup a[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--panel2);color:var(--ink);box-shadow:var(--sh);border-radius:8px;padding:8px 10px;font:500 13px Figtree,sans-serif;white-space:nowrap;z-index:9}}
 /* bilgisayar: kart solda, çizim kartın sağında kalan alanda; geniş ekranda pay azalır */
 .sahne-wrap{--kart:min(420px,33vw);--sol:clamp(0px,min((5vw + var(--kart))*.68 - max(0px,(100vw - 1440px)*.5),100vw - (100svh - 64px)*1.15),360px)}
-.sahne canvas{left:var(--sol);width:calc(100% - var(--sol))}
-.sahne::before{content:'';position:absolute;top:0;bottom:0;left:var(--sol);width:min(180px,var(--sol));z-index:1;pointer-events:none;background:linear-gradient(90deg,#050505,rgba(5,5,5,.6) 45%,transparent)}
+.sahne-wrap{--ust:92px}
+.sahne canvas{left:var(--sol);top:var(--ust);width:calc(100% - var(--sol));height:calc(100% - var(--ust))}
+.sahne::before{content:'';position:absolute;top:var(--ust);bottom:0;left:var(--sol);width:min(180px,var(--sol));z-index:1;pointer-events:none;background:linear-gradient(90deg,#050505,rgba(5,5,5,.6) 45%,transparent)}
 .d-step .adim-kart{width:var(--kart)}
-.hud{width:clamp(250px,27vw,380px)}
+/* başlık ve ilerleme çubuğu çizimin üstünde ayrı bir şerittir, çizimin üstüne binmez */
+.hud{top:0;left:calc(5vw + var(--kart) + 28px);right:28px;width:auto;height:var(--ust);align-content:center;gap:10px;background:#050505}
+.hud-l{display:flex;align-items:baseline;justify-content:space-between;gap:20px;text-align:left}
+.hud-v{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.1}.hud-n{margin:0;flex:none}
+.hud-r{background:none;border:0;padding:0;border-radius:0;backdrop-filter:none}.rail-l{margin-top:7px}
+.hud .ses{position:absolute;right:0;top:8px;min-height:32px;padding:5px 10px;font-size:13px}.hud:has(.ses) .hud-l{padding-right:90px}
 @media(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10){
 /* telefon ve dik tablet: başlık ve ilerleme tek ince şerit, çizim ortada, kart altta sabit */
-.sahne-wrap{background:#050505;--sol:0px}
+.sahne-wrap{background:#050505;--sol:0px;--ust:0px}
 .sahne::before{display:none}
 .sahne::after{background:linear-gradient(180deg,rgba(5,5,5,.88) 0,rgba(5,5,5,.7) 40px,transparent 84px,transparent 60%,rgba(5,5,5,.75) 82%,#050505 100%)}
-.hud{top:0;left:0;right:0;width:auto;padding:10px 14px 0;gap:9px}
+.hud{top:0;left:0;right:0;width:auto;height:auto;background:none;padding:10px 14px 0;gap:9px}
 .hud-l{display:flex;flex-direction:row-reverse;align-items:baseline;justify-content:space-between;gap:12px}
 .hud-v{font-size:1.2rem;line-height:1.2;letter-spacing:-.02em}.hud-n{margin:0;flex:none}
 .hud-r{background:none;border:0;padding:0;border-radius:0;backdrop-filter:none}.rail{height:3px;background:#ffffff24}.rail-p{width:11px;height:11px;border-width:2px}.rail-l{display:none}
-.hud .ses{justify-self:end;min-height:36px;padding:6px 10px;font-size:13px;background:rgba(20,20,20,.75)}
+.hud .ses{position:static;justify-self:end;min-height:36px;padding:6px 10px;font-size:13px;background:rgba(20,20,20,.75)}.hud:has(.ses) .hud-l{padding-right:0}
 }
 .dz{--h:calc(100svh - 64px)}
 .dz .sahne{position:relative;top:0;height:auto;overflow:clip}
@@ -399,6 +405,8 @@ mark{background-size:0% 100%;background-repeat:no-repeat;transition:background-s
 .rs-cn path{stroke:none;transition:opacity .9s cubic-bezier(.23,1,.32,1)}
 .rs-cn .rr{fill:var(--rum);opacity:0}.rs-cn .rp{fill:url(#rsh);opacity:0}
 .rs-cn[data-s=r] .rr{opacity:.88}.rs-cn[data-s=p] .rp{opacity:1}
+/* Anadolu: Rum toprağı üstünde batıya doğru solan Pers çizgileri */
+.rs-cn[data-s=a] .rr{opacity:.88}.rs-cn[data-s=a] .rp{opacity:1}
 .rs-hb{fill:color-mix(in srgb,var(--per) 22%,transparent)}.rs-hl{stroke:var(--per);stroke-width:2;opacity:.85}
 .rs-rl text{text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}
 .rs-rl .a{font:700 17px Figtree,sans-serif;fill:var(--lab)}.rs-rl .b{font:500 11px Figtree,sans-serif;fill:var(--lab2)}
