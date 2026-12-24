@@ -27,6 +27,8 @@ if(is==='sahne'){const ids=konu?[konu]:await (async()=>{const p=await yeni(),r=a
    a.plan(4);A.forEach((x,i)=>{const t=1+i*4;if(i)m.vurus(s.gecis,t,m_son);m.vurus(x,t+(i?.55:0),m_son);if(i)c.suspend(t).then(()=>{a.adim(i);a.plan(t+4.1);c.resume()})});if(!A.length)a.plan(sn)},AY);return {b:wav(r.ham),en:r.en,tepe:r.tepe}},[id,AYAR]);yaz('sahne-'+id,r.b);console.log(id,'en',r.en.toFixed(1),'tepe',r.tepe.toFixed(2))})}
 else{const S={};await paralel([...adlar],async(p,[tur,ad])=>{const r=await p.evaluate(async([tur,ad,AY,w])=>{const r=await uret(tur==='v'?4.5:14,m=>{if(tur==='v')m.vurus(ad,.1,m_son);else m.arka({[ad]:1}).plan(14)},AY);return {en:r.en,ort:r.ort,tepe:r.tepe,b:w?wav(r.ham):0}},[tur,ad,AYAR,is==='wav']).catch(e=>{throw new Error(ad+': '+e.message)});
   S[tur+ad]=r;if(is==='wav')yaz((tur==='v'?'vurus-':'katman-')+ad,r.b)});
- if(is==='olc'){const A={};for(const [k,r] of Object.entries(S)){const v=k[0]==='v',u=10**(((v?-23:-38)-(v?r.en:r.ort))/20);A[k]=+Math.min(u,(v?.42:.25)/r.tepe).toPrecision(3)}fs.writeFileSync(AF,'const SESAYAR='+JSON.stringify(A)+';\n');
+ if(is==='olc'){// dinletmede fazla öne çıkan sesler: hedef düzeyleri bu oranda düşük tutulur
+ const KISIK={sayfa:.6,kalem:.6,kumas:.7,perde:.75,petrolV:.65,daralma:.55,otV:.65,kasV:.65,cizirti:.6,catirti:.65,petek:.7,mercek:.6,cokus:.8,meteor:.8,vuruslar:.7,yagmurV:.7,dolu:.7,ariV:.75,balV:.65,dipV:.8,dalgaV:.8,kum:.75,akis:.75};
+ const A={};for(const [k,r] of Object.entries(S)){const v=k[0]==='v',u=10**(((v?-23:-38)-(v?r.en:r.ort))/20);A[k]=+((v&&KISIK[k.slice(1)]||1)*Math.min(u,(v?.42:.25)/r.tepe)).toPrecision(3)}fs.writeFileSync(AF,'const SESAYAR='+JSON.stringify(A)+';\n');
   console.log(Object.entries(S).map(([k,r])=>k+' en '+r.en.toFixed(0)+' ort '+r.ort.toFixed(0)+' tepe '+r.tepe.toFixed(2)+' ×'+A[k]).join('\n'))}}
 await b.close();

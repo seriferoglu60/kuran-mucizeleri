@@ -4,7 +4,7 @@
    KATMAN (L): sürekli çalan arka plan dokuları. VURUS (V): tek seferlik geçiş ve olay sesleri. AYAR: ölçülmüş ses düzeyleri (olc.mjs yazar).
    SM(c,cik,AYAR,KAYIT): c canlı ya da kayıt alan (Offline) ses bağlamı; KAYIT: yüklenmiş kayıtlar {ad: AudioBuffer}. */
 // bir ses hangi kayıtları kullanır (sayfa yalnız konunun gerektirdiklerini indirir)
-const SESBAG={yagmurV:['d-yagmur'],gemiV:['gemi'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],pompa:['gicirti'],alevV:['ates'],kivilcim:['ates'],
+const SESBAG={yagmurV:['d-yagmur'],gemiV:['gemi'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],alevV:['ates'],kivilcim:['ates'],
  k:{ruzgar:['d-ruzgar'],dagyeli:['d-ruzgar'],col:['d-ruzgar'],meltem:['d-orman'],dalga:['dalga'],derin:['kabarcik'],nehir:['d-su'],yagmur:['d-yagmur'],gece:['d-gece'],kuslar:['d-kuslar'],alev:['d-ates'],ates:['d-ates'],yaprak:['d-orman'],kamis:['d-orman'],kalp:['kalp'],arsiv:['sayfa'],yazi:['kalem'],buz:['buz']}};
 const sesGerek=(yazilar,tarif)=>[...new Set([...yazilar.flatMap(y=>y.split(' ').filter(Boolean).flatMap(p=>SESBAG[/^[a-zA-Z]+/.exec(p)[0]]||[])),...Object.keys(tarif||{}).flatMap(k=>SESBAG.k[k]||[])])];
 const SM=(c,cik,AYAR={},KAYIT={})=>{
@@ -76,7 +76,7 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   genles(o,t){const y=yanki(o,.5);gr(P(-.7,y),t,'bandpass',240,1,.7,1.1,.7,1200,pembe);gr(P(.7,y),t+.08,'bandpass',220,1,.7,1.1,.7,1000,pembe);sn(P(-.8,y),t,220,.5,1.3,.13,330);sn(P(.8,y),t,220,.5,1.3,.13,150)},
   kalkan(o,t){kabar(titrek(o,t,.6,40,.5),t,2600,1300,1,.55,.45,beyaz,.75);const y=yanki(o,.35),g=F('lowpass',1000,.6,y),u=t+.45;gr(o,u,'lowpass',700,.7,.004,.3,1.1,130,kahve);gr(o,u,'bandpass',1200,.9,.003,.09,.7,500);[92,138.6,184.5,277].forEach((f,i)=>{sn(g,u,f*1.05,.03,1.2,.3/(1+i*.5),f,'triangle');sn(g,u,f*1.064,.03,1.2,.24/(1+i*.5),f*1.012,'triangle')})},
   isin(o,t,p=1){kabar(titrek(o,t,1.4,40,.4),t,1300*p,2200*p,.8,1.3,.5);[392,589,788].forEach((f,i)=>sn(P(i*.5-.5,o),t+.05*i,f*p,.3,.9,.09/(1+i*.4),f*p*1.02))},
-  yorungeV(o,t,p=1){const q=c.createStereoPanner?c.createStereoPanner():G(1);q.connect(o);if(q.pan){q.pan.setValueAtTime(-.9,t);q.pan.linearRampToValueAtTime(.9,t+1.1)}gr(q,t,'bandpass',300*p,2.4,.55,.6,1,430*p,pembe);sn(q,t,130*p,.55,.6,.22,165*p,'triangle')},
+  yorungeV(o,t,p=1){const q=c.createStereoPanner?c.createStereoPanner():G(1);q.connect(o);if(q.pan){q.pan.setValueAtTime(-.9,t);q.pan.linearRampToValueAtTime(.9,t+1.8)}kabar(q,t,260*p,560*p,1.1,1.9,1);kabar(q,t+.1,700*p,1100*p,1,1.6,.2)},
   /* ateş ve sıcaklık */
   alevV(o,t,p=1){kabar(o,t,260*p,620*p,.6,1.5,.7);cal('ates',o,t+.05,p)},
   kivilcim(o,t,p=1){cal('ates',o,t,p)},
@@ -115,10 +115,10 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   elektrik(o,t){let u=0;say(6,i=>{const h=i%3===0?ar(.14,.26):ar(.03,.07),q=F('lowpass',4200,.5,P(ar(-.5,.5),o));for(let w=0;w<h;w+=ar(.004,.017))gr(q,t+u+w,'bandpass',ar(1500,3400),.8,.0015,ar(.004,.016),ar(.15,1));sn(q,t+u,100,.01,h,.12,104,'triangle');u+=h+ar(.06,.24)})},
   kumas(o,t,p=1){[0,.45].forEach((u,i)=>gr(titrek(P(i?.3:-.3,o),t+u,.5,28,.6),t+u,'bandpass',1500*p,.8,.14,.3,.7,2900*p))},
   sarma(o,t){[0,.3,.6].forEach((u,i)=>gr(P(i-1,o),t+u,'bandpass',900+i*250,1.1,.13,.22,.6,2000+i*300,pembe))},
-  perde(o,t){gr(o,t,'lowpass',5200,.7,.06,1.2,.9,140,pembe);sn(o,t+.2,210,.2,.9,.16,120)},
+  perde(o,t,p=1){kabar(o,t,900*p,260*p,.5,1.7,.8,pembe,.3);kabar(o,t+.1,240*p,130*p,.7,1.8,.7,kahve,.4)},
   kopma(o,t,p=1){[1,2.003].forEach((k,i)=>sn(o,t,330*k,.4,.06,.16/(i+1),470*k,'triangle'));gr(o,t+.44,'bandpass',2700,.7,.001,.05,1.3);[1,2.01,3.02].forEach((k,i)=>sn(o,t+.445,240*k,.001,.35/(i+1),.3/(i*1.5+1),205*k,'triangle'));kabar(o,t+.47,900,1500,1,.4,.15)},
   ipek(o,t,p=1){const f=F('lowpass',2400,.5,yanki(o,.35));[1,2.003,3.01].forEach((k,i)=>{const s=c.createOscillator(),g=G(0,f),v=.28/(i*1.7+1);s.frequency.setValueAtTime(410*p*k,t);s.frequency.linearRampToValueAtTime(690*p*k,t+1.2);dal(s.frequency,6.5,4*k,t).stop(t+1.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.3);g.gain.linearRampToValueAtTime(v,t+1.1);g.gain.linearRampToValueAtTime(0,t+1.6);s.connect(g);s.start(t);s.stop(t+1.65)});kabar(o,t,1600,2600,1.5,1.4,.12)},
-  pompa(o,t){[0,1.05].forEach((u,i)=>{V.gicir(G(.8,o),t+u,i?.8:.9);gr(o,t+u+.85,'lowpass',620,.7,.002,.14,1.1,150,pembe);[310,497,742,1190].forEach((f,j)=>sn(o,t+u+.85,f,.0015,.3/(j+1),.22));gr(o,t+u+.85,'bandpass',1900,1.2,.001,.03,.5);gr(o,t+u+.93,'bandpass',900,1,.03,.18,.25,500,pembe)})},
+  pompa(o,t){[0,1.05].forEach((u,i)=>{kabar(o,t+u,240,420,1,.8,.5);gr(o,t+u+.85,'lowpass',620,.7,.002,.14,1.1,150,pembe);[310,497,742,1190].forEach((f,j)=>sn(o,t+u+.85,f,.0015,.3/(j+1),.22));gr(o,t+u+.85,'bandpass',1900,1.2,.001,.03,.5);gr(o,t+u+.93,'bandpass',900,1,.03,.18,.25,500,pembe)})},
   /* canlılar */
   ariV(o,t,p=1){o=F('lowpass',1300,.5,o);const q=c.createStereoPanner?c.createStereoPanner():G(1);q.connect(o);if(q.pan){q.pan.setValueAtTime(-.8,t);q.pan.linearRampToValueAtTime(.8,t+1.7)}viz(q,t,1.7,208*p,.8);viz(q,t+.1,1.4,231*p,.35)},
   ariDans(o,t){o=F('lowpass',1300,.5,o);[0,1.05].forEach((u,i)=>{const g=G(.55,P(i?.4:-.4,o)),l=c.createOscillator();l.frequency.value=14;l.connect(G(.45)).connect(g.gain);l.start(t+u);l.stop(t+u+.9);viz(g,t+u,.85,246,1)})},
@@ -207,7 +207,7 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
  // bütün efektler ortak, küçük bir odadan geçer ve en tiz uçları yumuşar; tek tek kuru tıklama gibi durmazlar
  const oda=c.createConvolver();oda.buffer=ODA_;oda.connect(G(.3,cik));
  const ay=(tur,ad)=>AYAR[tur+ad]??1;
- const vurus=(yazi,t,o)=>{const ev=F('highshelf',4200,.7,o);ev.gain.value=-6;ev.connect(oda);for(const p of yazi.split(' ')){const m=/^([a-zA-Z]+)(?:\*([\d.]+))?(?:~([\d.]+))?(?:@([\d.]+))?$/.exec(p);if(!m||!V[m[1]])throw new Error('Bilinmeyen ses: '+p);V[m[1]](G((+m[2]||1)*ay('v',m[1]),ev),t+(+m[4]||0),+m[3]||1)}};
+ const vurus=(yazi,t,o)=>{const ev=F('highshelf',3200,.7,o);ev.gain.value=-8;ev.connect(oda);for(const p of yazi.split(' ')){const m=/^([a-zA-Z]+)(?:\*([\d.]+))?(?:~([\d.]+))?(?:@([\d.]+))?$/.exec(p);if(!m||!V[m[1]])throw new Error('Bilinmeyen ses: '+p);V[m[1]](G((+m[2]||1)*ay('v',m[1]),ev),t+(+m[4]||0),+m[3]||1)}};
  // arka plan: {katman: yükseklik ya da adım başına yükseklikler}
  const arka=(tarif,k=0)=>{const yum=F('highshelf',2600,.6,cik),kap=G(0,yum),once=KAYNAK;KAYNAK=[];yum.gain.value=-9;const seviye=(v,k)=>Array.isArray(v)?v[Math.min(k,v.length-1)]:v;
   const kat=Object.entries(tarif).map(([ad,v])=>{if(!L[ad])throw new Error('Bilinmeyen katman: '+ad);const g=G(seviye(v,k)*ay('k',ad),kap);return {ad,v,g,plan:L[ad](g)}}),kay=KAYNAK;KAYNAK=once;
