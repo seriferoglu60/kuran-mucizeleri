@@ -4,7 +4,7 @@
    KATMAN (L): sürekli çalan arka plan dokuları. VURUS (V): tek seferlik geçiş ve olay sesleri. AYAR: ölçülmüş ses düzeyleri (olc.mjs yazar).
    SM(c,cik,AYAR,KAYIT): c canlı ya da kayıt alan (Offline) ses bağlamı; KAYIT: yüklenmiş kayıtlar {ad: AudioBuffer}. */
 // bir ses hangi kayıtları kullanır (sayfa yalnız konunun gerektirdiklerini indirir)
-const SESBAG={gemiV:['gemi'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],pompa:['gicirti'],alevV:['ates'],kivilcim:['ates'],
+const SESBAG={yagmurV:['d-yagmur'],gemiV:['gemi'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],pompa:['gicirti'],alevV:['ates'],kivilcim:['ates'],
  k:{ruzgar:['d-ruzgar'],dagyeli:['d-ruzgar'],col:['d-ruzgar'],meltem:['d-orman'],dalga:['dalga'],derin:['kabarcik'],nehir:['d-su'],yagmur:['d-yagmur'],gece:['d-gece'],kuslar:['d-kuslar'],alev:['d-ates'],ates:['d-ates'],yaprak:['d-orman'],kamis:['d-orman'],kalp:['kalp'],arsiv:['sayfa'],yazi:['kalem'],buz:['buz']}};
 const sesGerek=(yazilar,tarif)=>[...new Set([...yazilar.flatMap(y=>y.split(' ').filter(Boolean).flatMap(p=>SESBAG[/^[a-zA-Z]+/.exec(p)[0]]||[])),...Object.keys(tarif||{}).flatMap(k=>SESBAG.k[k]||[])])];
 const SM=(c,cik,AYAR={},KAYIT={})=>{
@@ -58,7 +58,7 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   /* hava */
   ruzgarV(o,t,p=1){gr(o,t,'bandpass',330*p,1.6,.55,.9,1,980*p,pembe);gr(o,t+.15,'bandpass',900*p,3,.45,.7,.35,1700*p,pembe)},
   yelV(o,t,p=1){gr(o,t,'bandpass',900*p,1.4,.3,.6,.7,2700*p,pembe)},
-  yagmurV(o,t){gr(o,t,'highpass',1800,.4,.35,1.3,.5);say(16,()=>gr(P(ar(-.8,.8),o),t+ar(0,1.4),'bandpass',ar(1800,4200),4,.002,.02,ar(.3,.8)))},
+  yagmurV(o,t,p=1){const g=G(0,o);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.7);g.gain.setValueAtTime(1,t+1.3);g.gain.linearRampToValueAtTime(0,t+2.6);cal('d-yagmur',g,t,p)},
   dolu(o,t){kabar(o,t,1500,2200,.5,1.6,.22);say(46,()=>{const u=t+ar(0,1)**.8*1.4,q=P(ar(-.8,.8),o),k=ar(.15,1);gr(q,u,'bandpass',ar(2200,4600),ar(1.5,4),.001,ar(.012,.035),k);})},
   gok(o,t,p=1){cal('gok',o,t,p)},
   simsek(o,t){say(4,i=>gr(o,t+i*ar(.02,.05),'highpass',ar(1000,2200),.5,.012,ar(.05,.14),.22));V.gok(o,t+.16)},
