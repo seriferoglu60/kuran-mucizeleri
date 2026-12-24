@@ -4,7 +4,7 @@
    KATMAN (L): sürekli çalan arka plan dokuları. VURUS (V): tek seferlik geçiş ve olay sesleri. AYAR: ölçülmüş ses düzeyleri (olc.mjs yazar).
    SM(c,cik,AYAR,KAYIT): c canlı ya da kayıt alan (Offline) ses bağlamı; KAYIT: yüklenmiş kayıtlar {ad: AudioBuffer}. */
 // bir ses hangi kayıtları kullanır (sayfa yalnız konunun gerektirdiklerini indirir)
-const SESBAG={gemiV:['gemi'],kalabalikV:['kalabalik'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],pompa:['gicirti'],alevV:['ates'],kivilcim:['ates'],
+const SESBAG={gemiV:['gemi'],daralma:['soluma'],kabarcik:['kabarcik'],dipV:['kabarcik'],girdap:[],akis:['su'],sicrama:['sicrama'],buzV:['buz'],cizirti:['yanik'],yaprakV:['yaprak'],otV:['yaprak'],filiz:['yaprak'],gok:['gok'],simsek:['gok'],dalgaV:['dalga'],kusV:['kus'],kalpV:['kalp'],sayfa:['sayfa'],kalem:['kalem'],catirti:['dal'],petek:['dal'],radyoV:['radyo'],gicir:['gicirti'],pompa:['gicirti'],alevV:['ates'],kivilcim:['ates'],
  k:{ruzgar:['d-ruzgar'],dagyeli:['d-ruzgar'],col:['d-ruzgar'],meltem:['d-orman'],dalga:['dalga'],derin:['kabarcik'],nehir:['d-su'],yagmur:['d-yagmur'],gece:['d-gece'],kuslar:['d-kuslar'],alev:['d-ates'],ates:['d-ates'],yaprak:['d-orman'],kamis:['d-orman'],kalp:['kalp'],arsiv:['sayfa'],yazi:['kalem'],buz:['buz']}};
 const sesGerek=(yazilar,tarif)=>[...new Set([...yazilar.flatMap(y=>y.split(' ').filter(Boolean).flatMap(p=>SESBAG[/^[a-zA-Z]+/.exec(p)[0]]||[])),...Object.keys(tarif||{}).flatMap(k=>SESBAG.k[k]||[])])];
 const SM=(c,cik,AYAR={},KAYIT={})=>{
@@ -51,25 +51,27 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   kabarcik(o,t,p=1){cal('kabarcik',o,t,p)},
   akis(o,t,p=1){cal('su',o,t,p)},
   sicrama(o,t,p=1){cal('sicrama',o,t,p)},
-  dalgaV(o,t,p=1){cal('dalga',o,t,p)},
-  dipV(o,t,p=1){sn(o,t,150*p,.05,1.1,.5,60*p);gr(o,t,'lowpass',700*p,.8,.08,1.2,.9,130*p,pembe);V.kabarcik(G(.35,o),t+.25,.7*p)},
+  dalgaV(o,t,p=1){cal('dalga',F('lowpass',2400,.5,o),t,p*.9)},
+  dipV(o,t,p=1){sn(o,t,150*p,.05,1.1,.5,60*p);gr(o,t,'lowpass',700*p,.8,.08,1.2,.9,130*p,pembe);V.kabarcik(G(.15,o),t+.25,.7*p)},
   sizma(o,t){let u=0;const y=yanki(o,.4);say(8,i=>{V.damla(P(ar(-.6,.6),G(1-i*.09,y)),t+u,1.4-i*.09);u+=.09+i*.025})},
   girdap(o,t){const g=G(.6,o),l=c.createOscillator();l.frequency.setValueAtTime(2.2,t);l.frequency.linearRampToValueAtTime(8,t+1.9);l.connect(G(.4)).connect(g.gain);l.start(t);l.stop(t+2.1);gr(g,t,'bandpass',820,1.1,.5,1.5,1,300,pembe);let u=.2;say(13,i=>{const f=ar(190,300)+i*9;sn(g,t+u,f,.02,.09,.45,f*1.5);u+=.2-i*.009})},
   /* hava */
   ruzgarV(o,t,p=1){gr(o,t,'bandpass',330*p,1.6,.55,.9,1,980*p,pembe);gr(o,t+.15,'bandpass',900*p,3,.45,.7,.35,1700*p,pembe)},
   yelV(o,t,p=1){gr(o,t,'bandpass',900*p,1.4,.3,.6,.7,2700*p,pembe)},
   yagmurV(o,t){gr(o,t,'highpass',1800,.4,.35,1.3,.5);say(16,()=>gr(P(ar(-.8,.8),o),t+ar(0,1.4),'bandpass',ar(1800,4200),4,.002,.02,ar(.3,.8)))},
-  dolu(o,t){kabar(o,t,1500,2200,.5,1.6,.22);say(46,()=>{const u=t+ar(0,1)**.8*1.4,q=P(ar(-.8,.8),o),k=ar(.15,1);gr(q,u,'bandpass',ar(1300,3600),ar(1.5,4),.001,ar(.012,.035),k);if(R()<.35)sn(q,u,ar(260,460),.002,.04,k*.3)})},
+  dolu(o,t){kabar(o,t,1500,2200,.5,1.6,.22);say(46,()=>{const u=t+ar(0,1)**.8*1.4,q=P(ar(-.8,.8),o),k=ar(.15,1);gr(q,u,'bandpass',ar(2200,4600),ar(1.5,4),.001,ar(.012,.035),k);})},
   gok(o,t,p=1){cal('gok',o,t,p)},
-  simsek(o,t){say(4,i=>gr(o,t+i*ar(.02,.05),'highpass',ar(1600,3400),.5,.001,ar(.04,.12),.7));V.gok(o,t+.16)},
+  simsek(o,t){say(4,i=>gr(o,t+i*ar(.02,.05),'highpass',ar(1000,2200),.5,.012,ar(.05,.14),.22));V.gok(o,t+.16)},
   nefesV(o,t){soluk(o,t,1.05,[[1250,2.2,.5],[2300,3,.45],[3600,2,.15]],.8,.55);soluk(o,t+1.22,1.5,[[620,2.4,1],[1350,3,.5],[2400,3,.12]],.8,.16)},
-  daralma(o,t,p=1){cal('soluma',o,t,p)},
+  daralma(o,t,p=1){cal('soluma',F('lowpass',1500,.5,o),t,p)},
   ucakV(o,t){gr(o,t,'bandpass',260,.9,.8,1.2,1,700,kahve);sn(F('lowpass',900,.5,o),t,150,.8,1.2,.12,118,'sawtooth');gr(o,t+.2,'highpass',2400,.4,.6,.9,.1)},
   /* gök ve uzay */
-  yildizV(o,t,p=1){const y=yanki(o,.8);sn(y,t,1500*p,.01,.7,.22);sn(y,t,2260*p,.01,.45,.1);gr(y,t,'highpass',6000,.5,.01,.25,.06)},
-  parilti(o,t,p=1){const y=yanki(o,.7);say(7,()=>sn(P(ar(-.8,.8),y),t+ar(0,1),ar(1050,2500)*p,.02,ar(.25,.6),ar(.05,.12)))},
+  yildizV(o,t,p=1){const y=yanki(o,.9);[660,990].forEach((f,i)=>{sn(y,t,f*p,.35,1.1,.16/(i+1));sn(y,t,f*1.005*p,.35,1.1,.12/(i+1))});kabar(y,t,1200*p,2000*p,.8,1.4,.2)},
+  parilti(o,t,p=1){const y=yanki(o,.8);kabar(o,t,900*p,1500*p,.7,1.8,.2);[520,695,930,1170].forEach((f,i)=>{sn(P(i*.4-.6,y),t+i*.16,f*p,.5,1.1,.07/(1+i*.3));sn(P(i*.4-.6,y),t+i*.16,f*1.006*p,.5,1.1,.05/(1+i*.3))})},
   meteor(o,t,p=1){const y=yanki(o,.5);gr(y,t,'bandpass',3600*p,5,.06,.75,.9,420*p);gr(y,t,'highpass',3000,.5,.05,.5,.15);gr(y,t+.7,'lowpass',900,.5,.01,.7,.9,120,kahve)},
   patlama(o,t){const y=yanki(o,.45);gr(y,t,'lowpass',3200,.4,.012,2.4,1.2,90,kahve);sn(o,t,120,.005,1.1,.7,32);gr(y,t,'highpass',1400,.4,.004,.5,.4);say(14,()=>gr(P(ar(-.9,.9),y),t+ar(.25,2),'bandpass',ar(900,4200),3,.002,ar(.03,.12),ar(.1,.3)))},
+  // akkor bir gök cisminin ağır kabarması
+  kor(o,t,p=1){kabar(o,t,170*p,340*p,.6,2.2,1,kahve,.4);kabar(o,t+.1,300*p,620*p,.6,2.1,.55,pembe,.4);[82,123.5].forEach((f,i)=>sn(F('lowpass',500,.5,o),t,f*p,.8,1.3,.2/(i+1),f*p*1.03,'triangle'))},
   cokus(o,t){gr(o,t,'bandpass',180,.8,1,.05,.9,1900,pembe);sn(o,t,70,.95,.06,.3,190);V.patlama(o,t+1)},
   genles(o,t){const y=yanki(o,.5);gr(P(-.7,y),t,'bandpass',240,1,.7,1.1,.7,1200,pembe);gr(P(.7,y),t+.08,'bandpass',220,1,.7,1.1,.7,1000,pembe);sn(P(-.8,y),t,220,.5,1.3,.13,330);sn(P(.8,y),t,220,.5,1.3,.13,150)},
   kalkan(o,t){kabar(titrek(o,t,.6,40,.5),t,2600,1300,1,.55,.45,beyaz,.75);const y=yanki(o,.35),g=F('lowpass',1000,.6,y),u=t+.45;gr(o,u,'lowpass',700,.7,.004,.3,1.1,130,kahve);gr(o,u,'bandpass',1200,.9,.003,.09,.7,500);[92,138.6,184.5,277].forEach((f,i)=>{sn(g,u,f*1.05,.03,1.2,.3/(1+i*.5),f,'triangle');sn(g,u,f*1.064,.03,1.2,.24/(1+i*.5),f*1.012,'triangle')})},
@@ -118,8 +120,8 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   ipek(o,t,p=1){const f=F('lowpass',2400,.5,yanki(o,.35));[1,2.003,3.01].forEach((k,i)=>{const s=c.createOscillator(),g=G(0,f),v=.28/(i*1.7+1);s.frequency.setValueAtTime(410*p*k,t);s.frequency.linearRampToValueAtTime(690*p*k,t+1.2);dal(s.frequency,6.5,4*k,t).stop(t+1.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.3);g.gain.linearRampToValueAtTime(v,t+1.1);g.gain.linearRampToValueAtTime(0,t+1.6);s.connect(g);s.start(t);s.stop(t+1.65)});kabar(o,t,1600,2600,1.5,1.4,.12)},
   pompa(o,t){[0,1.05].forEach((u,i)=>{V.gicir(G(.8,o),t+u,i?.8:.9);gr(o,t+u+.85,'lowpass',620,.7,.002,.14,1.1,150,pembe);[310,497,742,1190].forEach((f,j)=>sn(o,t+u+.85,f,.0015,.3/(j+1),.22));gr(o,t+u+.85,'bandpass',1900,1.2,.001,.03,.5);gr(o,t+u+.93,'bandpass',900,1,.03,.18,.25,500,pembe)})},
   /* canlılar */
-  ariV(o,t,p=1){const q=c.createStereoPanner?c.createStereoPanner():G(1);q.connect(o);if(q.pan){q.pan.setValueAtTime(-.8,t);q.pan.linearRampToValueAtTime(.8,t+1.7)}viz(q,t,1.7,208*p,.8);viz(q,t+.1,1.4,231*p,.35)},
-  ariDans(o,t){[0,1.05].forEach((u,i)=>{const g=G(.55,P(i?.4:-.4,o)),l=c.createOscillator();l.frequency.value=14;l.connect(G(.45)).connect(g.gain);l.start(t+u);l.stop(t+u+.9);viz(g,t+u,.85,246,1)})},
+  ariV(o,t,p=1){o=F('lowpass',1300,.5,o);const q=c.createStereoPanner?c.createStereoPanner():G(1);q.connect(o);if(q.pan){q.pan.setValueAtTime(-.8,t);q.pan.linearRampToValueAtTime(.8,t+1.7)}viz(q,t,1.7,208*p,.8);viz(q,t+.1,1.4,231*p,.35)},
+  ariDans(o,t){o=F('lowpass',1300,.5,o);[0,1.05].forEach((u,i)=>{const g=G(.55,P(i?.4:-.4,o)),l=c.createOscillator();l.frequency.value=14;l.connect(G(.45)).connect(g.gain);l.start(t+u);l.stop(t+u+.9);viz(g,t+u,.85,246,1)})},
   petek(o,t,p=1){[0,.22,.5].forEach(u=>cal('dal',o,t+u,p*ar(1.4,1.8),ar(.5,1)))},
   balV(o,t){let u=0;kabar(o,t,240,420,1.1,1.9,.5);say(4,()=>{const f=ar(125,185);sn(o,t+u,f,.14,.24,.4,f*1.35);kabar(titrek(o,t+u,.45,22,.7),t+u,380,700,1.5,.42,.45);u+=ar(.36,.5)})},
   kusV(o,t,p=1){cal('kus',o,t,p)},
@@ -140,8 +142,7 @@ const SM=(c,cik,AYAR={},KAYIT={})=>{
   davulV(o,t,p=1){sn(o,t,150*p,.002,.3,1,68*p);gr(o,t,'lowpass',850,.7,.001,.05,.7)},
   nal(o,t){[0,.12,.25,.52,.645,.77,1.05,1.17,1.3].forEach((u,i)=>{const q=P(-.6+i*.14,o),k=ar(.7,1)*(i%3===2?1:.75),w=t+u+ar(-.012,.012)+.012;gr(q,w,'lowpass',ar(420,620),.8,.003,.09,1.2*k,170,pembe);sn(q,w,ar(105,135),.003,.08,.6*k,68);gr(q,w,'bandpass',ar(640,900),1.8,.002,.035,.55*k);say(5,()=>gr(q,w+ar(.005,.07),'bandpass',ar(1200,3000),1.5,.002,ar(.01,.03),ar(.1,.35)*k))})},
   ordu(o,t){[0,.42,.84].forEach(u=>{V.davulV(o,t+u,.9);say(5,()=>gr(P(ar(-.8,.8),o),t+u+ar(0,.05),'bandpass',ar(500,1100),2,.002,.05,.3))});V.nal(G(.35,o),t+.2)},
-  kilicV(o,t){const y=yanki(o,.4);gr(y,t,'bandpass',2600,2.5,.12,.16,.4,6400);cam(y,t+.24,1180,.55,.28);cam(y,t+.27,1530,.45,.16);gr(y,t+.24,'highpass',4000,.6,.001,.05,.5)},
-  kalabalikV(o,t,p=1){cal('kalabalik',o,t,.92*p)},
+  kilicV(o,t){const y=yanki(o,.3);kabar(y,t,1500,3200,1,.4,.6,beyaz,.7);gr(y,t+.26,'bandpass',2300,1.5,.002,.07,.6);[1730,2590,3870].forEach((f,i)=>sn(y,t+.26,f*ar(.98,1.02),.002,.16/(i*.5+1),.05))},
   gemiV(o,t,p=1){cal('gemi',o,t,p)}
  };
 

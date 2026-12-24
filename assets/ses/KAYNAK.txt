@@ -3,7 +3,6 @@ Hepsi kısaltıldı, ses düzeyi eşitlendi ve tek kanala indirildi. (24 Aralık
 
 GNOME Blanket 0.8.0 (Ubuntu paketi; lisanslar paketin copyright dosyasından)
   gemi        boat.ogg          Falcet, CC0            https://freesound.org/people/Falcet/sounds/439365/
-  kalabalik   coffee-shop.ogg   stephan, kamu malı     https://soundbible.com/1664-Restaurant-Ambiance.html
   d-gece      summer-night.ogg  Lisa Redfern, kamu malı https://soundbible.com/2083-Crickets-Chirping-At-Night.html
   d-kuslar    birds.ogg         Kevin Garlic, CC0      https://freesound.org/people/kvgarlic/sounds/156826/
 
