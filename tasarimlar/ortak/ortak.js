@@ -64,4 +64,5 @@ const O=(()=>{
 {const r=route;let ilk=true;route=function(){r();const h=document.querySelector('#app h1');if(h){h.tabIndex=-1;if(!ilk)h.focus({preventScroll:true})}ilk=false}}
 document.querySelector('.atla').addEventListener('click',e=>{e.preventDefault();$('app').focus()});
 // tasarımlarda "Dikkatli bakış" etiketi yok, bölümün başlığı var
-{const a=about;about=function(){a();const w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace('“Dikkatli bakış”','“Sorular ve itirazlar”')}}
+{const a=about;about=function(){a();const w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace('“Dikkatli bakış”','“Sorular ve itirazlar”');
+ $('app').querySelector('.pr').insertAdjacentHTML('beforeend','<div><b>Ayrıntılı anlatımlar özettir</b><p>Bu bölümler, altlarında numarayla gösterilen kaynaklardan özetlenerek yazıldı. Numaraya dokununca kaynağa gidilir.</p></div>')}}

@@ -84,3 +84,6 @@ h1,h2,h3{font-family:var(--yz);letter-spacing:-.025em}
 .tml-k{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tml-k a{display:block;background:#23262A;color:#fff;text-decoration:none;border-radius:14px;padding:18px 20px;scroll-margin-top:110px}.tml-k a:hover{background:#2E3237}.tml-k small{color:#E8D9A8;font-size:.95rem}.tml-k b{display:block;font-size:1.4rem;line-height:1.15;margin:2px 0 6px}.tml-k span{color:#D3D7D9;font-size:1rem;line-height:1.42}
 .tml-b{display:block;margin:40px auto 0;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:#FFC46B;color:#201300;font:700 1.1rem var(--yz);cursor:pointer}
 @media(max-width:899px){.tml{padding-top:36px;scroll-margin-top:96px}.tml-o{grid-template-columns:1fr;gap:20px}.tml-k{grid-template-columns:1fr}.tml-q small{display:block;white-space:normal}.bas{min-height:70svh}}
+/* renkler katmana göre değişir, ayrı tema düğmesine gerek yok */
+#tema{display:none}
+.ust .langsw{border:0;background:none;padding:0;margin:0}.ust .langsw a{color:var(--soft);font-weight:600;padding:10px 4px;background:none}
