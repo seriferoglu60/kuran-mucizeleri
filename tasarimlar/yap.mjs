@@ -50,6 +50,7 @@ app=degis(app,'const z=A.m?(S.mz||.72):1;','const z=A.m?(S.mz||.72)*G3.uzakK(A.W
 app=degis(app,'S.cam.zoom=H>W?G3.YAKIN.demir:1;','S.cam.zoom=H>W?G3.YAKIN.demir*G3.uzakK(W,H):1;');
 app=degis(app,'y>(H>W?.5:.8)','y>.5').replaceAll('H>W','(DIK||H>W)');
 app=degis(app,"try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}","DIK=true;try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}DIK=false;");
+app=degis(app,'wide=W>H*1.05','wide=!DIK&&W>H*1.05');
 app=degis(app,'shown=prog;draw(t);hud();','shown=prog;DIK=true;draw(t);DIK=false;hud();');
 app=degis(app,'const T=62,B=H*.6-8;','const T=window.SAHNEUST||62,B=H*.6-8;'); // kartlarda üst çubuk daha yüksek
 // demir sayfasının anlatısı metni değişmeden alınabilsin (O.demirAnlati)

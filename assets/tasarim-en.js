@@ -1079,7 +1079,7 @@ const R=mk(77);
 const BLUE='#7B9BF5',RED='#FF7A72',BR=[123,155,245],RR=[255,122,114];
 let ACC=null;
 const acc=h=>ACC||(ACC=h.css('--green')||'#F28A3C');
-const AR=(W,H)=>{const wide=W>H*1.05,x0=wide?W*.32:W*.05,x1=W*.96,y0=wide?Math.max(190,H*.15):70,y1=wide?H*.94:H*.6-8;return{x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2,wide}};
+const AR=(W,H)=>{const wide=!DIK&&W>H*1.05,x0=wide?W*.32:W*.05,x1=W*.96,y0=wide?Math.max(190,H*.15):70,y1=wide?H*.94:H*.6-8;return{x0,x1,y0,y1,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2,wide}};
 const al=(f,k,s)=>Math.max(0,Math.min(1,1.5-Math.abs(f-k)*(s||2)));
 const rgba=(a,o)=>`rgba(${a[0]},${a[1]},${a[2]},${o})`;
 function blob(c,x,y,r,col,o){if(r<=1||o<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(col,o));g.addColorStop(.65,rgba(col,o*.85));g.addColorStop(1,rgba(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
@@ -1211,7 +1211,7 @@ function klay(W,H){const key=W+'x'+H;if(KC[key])return KC[key];
  const rw=a.w/(n+1),rwi=Math.min(rw*.75,22);
  M.forEach((m,i)=>{
   L[0][i]={x:sc[i].x,y:sc[i].y,w:iw,h:ih,a:0};
-  L[1][i]={x:a.x0+(i%cols+.5)*cw,y:a.y0+30+Math.floor(i/cols+.5)*ch,w:iw,h:ih,a:1};
+  L[1][i]={x:a.x0+(i%cols+.5)*cw,y:a.y0+30+(Math.floor(i/cols)+.5)*ch,w:iw,h:ih,a:1};
   if(m.r){const r0=yx(m.r[0]),r1=yx(m.r[1]);L[2][i]={x:(r0+r1)/2,y:a.y0+8+brow*(bi++ +.5),w:Math.max(3,r1-r0),h:Math.min(7,brow*.7),a:1}}
   else L[2][i]={x:L[1][i].x,y:L[1][i].y+10,w:iw,h:ih,a:0};
   const g=gcell[m.ulke],k=g.i++,gx=k%g.cc,gy=Math.floor(k/g.cc);
@@ -7553,7 +7553,7 @@ SCN.meni=(c,W,H,f,t,h)=>{
 /* ============ SAYISAL ============ */
 const num=(c,v,x,y,size,col,al)=>{const b0=c.globalAlpha;c.globalAlpha=b0*(al==null?1:al);c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.fillStyle=col;c.fillText(String(Math.round(v)),x,y);c.globalAlpha=b0};
 SCN.sayisal=(c,W,H,f,t,h)=>{
- const A0=area(W,H,125),m=A0.m,u0=m?Math.min(W*.8,(H*.6-16-140)*.85):Math.min(W*.42,(A0.B-A0.T)*.95),A={...A0,u:u0,cx:m?W/2:W*.6,cy:m?140+u0*.42:A0.cy},acc=accOf(),{cx,cy,u}=A,L=Math.max(11,Math.min(14,W/32)),R=reduced()?0:1,fs=u*.2;
+ const A0=area(W,H,125),m=A0.m,u0=m?Math.min(W*.8,(H*.6-86)/1.12):Math.min(W*.42,(A0.B-A0.T)*.95),A={...A0,u:u0,cx:m?W/2:W*.6,cy:m?64+(H*.6-86-u0*1.04)/2+u0*.42:A0.cy},acc=accOf(),{cx,cy,u}=A,L=Math.max(11,Math.min(14,W/32)),R=reduced()?0:1,fs=u*.2;
  let g=stg(f,0);if(g>0){c.globalAlpha=g;const k=1;
   const y=cy-u*.05;glow(c,cx,y,u*.2,'rgba(255,170,60,.35)');disk(c,cx,y,u*.06,'#fff3c4','#f5a623');c.strokeStyle=W_+'.18)';c.lineWidth=1;c.beginPath();c.arc(cx,y,u*.3,0,7);c.stroke();
   const a=R?t*.0008:1;EARTH(c,cx+Math.cos(a)*u*.3,y+Math.sin(a)*u*.3,u*.028,{rot:t*.02,t});
@@ -9762,7 +9762,7 @@ G3.wrap('berzah',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1
   G3.render(c,W,H,S.sc,S.cam,A.cx,A.cy);
   const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);const fr=U.front.value;
   if(g4>.01&&g4<.99){c.save();c.globalAlpha=gd;c.fillStyle='#050505';c.fillRect(0,0,W,H);c.restore()}
-  const a=1-seg(g4,0,.4),b=seg(g4,.6,1);let q=P([fr-3.2,.3,0]);G3.lab(c,LZ.tat,q[0],q[1],'center',a,'rgba(225,235,170,.95)',L);q=P([fr+3.4,.3,-2]);G3.lab(c,LZ.tuz,q[0],q[1],'center',a,'rgba(170,210,255,.95)',L);
+  const a=1-seg(g4,0,.4),b=seg(g4,.6,1);let q=P([fr-3.2,.3,0]);G3.zemin(c,LZ.tat,q[0],q[1],'center',a,'rgba(232,240,180,1)',L);q=P([fr+3.4,.3,-2]);G3.lab(c,LZ.tuz,q[0],q[1],'center',a,'rgba(170,210,255,.95)',L);
   q=P([fr,.4,3]);G3.lab(c,LZ.ber,q[0],q[1],'center',on(f,3)*a,RGBA(acc,1),L+2);G3.lab(c,LZ.kar,q[0],q[1],'center',on(f,2),'rgba(255,255,255,.85)',L);
   if(b>.01){const X=A.m?2.35:3.9;q=P([-X,-.98,.05]);G3.lab(c,LZ.at,q[0],q[1]+6,'center',b,'rgba(226,244,255,1)',L);G3.lab(c,LZ.ka,q[0],q[1]+22,'center',b,'rgba(226,244,255,.85)',12,500);
    q=P([X,-2.62,.05]);G3.lab(c,LZ.ak,q[0],q[1],'center',b,'rgba(190,255,240,1)',L);G3.lab(c,LZ.kc,q[0],q[1]+16,'center',b,'rgba(190,255,240,.85)',12,500);
@@ -9812,7 +9812,7 @@ G3.wrap('berzah',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1
   const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);
   let q=P([0,1.7,0]);G3.lab(c,f<.5?LDm.yz:LDm.ck,q[0],q[1]-16,'center',sA,'rgba(255,235,190,.95)',L);
   q=P([0,-.6,0]);G3.lab(c,LDm.cek,q[0],q[1]+18,'center',on(f,1),'rgba(255,245,210,.95)',L);
-  if(oA>.05){LDm.lay.forEach((n,j)=>{const rr=3.2*(1-j*.16)-.25;const p=P([-.05,rr,0]);G3.zemin(c,n,p[0]+4,p[1]+4,'left',oA*.95,'#fff',11)});const p=P([.0,-.5*feS,0]);G3.pin(c,p[0],p[1],40,30,LDm.fe,oA*seg(f,1.8,2.2),RGBA(acc,1),L);q=P([0,3.3,0]);G3.lab(c,LDm.big,q[0],q[1]-14,'center',oA*(1-seg(f,2.4,2.6)),'rgba(255,255,255,.88)',L)}
+  if(oA>.05){LDm.lay.forEach((n,j)=>{const rr=3.2*(1-j*.16)-.25;const p=P([-.05,rr,0]);G3.zemin(c,n,p[0]+4,p[1]+4,'left',oA*.95,'#fff',11)});const p=P([.0,-.5*feS,0]);{const fa=oA*seg(f,1.8,2.2);G3.pin(c,p[0],p[1],40,30,'',fa,'#3a1a08',L);G3.zemin(c,LDm.fe,p[0]+64,p[1]+34,'left',fa,RGBA(acc,1),L)}q=P([0,3.3,0]);G3.lab(c,LDm.big,q[0],q[1]-14,'center',oA*(1-seg(f,2.4,2.6)),'rgba(255,255,255,.88)',L)}
   q=P([0,2.5,0]);G3.lab(c,LDm.pat,q[0],q[1],'center',on(f,3),RGBA(acc,1),L+2);
   q=P([0,-1.3,0]);G3.lab(c,LDm.dun,q[0],q[1]+20,'center',eA,'rgba(200,225,255,.95)',L+1);
   return true};
@@ -11280,7 +11280,7 @@ W3('tebbet',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,200)
   fade(S.bal,a5);const tilt=r?Math.sin(TT*.0012)*.06:0;S.bal.userData.beam.rotation.z=tilt;S.bal.userData.pans.forEach(p=>p.rotation.z=-tilt);
   const ly=a3>.5?1.7:a5>.5?1.6:a4>.5?.8:1.2;S.cam.position.set(Math.sin(TT*.00008)*1.2,ly+(a4>.5?1.8:.9),a3>.5?6.4:a4>.5?6:8);S.cam.lookAt(0,ly,0);
   G3.render(c,W,H,S.sc,S.cam,A.cx,A.cy);
-  const L=L0(W),P=P3(S,W,H);let q=P([S.light.position.x,-.1,.8]);tag(c,LT.pey,q[0],q[1]+22,pa,'#fff',L);q=P([S.eb.position.x,-.1,0]);tag(c,LT.ebl,q[0],q[1]+22,pa,RGBA(acc,1),L);
+  const L=L0(W),P=P3(S,W,H);let q=P([S.light.position.x,-.1,.8]);const pk=(LT.pey.length+LT.ebl.length)*L*.29+26,px=P([S.eb.position.x,-.1,0])[0];tag(c,LT.pey,Math.min(q[0],px-pk),q[1]+22,pa,'#fff',L);q=P([S.eb.position.x,-.1,0]);tag(c,LT.ebl,q[0],q[1]+22,pa,RGBA(acc,1),L);
   q=P([S.light.position.x,3.3,.25]);G3.lab(c,LT.him,q[0],q[1],'center',on1*(1-off1)*pa,'rgba(255,230,180,1)',L+1);tag(c,LT.kop,A.cx,A.T+34,a1*off1,RGBA(acc,1),L);tag(c,LT.alay,A.cx,A.T+34,a2,RGBA(acc,1),L);
   tag(c,LT.sur,A.cx,A.T+34,a3,RGBA(acc,1),L+1);
   arT(c,AYS('111:2',0,6),A.cx,A.T+48,A.m?28:38,'#fff',a4);tag(c,LT.hab,A.cx,A.B-6,a4,RGBA(acc,1),L);
@@ -11541,9 +11541,9 @@ home=function(){
  // çizginin doluluğu: ekran ortasının denk geldiği noktaya kadar
  const kay=()=>{if(!P.length)return;const y=scrollY+innerHeight*.55-Y.offsetTop;const u=Math.max(0,Math.min(1,yolda(y)));i1.style.strokeDasharray=`${u} 1`;let j=KE.findIndex(e=>{const r=e.getBoundingClientRect();return r.bottom>innerHeight*.5});if(j<0)j=KE.length-1;
   DR.forEach((d,i)=>d.classList.toggle('gec',P[i+1][1]<=y));
-  if(j!==q){q=j;boya(KAT[q]);der.querySelectorAll('li button').forEach((b,i)=>b.setAttribute('aria-current',i===q));der.querySelector('.der-s').textContent=KAT[q].ad;der.classList.toggle('acik-zemin',KAT[q].pal==='parsomen')}};
+  if(j!==q){const ilk=q<0;q=j;boya(KAT[q]);if(ilk)requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('renkli-gec')));der.querySelectorAll('li button').forEach((b,i)=>b.setAttribute('aria-current',i===q));der.querySelector('.der-s').textContent=KAT[q].ad;der.classList.toggle('acik-zemin',KAT[q].pal==='parsomen')}};
  const yolda=y=>{if(!LUT||LUT.w!==sonW){LUT=[];const N=300,L=i1.getTotalLength();for(let i=0;i<=N;i++)LUT.push(i1.getPointAtLength(L*i/N).y);LUT.w=sonW}const i=LUT.findIndex(v=>v>=y);return i<0?1:i/(LUT.length-1)};
- let bek=0;const onS=()=>{if(!bek)bek=requestAnimationFrame(()=>{bek=0;kay()})};addEventListener('scroll',onS,{passive:true});const ro=new ResizeObserver(kur);ro.observe(Y);cleanup.push(()=>{removeEventListener('scroll',onS);ro.disconnect();cancelAnimationFrame(bek)});
+ let bek=0;const onS=()=>{if(!bek)bek=requestAnimationFrame(()=>{bek=0;kay()})};addEventListener('scroll',onS,{passive:true});const ro=new ResizeObserver(kur);ro.observe(Y);cleanup.push(()=>{removeEventListener('scroll',onS);ro.disconnect();cancelAnimationFrame(bek);document.documentElement.classList.remove('renkli-gec')});
  const inK=j=>KE[j].scrollIntoView({behavior:azH()?'auto':'smooth',block:'start'});
  if(!BASTA)$('inB').addEventListener('click',()=>DR[0].scrollIntoView({behavior:azH()?'auto':'smooth',block:'center'}));else for(const b of ['inB','inU'])$(b).addEventListener('click',()=>inK(1));if(BASTA)$('inT').addEventListener('click',()=>$('tml').scrollIntoView({behavior:azH()?'auto':'smooth',block:'start'}));
  der.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className==='der-s'){const a=der.classList.toggle('acik');b.setAttribute('aria-expanded',a);return}der.classList.remove('acik');der.querySelector('.der-s').setAttribute('aria-expanded',false);inK(+b.dataset.q)});
