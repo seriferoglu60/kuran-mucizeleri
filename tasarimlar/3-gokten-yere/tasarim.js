@@ -132,7 +132,7 @@ section=function(s){
  const kom=(x,yon)=>x?`<a class="kom ${yon}" href="${yol(x.s.id)}" style="--kb:${x.k.r.bg};--ki:${x.k.r.ink};--ka:${x.k.r.ac}">${KRESIM[x.s.id]?`<img src="${KRESIM[x.s.id]}" alt="" width="96" height="96">`:''}<span><small>${yon==='alt'?'Bir durak aşağı':'Bir durak yukarı'}${x.k!==y.k?' · '+esc(x.k.ad):''}</small><b>${esc(x.s.baslik)}</b></span></a>`:`<a class="kom ${yon}" href="${yol('')}" style="--kb:var(--panel);--ki:var(--ink);--ka:var(--gold)"><span><small>${yon==='alt'?'Yolun sonu':'Yolun başı'}</small><b>Yolculuğa dön</b></span></a>`;
  $('app').innerHTML=`<article class="drk${sv?'':' sahnesiz'}"><div class="drk-u"><a href="${yol('')}">Yolculuğa dön</a><ol class="der-m" aria-label="Bulunduğunuz bölüm: ${esc(y.k.ad)}">${KAT.map((k,q)=>`<li${k===y.k?' class="on"':''}>${k===y.k?esc(k.ad):''}</li>`).join('')}</ol></div>
   <header class="drk-b"><small>${esc(refOf(s.hero))}</small><h1>${esc(s.baslik)}</h1><p class="hook">${esc(s.kisa)}</p></header>
-  <section class="ayt"><p class="ar" lang="ar" dir="rtl">${O.ar(s)}</p><p class="tr">«${O.meal(s)}»</p><p class="ref">${esc(refOf(s.hero))} · Meal: Türkiye Diyanet Vakfı</p>${O.ayetVar(s)?`<details class="dig"><summary>Bu konuda geçen ayetler</summary>${O.digerAyetler(s)}</details>`:''}</section>
+  <section class="ayt"><p class="ar" lang="ar" dir="rtl">${DINLE.metin(s.hero)}</p>${DINLE.kutu(s.hero)}<p class="tr">«${O.meal(s)}»</p><p class="ref">${esc(refOf(s.hero))} · Meal: Türkiye Diyanet Vakfı</p>${O.ayetVar(s)?`<details class="dig"><summary>Bu konuda geçen ayetler</summary>${O.digerAyetler(s,true)}</details>`:''}</section>
   ${sv?`<div class="drk-s">${O.sahne(s)}<p class="note">Çizimler temsilîdir.</p></div>`:''}
   <div class="drk-m"><p class="intro">${esc(s.lead)}</p>
    ${s.id==='demir'?`<section class="blm dan">${O.demirAnlati().map(h=>`<div>${h}</div>`).join('')}</section>`:''}
@@ -142,7 +142,7 @@ section=function(s){
    <section class="blm"><h2>Kitaplardan, birebir</h2>${O.alintilar(s).join('')}<details class="kay"><summary>Kaynak kitaplar (${O.kaynakSay(s)})</summary>${O.kaynakca(s)}</details></section>
    <section class="blm"><h2>Sorular ve itirazlar</h2><p class="lede">Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.</p>${O.sorular(s,0)}${s.id==='demir'?`<p class="dan-s">${esc(O.demirAnlati().soru)}</p>`:''}</section>${PAYLAS()}</div></article>
   <nav class="koml" aria-label="Komşu duraklar">${kom(on,'ust-d')}${kom(son,'alt')}</nav>`;
- O.anlatimBagla(s);
+ O.anlatimBagla(s);DINLE.bagla(document.querySelector('.ayt'));
  listeKur3();paylasInit(s,S.sections.indexOf(s));O.modAc(s);O.sahneAc(s);O.tuslar(e=>{if($('liste').open)return 'dur';if(O.sahneTus(e))return true;if(e.key==='ArrowRight'&&son){git(son.s.id);return true}if(e.key==='ArrowLeft'&&on){git(on.s.id);return true}return false});
 };
 demirPage=section;

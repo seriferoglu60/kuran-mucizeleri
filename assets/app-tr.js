@@ -293,7 +293,7 @@ MODS.tehaddi=(el,s)=>{
   const mark=()=>items.forEach((li,i)=>{li.setAttribute('aria-current',i===cur?'true':'false')});
   const baslat=()=>{const src=au.src;document.dispatchEvent(new CustomEvent('ses-basla',{detail:au}));au.play().then(()=>{if(au.src===src&&play)ui('Duraklat')}).catch(e=>{if(e.name==='AbortError'||au.src!==src)return;st.textContent='Ses yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin.';play=false;ui('Yeniden dene')})};
   const go=i=>{if(i>=KS.length){play=false;cur=-1;st.textContent='';prog();ui('Dinle');mark();return}
-   cur=i;if(SFX.stopAmb)SFX.stopAmb();au.src=AU(KS[i]);st.textContent=(i+1)+' / '+KS.length;prog();
+   cur=i;au.src=AU(KS[i]);st.textContent=(i+1)+' / '+KS.length;prog();
    baslat();mark();
    if(!red)items[i].scrollIntoView({block:'nearest',behavior:'smooth'})};
   au.addEventListener('timeupdate',prog);au.addEventListener('ended',()=>{if(play)go(cur+1)});
@@ -317,7 +317,7 @@ MODS.tehaddi=(el,s)=>{
   const fui=on=>{fp=on;fb.setAttribute('aria-pressed',on);w.classList.toggle('playing',on);w.querySelector('#fsLbl').textContent=on?'Duraklat':'Nâs suresini dinle'};
   const fm=w.querySelector('#fsM'),fcal=()=>{const src=fa.src;fm.textContent='';document.dispatchEvent(new CustomEvent('ses-basla',{detail:fa}));fa.play().catch(e=>{if(e.name==='AbortError'||fa.src!==src)return;fui(false);fm.textContent='Ses yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin.'})},fsus=e=>{if(e.detail!==fa&&fp){fa.pause();fui(false)}};document.addEventListener('ses-basla',fsus);
   const fgo=i=>{sp.forEach((x,j)=>x.classList.toggle('on',j===i));if(i>=NK.length){fc=-1;fui(false);return}fc=i;const sb=w.querySelector('#nsa button[data-i="'+i+'"]');if(sb)sb.click();
-   if(SFX.stopAmb)SFX.stopAmb();fa.src=NAU(NK[i]);fcal()};
+   fa.src=NAU(NK[i]);fcal()};
   fa.addEventListener('ended',()=>{if(fp)fgo(fc+1)});
   fb.addEventListener('click',()=>{if(fp){fa.pause();fui(false)}else{fui(true);if(fc<0)fgo(0);else if(fa.error||fa.networkState===3)fgo(fc);else fcal()}});
   sp.forEach((x,i)=>x.addEventListener('click',()=>{fui(true);fgo(i)}));
@@ -570,7 +570,7 @@ function demirSahne(){
  const onScroll=()=>{if(gec)return;const r=sw.getBoundingClientRect();const tot=r.height-sahneVh(sw);prog=cl(-r.top/(tot||1))};
  // ses
  let AC=null,osc=null,gain=null,on=false;
- function tone(k){if(!on||!AC)return;const t=AC.currentTime,fr=[523.25,587.33,659.25,783.99,880,1046.5][k%6];
+ function tone(k){if(!on||!AC||SFX.okunuyor())return;const t=AC.currentTime,fr=[523.25,587.33,659.25,783.99,880,1046.5][k%6];
   [[fr,.045],[fr*2,.012]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+2.5)})}
  $('ses').addEventListener('click',()=>{on=!on;$('ses').setAttribute('aria-pressed',on);$('ses').setAttribute('aria-label',on?'Sahne seslerini kapat':'Sahne seslerini aç');$('sesw').setAttribute('d',on?'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14':'M23 9l-6 6M17 9l6 6');
   if(on&&!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}
@@ -583,16 +583,19 @@ function demirSahne(){
 
 /* ---------- ses efektleri (WebAudio ile üretilir, dosya yok) ---------- */
 const SFX=(()=>{
- let AC=null,M=null,on=false,amb=null,ambKind=null;
+ let AC=null,M=null,on=false,amb=null,ambKind=null,til=null;
+ // Kur'an okunurken site sesleri susar, okuma durunca geri gelir
+ const okunuyor=()=>!!til&&!til.paused&&!til.ended&&!til.error,kis=()=>{if(M)M.gain.setTargetAtTime(okunuyor()?0:.55,AC.currentTime,.08)};
+ document.addEventListener('ses-basla',e=>{if(til!==e.detail){til=e.detail;['play','pause','ended','error'].forEach(o=>til.addEventListener(o,kis))}kis()});
  try{on=localStorage.getItem('ses')==='1'}catch(e){}
- const ctx=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=.55;M.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC};
+ const ctx=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();M=AC.createGain();M.gain.value=okunuyor()?0:.55;M.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC};
  const tone=(f,d=.12,type='sine',v=.12,f2=null,delay=0)=>{if(!on)return;const c=ctx(),t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(M);o.start(t);o.stop(t+d+.02)};
  const nbuf=(c,s)=>{const b=c.createBuffer(1,c.sampleRate*s,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
  const noise=(d=.3,ff=1200,v=.1,type='bandpass',ff2=null,q=1)=>{if(!on)return;const c=ctx(),t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=nbuf(c,d+.05);f.type=type;f.Q.value=q;f.frequency.setValueAtTime(ff,t);if(ff2)f.frequency.exponentialRampToValueAtTime(ff2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(f).connect(g).connect(M);n.start(t);n.stop(t+d+.05)};
  const api={
-  isOn:()=>on,
+  isOn:()=>on,okunuyor,
   click:()=>tone(1400,.05,'triangle',.05),
   open:()=>{tone(520,.09,'sine',.07,780)},
   close:()=>{tone(700,.08,'sine',.05,480)},

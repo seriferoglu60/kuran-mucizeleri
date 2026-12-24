@@ -25,6 +25,13 @@ export const ORTAK=[
 // İngilizcede henüz ayrıntılı anlatım yok, Hakkında'da da anlatılmaz
 ["\n $('app').querySelector('.pr').insertAdjacentHTML('beforeend','<div><b>Ayrıntılı anlatımlar özettir</b><p>Bu bölümler, altlarında numarayla gösterilen kaynaklardan özetlenerek yazıldı. Numaraya dokununca kaynağa gidilir.</p></div>')",""],
 ];
+export const DINLEME=[
+["dinle:'Dinle',duraklat:'Duraklat',devam:'Devam et',yeniden:'Yeniden dene',okuyan:'Okuyan',tekrar:'Tekrarla',yukleniyor:'Yükleniyor',hata:'Ses yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin.',kelime:'Bir kelimeye dokunursanız okuma oradan başlar.',git:'Okunan ayete git',kaynak:'Kayıtlar'","dinle:'Listen',duraklat:'Pause',devam:'Resume',yeniden:'Try again',okuyan:'Reciter',tekrar:'Repeat',yukleniyor:'Loading',hata:'Audio could not be loaded. Check your connection and try again.',kelime:'Tap a word to start the recitation from there.',git:'Go to the verse being recited',kaynak:'Recordings'"],
+['<b>Ayetlerin okunuşu</b><p>Ayetleri yapay ses değil, tanınmış kâriler okur. Kayıtlar <a','<b>How the verses are recited</b><p>The verses are read by well-known reciters, not by a synthetic voice. The recordings are played from the <a'],
+['</a> arşivinden çalınır. Okunan kelimeyi gösteren zamanlar <a','</a> archive. The timings that mark the word being recited are from the <a'],
+['</a> verisidir (cpfair, CC BY 4.0). Zamanlar bilgisayarla çıkarıldığı için işaret bazen az önde ya da geride kalabilir.','</a> data (cpfair, CC BY 4.0). They were produced by computer, so the marker can sometimes run slightly ahead or behind.'],
+['Mahmûd Halîl el-Husarî','Mahmoud Khalil Al-Husary'],['Mişârî Râşid el-Afâsî','Mishary Rashid Alafasy'],['Muhammed Sıddîk el-Minşâvî','Muhammad Siddiq Al-Minshawi'],['Yâsir ed-Dûserî','Yasser Al-Dosari'],
+];
 export const TASARIM=[
 ["ad:'Temeller'","ad:'Foundations'"],["ad:'Uzay'","ad:'Space'"],["ad:'Atmosfer'","ad:'Atmosphere'"],["ad:'Dağlar'","ad:'Mountains'"],["ad:'Canlılar'","ad:'Living things'"],["ad:'İnsan'","ad:'Human being'"],["ad:'Deniz'","ad:'Sea'"],["ad:'Yerin altı'","ad:'Underground'"],["ad:'Tarih ve gaybden haberler'","ad:'History and news of the Unseen'"],
 ["['Teoriye dayanmama','Metinde açık atıf','Metinlerin karşılaştırılması']","['Not based on theory','Explicit reference in the text','Comparing the texts']"],

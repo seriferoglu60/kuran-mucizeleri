@@ -9,6 +9,8 @@ Etkileşimli sunum: https://seriferoglu60.github.io/kuran-mucizeleri/
 - `assets/tasarim-*.js`, `assets/tasarim-*.css`: iki dilin sayfaları ("Gökten yere" tasarımı); `app-*.js`, `site.css` ve `tasarimlar/` klasöründen üretilir, elle düzenlenmez
 - `tasarimlar/ingilizce.mjs`: tasarımın kendi yazılarının İngilizcesi
 - `tasarimlar/anlatim/`: konuların ayrıntılı anlatımı ve kaynakları
+- `tasarimlar/ortak/dinle.js`: konulardaki ayet dinleme bölümü. Ses everyayah.com kayıtlarından gelir, yapay ses kullanılmaz
+- `tasarimlar/ses-zaman.json`: okunan kelimeyi gösteren zamanlar ([quran-align](https://github.com/cpfair/quran-align), CC BY 4.0). Siteye yeni ayet eklenince `araclar/ses-zaman.mjs` ile yenilenir
 - `assets/yazi/`: yazı tipleri (dışarıdan yüklenmez)
 - `assets/kart/`: paylaşım önizleme görselleri
 - `araclar/`: sayfaları ve görselleri üreten betikler
