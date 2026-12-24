@@ -600,7 +600,7 @@ main:focus,h1:focus{outline:0}
 .dl-k{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:.95rem}.dl-k select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:500 1rem var(--yz);cursor:pointer}
 .dl-t{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:500 1rem var(--yz);cursor:pointer}.dl-t[aria-pressed=true]{background:var(--panel2);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .dl-c{height:3px;margin:14px 0 8px;border-radius:2px;background:var(--panel2);overflow:hidden}.dl-c i{display:block;width:0;height:100%;background:var(--gold)}
-.dl-n,.dl-d{margin:0;color:var(--soft);font-size:.92rem;max-width:none}.dl-n a{color:inherit}.dl-d{color:var(--ink);margin-top:6px}.dl-d:empty{display:none}
+.dl-n,.dl-d{margin:0;color:var(--soft);font-size:.92rem;max-width:none}.dl-n a{color:inherit}.dl-d{color:var(--ink);margin-top:6px}.dl-d:empty{margin:0;height:0;overflow:hidden}.dl-b:focus-visible,.dl-t:focus-visible,.dl-k select:focus-visible,.cal button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .kl{transition:color .15s}.kelimeli .kl{cursor:pointer}.ay.on{color:var(--ink)}.ay.on:not(:has(.kl.on)),.kl.on{color:var(--gold)}
 /* okunan ayet ekrandan çıkınca üst çubukta küçük oynatıcı */
 .cal{display:flex;align-items:center;gap:4px;min-width:0}.cal button{border:0;background:none;color:var(--ink);cursor:pointer;min-height:44px}.cal-b{flex:none;width:40px;padding:0;color:var(--gold)!important}.cal-b svg{display:block;width:26px;height:26px;margin:auto}.cal-a{padding:0;font:600 1rem var(--yz);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

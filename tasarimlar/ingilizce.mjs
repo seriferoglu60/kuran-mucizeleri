@@ -26,6 +26,7 @@ export const ORTAK=[
 ["\n $('app').querySelector('.pr').insertAdjacentHTML('beforeend','<div><b>Ayrıntılı anlatımlar özettir</b><p>Bu bölümler, altlarında numarayla gösterilen kaynaklardan özetlenerek yazıldı. Numaraya dokununca kaynağa gidilir.</p></div>')",""],
 ];
 export const DINLEME=[
+["izin:'Okumayı sürdürmek için dokunun.',yavas:'Bağlantı yavaş ya da kesik. Düzelince okuma kaldığı yerden sürer.'","izin:'Tap to continue the recitation.',yavas:'The connection is slow or lost. The recitation will continue where it stopped once it is back.'"],
 ["dinle:'Dinle',duraklat:'Duraklat',devam:'Devam et',yeniden:'Yeniden dene',okuyan:'Okuyan',tekrar:'Tekrarla',yukleniyor:'Yükleniyor',hata:'Ses yüklenemedi. İnternet bağlantınızı denetleyip yeniden deneyin.',kelime:'Bir kelimeye dokunursanız okuma oradan başlar.',git:'Okunan ayete git',kaynak:'Kayıtlar'","dinle:'Listen',duraklat:'Pause',devam:'Resume',yeniden:'Try again',okuyan:'Reciter',tekrar:'Repeat',yukleniyor:'Loading',hata:'Audio could not be loaded. Check your connection and try again.',kelime:'Tap a word to start the recitation from there.',git:'Go to the verse being recited',kaynak:'Recordings'"],
 ['<b>Ayetlerin okunuşu</b><p>Ayetleri yapay ses değil, tanınmış kâriler okur. Kayıtlar <a','<b>How the verses are recited</b><p>The verses are read by well-known reciters, not by a synthetic voice. The recordings are played from the <a'],
 ['</a> arşivinden çalınır. Okunan kelimeyi gösteren zamanlar <a','</a> archive. The timings that mark the word being recited are from the <a'],
