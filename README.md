@@ -29,3 +29,7 @@ Her sayfadaki içerik güvenlik kuralı (`araclar/sayfalar.mjs` içindeki `CSP`)
 ## Metin kuralı
 
 Ayet ve hadisler yalnızca sağlam, güvenilir kaynaklardan birebir alınır; ezberden yazılmaz ve kaynağı gösterilir.
+
+## Sesler
+
+Animasyon efektleri ve arka plan sesleri tarayıcıda üretilir; ses dosyası yoktur. `tasarimlar/ses/motor.js` sesleri, `sahneler.js` hangi konunun hangi adımında ne çalacağını, `ayar.js` ölçülmüş düzeyleri tutar. Bir ses değişince `node tasarimlar/ses/olc.mjs` düzeyleri yeniden ölçer, ardından `node araclar/sayfalar.mjs` siteyi üretir.
