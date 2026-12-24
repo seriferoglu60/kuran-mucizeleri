@@ -1,0 +1,53 @@
+// İngilizce sayfalar için tasarımın kendi yazıları (konu metinleri assets/app-en.js'ten gelir).
+// yap.mjs bunları ortak.js, tasarim.js ve tasarim.css içinde sırayla değiştirir; bulunamayan satır hata verir.
+export const ORTAK=[
+["'Biz demiri de indirdik'","'And We sent down iron'"],
+['Kitaplarda aktarılan, ilk kaynağı verilmemiş','Reported in the books, original source not given'],
+['<p class="cev">Çeviri: ${esc(h.ceviri)}</p>','${h.ceviri?`<p class="cev">Translation: ${esc(h.ceviri)}</p>`:\'\'}'],
+['Çeviri: ','Translation: '],
+['}, s. ${','}, p. ${'],
+['Hadis · kaynağın verdiği referansla','Hadith · with the reference given by the source'],
+["'tr-TR'","'en-US'"],
+['Arapça: Uthmani metin. Meal: Türkiye Diyanet Vakfı. İkisi de alquran.cloud üzerinden alındı.','Arabic: Uthmani text. Translation: Saheeh International. Both were taken from alquran.cloud.'],
+['Görsel anlatım: ','Visual explanation: '],
+['Temsilî animasyon: ','Illustrative animation: '],
+["'Okumaya devam'","'Continue reading'"],
+['aria-label="Bütün konular"','aria-label="All topics"'],
+['<span class="vh">Ara</span>','<span class="vh">Search</span>'],
+['Konu, sure ya da ayet ara','Search topic, surah or verse'],
+['>Kapat<','>Close<'],
+['Bu aramayla eşleşen bir konu yok.','No topic matches this search.'],
+['aria-label="Kaynak ${k}"','aria-label="Source ${k}"'],
+['Ayrıntılı anlatım</h2>','In detail</h2>'],
+['Meal: Türkiye Diyanet Vakfı</small>','Translation: Saheeh International</small>'],
+['Bu anlatımın kaynakları (','Sources of this section ('],
+["'“Dikkatli bakış”','“Sorular ve itirazlar”'","'“A closer look”','“Questions and objections”'"],
+// İngilizcede henüz ayrıntılı anlatım yok, Hakkında'da da anlatılmaz
+["\n $('app').querySelector('.pr').insertAdjacentHTML('beforeend','<div><b>Ayrıntılı anlatımlar özettir</b><p>Bu bölümler, altlarında numarayla gösterilen kaynaklardan özetlenerek yazıldı. Numaraya dokununca kaynağa gidilir.</p></div>')",""],
+];
+export const TASARIM=[
+["ad:'Temeller'","ad:'Foundations'"],["ad:'Uzay'","ad:'Space'"],["ad:'Atmosfer'","ad:'Atmosphere'"],["ad:'Dağlar'","ad:'Mountains'"],["ad:'Canlılar'","ad:'Living things'"],["ad:'İnsan'","ad:'Human being'"],["ad:'Deniz'","ad:'Sea'"],["ad:'Yerin altı'","ad:'Underground'"],["ad:'Tarih ve gaybden haberler'","ad:'History and news of the Unseen'"],
+["['Teoriye dayanmama','Metinde açık atıf','Metinlerin karşılaştırılması']","['Not based on theory','Explicit reference in the text','Comparing the texts']"],
+["<h1>Kur'an mucizeleri</h1><p>Önce temel: mucize nedir, bir iddia nasıl tartılır? Sonra gökten yere inerek ${S.sections.length-k.ids.length} konu.</p>","<h1>Qur'an miracles</h1><p>Foundations first: what is a miracle, and how is a claim weighed? Then ${S.sections.length-k.ids.length} topics, descending from sky to earth.</p>"],
+['>Temelden başla<','>Start with the foundations<'],
+['>Doğrudan yolculuğa geç<','>Go straight to the journey<'],
+['<h2>Önce temel</h2>','<h2>Foundations first</h2>'],
+[' Bu sitede her konuya şu üç ölçüyle bakılır:',' On this site every topic is looked at with these three criteria:'],
+['}, s. ${','}, p. ${'],
+['Yolculuğa başla: ','Begin the journey: '],
+['aria-label="Katmanlar"','aria-label="Layers"'],
+["'Bir durak aşağı'","'One stop down'"],["'Bir durak yukarı'","'One stop up'"],
+["'Yolun sonu'","'End of the path'"],["'Yolun başı'","'Start of the path'"],
+["<a href=\"${yol('')}\">Yolculuğa dön</a><ol","<a href=\"${yol('')}\">Journey</a><ol"], // telefonda bölüm noktalarının yanına sığsın
+['Yolculuğa dön','Back to the journey'],
+['Bulunduğunuz bölüm: ','You are in: '],
+['Meal: Türkiye Diyanet Vakfı','Translation: Saheeh International'],
+['Bu konuda geçen ayetler','Verses mentioned in this topic'],
+['Çizimler temsilîdir.','The drawings are illustrative.'],
+['Kitaplardan, birebir','From the books, word for word'],
+['Kaynak kitaplar (','Source books ('],
+['Sorular ve itirazlar','Questions and objections'],
+['Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.','Separating what is certain from what is interpretation or report makes the account stronger.'],
+['aria-label="Komşu duraklar"','aria-label="Neighbouring stops"'],
+];
+export const CSS=[["content:'Bölüm seç'","content:'Choose a section'"]];

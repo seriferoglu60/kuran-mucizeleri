@@ -5,8 +5,9 @@ Etkileşimli sunum: https://seriferoglu60.github.io/kuran-mucizeleri/
 ## Yapı
 
 - `assets/app-tr.js`, `assets/app-en.js`: metinler ve etkileşimli anlatımlar
-- `assets/site.css`: İngilizce sayfaların görünümü
-- `assets/tasarim-tr.js`, `assets/tasarim-tr.css`: Türkçe sayfalar ("Gökten yere" tasarımı); `app-tr.js`, `site.css` ve `tasarimlar/` klasöründen üretilir, elle düzenlenmez
+- `assets/site.css`: ortak temel görünüm
+- `assets/tasarim-*.js`, `assets/tasarim-*.css`: iki dilin sayfaları ("Gökten yere" tasarımı); `app-*.js`, `site.css` ve `tasarimlar/` klasöründen üretilir, elle düzenlenmez
+- `tasarimlar/ingilizce.mjs`: tasarımın kendi yazılarının İngilizcesi
 - `tasarimlar/anlatim/`: konuların ayrıntılı anlatımı ve kaynakları
 - `assets/yazi/`: yazı tipleri (dışarıdan yüklenmez)
 - `assets/kart/`: paylaşım önizleme görselleri

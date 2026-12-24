@@ -682,3 +682,4 @@ h1,h2,h3{font-family:var(--yz);letter-spacing:-.025em}
 /* renkler katmana göre değişir, ayrı tema düğmesine gerek yok */
 #tema{display:none}
 .ust .langsw{border:0;background:none;padding:0;margin:0}.ust .langsw a{color:var(--soft);font-weight:600;padding:10px 4px;background:none}
+@media(max-width:380px){.der-m{gap:3px}.der-m .on{font-size:.82rem;padding-inline:9px}}

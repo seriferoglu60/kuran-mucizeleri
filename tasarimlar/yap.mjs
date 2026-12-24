@@ -1,8 +1,9 @@
 // Alternatif tasarımları tek dosyalık, çift tıklayınca açılan sayfalar olarak üretir.
 // Kullanım: node tasarimlar/yap.mjs <çıktı klasörü>   (denemeler, tek dosya)
-//           node tasarimlar/yap.mjs --site           (yayındaki Türkçe site: assets/tasarim-tr.js ve .css; araclar/sayfalar.mjs çağırır)
+//           node tasarimlar/yap.mjs --site           (yayındaki site: assets/tasarim-tr.* ve tasarim-en.*; araclar/sayfalar.mjs çağırır)
 // Metin, sahne ve modüller assets/app-tr.js içinden aynen gelir; tasarımlar yalnızca düzeni değiştirir.
 import fs from 'node:fs';import path from 'node:path';
+import {ORTAK,TASARIM,CSS} from './ingilizce.mjs';
 const SITE=process.argv[2]==='--site',kok=path.resolve(import.meta.dirname,'..'),cikti=path.resolve(process.argv[2]||path.join(kok,'tasarimlar/cikti'));
 const oku=f=>fs.readFileSync(path.join(kok,f),'utf8'),b64=f=>fs.readFileSync(path.join(kok,f)).toString('base64');
 const degis=(s,a,b)=>{if(!s.includes(a))throw new Error('Uygulama değişmiş, bulunamadı: '+a);return s.replace(a,()=>b)};
@@ -21,10 +22,13 @@ const KR=fs.existsSync(path.join(kok,'tasarimlar/kucuk-resim.json'))?oku('tasari
 const ALT=oku('index.html').match(/<footer class="ft">[\s\S]*?<\/footer>/)[0]; // metin kaynakları notu, ana siteden aynen
 // ayrıntılı anlatım: konu başına bir dosya, tasarimlar/anlatim-dene.mjs denetler
 const ANL='{'+fs.readdirSync(path.join(kok,'tasarimlar/anlatim')).filter(f=>f.endsWith('.json')).map(f=>JSON.stringify(f.slice(0,-5))+':'+JSON.stringify(JSON.parse(oku('tasarimlar/anlatim/'+f)))).join(',')+'}';
-let app=oku('assets/app-tr.js');
+// iki dilin ortak yamaları
+function yama(l){let app=oku(`assets/app-${l}.js`);
+if(l==='tr'){
 // ayrıntılı anlatım artık başka tefsirleri de verdiği için iki cevap ona gönderir
 app=degis(app,'klasik tefsir yorumları kaynaklarımızda yer almıyor; bu yüzden sunumda yalnızca bir kaynağın yorumu aktarılır.','klasik tefsir yorumları bu kitaplarda yer almıyor; onlar “Ayrıntılı anlatım” bölümünde veriliyor.');
 app=degis(app,'Bu yüzden yorum tek bir kaynağa dayanıyor.','Yani taradığımız kitaplar içinde yorum tek bir kitaba dayanıyor; başka tefsirlerin ne dediği “Ayrıntılı anlatım” bölümünde.');
+}
 if(!SITE)app=degis(app,"YEREL=location.protocol==='file:'","YEREL=true");
 else app=degis(app,"document.querySelectorAll('header.bar a:not([data-kok])')","document.querySelectorAll('.ust a:not([data-kok])')"); // adres değişince menü bağlantıları bozulmasın
 app=degis(app,"const KMQ=matchMedia('(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10)');","const KMQ={matches:true,addEventListener(){},removeEventListener(){}}; // tasarımlarda sahneler her ekranda dokunarak ilerler\n");
@@ -40,13 +44,17 @@ app=degis(app,'const T=62,B=H*.6-8;','const T=window.SAHNEUST||62,B=H*.6-8;'); /
 // demir sayfasının anlatısı metni değişmeden alınabilsin (O.demirAnlati)
 app=degis(app,"function demirPage(s,i){","function demirPage(s,i,$=id=>document.getElementById(id)){");
 app=degis(app,'if(!gor()){','if(!gor()||!cv.width||!cv.height){').replaceAll('if(!gor()){','if(!gor()||!cv.width||!cv.height){'); // gizli bölümdeki tuval beklesin
+return app}
+const app=yama('tr');
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');
 const ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
-const jsYap=(t,d)=>degis(app,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+ANL+';\n'+(t.on||'')+'\n'+ortakJs+'\n'+oku(d+'tasarim.js')+'\nhashGel();route();');
+const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
 if(SITE){const t=T.find(x=>x.ad==='3-gokten-yere-temel-basta'),d='tasarimlar/'+t.kaynak+'/';
  for(const f of ['familjen-grotesk-latin-wght-normal.woff2','familjen-grotesk-latin-ext-wght-normal.woff2','LISANS-familjen-grotesk.txt'])fs.copyFileSync(path.join(kok,'tasarimlar/yazi',f),path.join(kok,'assets/yazi',f));
  const y=['latin','latin-ext'].map(k=>`@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(yazi/familjen-grotesk-${k}-wght-normal.woff2) format('woff2');unicode-range:${k==='latin'?LATIN:EXT}}`).join('\n');
- fs.writeFileSync(path.join(kok,'assets/tasarim-tr.js'),jsYap(t,d));fs.writeFileSync(path.join(kok,'assets/tasarim-tr.css'),`/* tasarimlar/yap.mjs --site üretir, elle değiştirmeyin */\n${y}\n${siteCss}\n${ortakCss}\n${oku(d+'tasarim.css')}`);process.exit()}
+ const yaz=(l,js,tcss)=>{fs.writeFileSync(path.join(kok,`assets/tasarim-${l}.js`),js);fs.writeFileSync(path.join(kok,`assets/tasarim-${l}.css`),`/* tasarimlar/yap.mjs --site üretir, elle değiştirmeyin */\n${y}\n${siteCss}\n${ortakCss}\n${tcss}`)};
+ const cev=(s,liste)=>{for(const [a,b] of liste){if(!s.includes(a))throw new Error('İngilizce karşılığı uygulanamadı: '+a);s=s.replaceAll(a,()=>b)}return s};
+ yaz('tr',jsYap(t,d),oku(d+'tasarim.css'));yaz('en',jsYap(t,d,yama('en'),'{}',cev),cev(oku(d+'tasarim.css'),CSS));process.exit()}
 for(const t of T){const d='tasarimlar/'+(t.kaynak||t.ad)+'/';if(!fs.existsSync(path.join(kok,d,'tasarim.js'))){console.log('atlandı',t.ad);continue}
  const js=jsYap(t,d).replaceAll('</script','<\\/script');
  const html=`<!DOCTYPE html>

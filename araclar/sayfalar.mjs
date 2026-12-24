@@ -1,16 +1,16 @@
 // Bütün HTML sayfalarını, site haritasını ve önizleme kartlarının listesini üretir.
 // Kullanım: node araclar/sayfalar.mjs   (metinler assets/app-tr.js ve assets/app-en.js içindedir)
-// Türkçe sayfalar "Gökten yere" tasarımını kullanır (tasarimlar/3-gokten-yere, assets/tasarim-tr.*); İngilizce sayfalar ilk tasarımdadır.
+// İki dil de "Gökten yere" tasarımını kullanır (tasarimlar/3-gokten-yere; assets/tasarim-tr.*, tasarim-en.*).
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import vm from 'node:vm';import {execFileSync} from 'node:child_process';
 const kokDizin=path.resolve(import.meta.dirname,'..');process.chdir(kokDizin);
 const SITE='https://seriferoglu60.github.io/kuran-mucizeleri/';
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const surum=f=>createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const D={
- tr:{on:'',ad:"Kur'an Mucizeleri",menu:'Ana menü',m:'Mucizeler',h:'Hakkında',tema:'Koyu temaya geç',ses:'Site sesleri',atla:'İçeriğe geç',soru:'Sorular ve itirazlar',tum:'Bütün konular',locale:'tr_TR',
+ tr:{on:'',ad:"Kur'an Mucizeleri",menu:'Ana menü',yol:'Yolculuk',ara:'Konu ara',h:'Hakkında',ses:'Site sesleri',atla:'İçeriğe geç',soru:'Sorular ve itirazlar',tum:'Bütün konular',locale:'tr_TR',
   acik:"Kur'an'daki 41 konu: ayet, etkileşimli anlatım, kaynaklar ve itirazlar.",hak:'Bu sunum nasıl hazırlandı, hangi kaynaklar kullanıldı?',
   alt:'Ayetler: Arapça Uthmani metin ve Türkiye Diyanet Vakfı meali (alquran.cloud). Alıntılar verilen kaynak kitaplardan birebir alınmıştır; İngilizce alıntıların Türkçe çevirileri bize aittir. Sayfa numaraları PDF sayfa sırasıdır. Klavyede ← → ile konular arasında geçebilirsiniz.'},
- en:{on:'en/',ad:"Qur'an Miracles",menu:'Main menu',m:'Miracles',h:'About',tema:'Switch to dark theme',ses:'Site sounds',atla:'Skip to content',soru:'Questions and objections',tum:'All topics',locale:'en_US',
+ en:{on:'en/',ad:"Qur'an Miracles",menu:'Main menu',yol:'Journey',ara:'Search',h:'About',ses:'Site sounds',atla:'Skip to content',soru:'Questions and objections',tum:'All topics',locale:'en_US',
   acik:"41 topics from the Qur'an: the verse, an interactive explanation, sources and objections.",hak:'How was this presentation prepared, and which sources were used?',alt:null}};
 function oku(l){const js=fs.readFileSync(`assets/app-${l}.js`,'utf8'),satir=js.split('\n').find(x=>x.startsWith('const S={'));
  const S=JSON.parse(satir.slice(8).replace(/;\s*$/,'')),x={SURE:{}};
@@ -21,7 +21,7 @@ function oku(l){const js=fs.readFileSync(`assets/app-${l}.js`,'utf8'),satir=js.s
 // GitHub Pages başlık (header) ayarına izin vermediği için <meta> ile verilir.
 const CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src https://everyayah.com; connect-src 'self'; base-uri 'none'; form-action 'none'";
 execFileSync(process.execPath,['tasarimlar/yap.mjs','--site'],{stdio:'inherit'});
-const V={tcss:surum('assets/tasarim-tr.css'),tjs:surum('assets/tasarim-tr.js'),yazi:surum('assets/yazi/yazi.css'),css:surum('assets/site.css'),tema:surum('assets/tema.js'),en:surum('assets/app-en.js')};
+const V={tr:{css:surum('assets/tasarim-tr.css'),js:surum('assets/tasarim-tr.js')},en:{css:surum('assets/tasarim-en.css'),js:surum('assets/tasarim-en.js')},yazi:surum('assets/yazi/yazi.css'),css:surum('assets/site.css'),tema:surum('assets/tema.js')};
 const altEn=fs.existsSync('en/index.html')?(fs.readFileSync('en/index.html','utf8').match(/<footer class="ft"><div class="wrap"><p>([\s\S]*?)<\/p>/)||[])[1]:'';
 D.en.alt=altEn;
 const anlatim=id=>{const f=`tasarimlar/anlatim/${id}.json`;if(!fs.existsSync(f))return '';const a=JSON.parse(fs.readFileSync(f,'utf8'));
@@ -31,12 +31,10 @@ const kartlar=[];
 const kisalt=t=>t.length<=160?t:t.slice(0,158).replace(/[\s,;:.]+\S*$/,'')+'…';
 function sayfa(l,id,baslik,aciklama,govde){aciklama=kisalt(aciklama);const d=D[l],derin=(id?1:0)+(l==='en'?1:0),r='../'.repeat(derin)||'./',dk=id?'../':'./',u=id?id+'/':'';
  const adres=x=>SITE+D[x].on+u,kart=SITE+`assets/kart/${l}/${!id||id==='hakkinda'?'ana':id}.jpg`,altHam=l==='en'?d.alt:e(d.alt);
- const dil=l==='en'?`<div class="langsw" role="group" aria-label="Dil / Language"><a href="${r}${u}" data-kok="../" lang="tr" hreflang="tr" title="Türkçe">TR</a><a href="${r}en/${u}" data-kok="./" aria-current="page" lang="en" hreflang="en" title="English">EN</a></div>`:`<div class="langsw"><a href="${r}en/${u}" data-kok="en/" lang="en" hreflang="en" title="English">EN</a></div>`;
- const ust=l==='en'?`<header class="bar"><div class="wrap"><a class="logo" href="${dk}"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="var(--green)"/><rect x="7" y="7" width="8" height="8" fill="var(--bg)" transform="rotate(45 11 11)"/></svg>${e(d.ad)}</a>
-<nav aria-label="${d.menu}"><a href="${dk}" id="nM">${d.m}</a> <a href="${dk}hakkinda/" id="nH">${d.h}</a></nav>${dil}<button type="button" id="sesG" class="hb" aria-pressed="false" aria-label="${d.ses}" hidden></button><button type="button" id="tema" hidden aria-label="${d.tema}"></button></div></header>`
-  :`<header class="ust"><a class="ad" href="${dk}">${e(d.ad)}</a><nav aria-label="${d.menu}"><a href="${dk}" id="nM">Yolculuk</a><button type="button" id="tumu">Konu ara</button><a href="${dk}hakkinda/" id="nH">${d.h}</a></nav>${dil}<button type="button" id="sesG" aria-pressed="false" aria-label="${d.ses}" hidden></button><button type="button" id="tema" hidden></button></header>`;
+ const [dl,dad]=l==='en'?['tr','Türkçe']:['en','English'];
+ const ust=`<header class="ust"><a class="ad" href="${dk}">${e(d.ad)}</a><nav aria-label="${d.menu}"><a href="${dk}" id="nM">${d.yol}</a><button type="button" id="tumu">${d.ara}</button><a href="${dk}hakkinda/" id="nH">${d.h}</a></nav><div class="langsw"><a href="${r}${dl==='en'?'en/':''}${u}" data-kok="${dl==='en'?'en/':'../'}" lang="${dl}" hreflang="${dl}" title="${dad}">${dl.toUpperCase()}</a></div><button type="button" id="sesG" aria-pressed="false" aria-label="${d.ses}" hidden></button><button type="button" id="tema" hidden></button></header>`;
  const html=`<!DOCTYPE html>
-<html lang="${l}"${l==='tr'?' data-palet="gece"':''} data-kok="${dk}" data-sayfa="${id}">
+<html lang="${l}" data-palet="gece" data-kok="${dk}" data-sayfa="${id}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -58,9 +56,8 @@ function sayfa(l,id,baslik,aciklama,govde){aciklama=kisalt(aciklama);const d=D[l
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${r}assets/simge.svg" type="image/svg+xml">
-${l==='en'?`<script src="${r}assets/tema.js?v=${V.tema}"></script>
-`:''}<link rel="stylesheet" href="${r}assets/yazi/yazi.css?v=${V.yazi}">
-<link rel="stylesheet" href="${r}assets/${l==='en'?`site.css?v=${V.css}`:`tasarim-tr.css?v=${V.tcss}`}">
+<link rel="stylesheet" href="${r}assets/yazi/yazi.css?v=${V.yazi}">
+<link rel="stylesheet" href="${r}assets/tasarim-${l}.css?v=${V[l].css}">
 </head>
 <body>
 <a class="atla" href="#app">${d.atla}</a>
@@ -68,7 +65,7 @@ ${l==='en'?`<script src="${r}assets/tema.js?v=${V.tema}"></script>
 ${ust}
 <main id="app" tabindex="-1">${govde}</main>
 <footer class="ft"><div class="wrap"><p>${altHam}</p></div></footer>
-<script src="${r}assets/${l==='en'?`app-en.js?v=${V.en}`:`tasarim-tr.js?v=${V.tjs}`}"></script>
+<script src="${r}assets/tasarim-${l}.js?v=${V[l].js}"></script>
 </body>
 </html>
 `;const f=path.join(d.on,u,'index.html');fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);return adres(l)}
