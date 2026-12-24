@@ -35,8 +35,8 @@ main:focus,h1:focus{outline:0}
 .li-g{columns:3 260px;column-gap:36px;padding:8px clamp(16px,3vw,32px) 40px}.li-g section{break-inside:avoid;margin-bottom:26px}.li-g h2{font-size:1.1rem;color:var(--gold);margin:0 0 6px}
 .li-g a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:var(--ink);text-decoration:none;padding:9px 0;border-top:1px solid var(--line);line-height:1.3}.li-g a b{font-weight:600}.li-g a span{color:var(--soft);font-size:.85rem;text-align:right;flex:none;max-width:42%}.li-g a:hover b{color:var(--gold)}
 @media(max-width:640px){.tk{border-radius:0}}
-/* rûm: adım metinleri çok farklı uzunlukta; telefonda düğmeler yerinden oynamasın, uzun metin kendi içinde kaysın */
-@media(max-width:899px){.rum-yer .rs.dz .rs-map{height:calc(var(--h)*.36)}.rum-yer .rs.dz .rs-hud{min-height:70px}.rum-yer .rs.dz .dz-alan{height:calc(var(--h)*.52);min-height:0}.rum-yer .dz-yazi{overflow:auto;align-content:start;padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}}
+/* rûm: adım metinleri çok farklı uzunlukta; düğmeler yerinden oynamasın, uzun metin kendi içinde kaysın */
+.rum-yer .rs.dz .rs-map{height:calc(var(--h)*.36)}.rum-yer .rs.dz .rs-hud{min-height:70px}.rum-yer .rs.dz .dz-alan{height:calc(var(--h)*.52);min-height:0}.rum-yer .dz-yazi{overflow:auto;align-content:start;padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
 
 /* ayrıntılı anlatım */
 .an{max-width:42em}.an h3{font-size:1.4rem;line-height:1.2;margin:34px 0 8px}.an p{font-size:1.1rem;line-height:1.65;margin:0 0 14px;max-width:none}
@@ -46,3 +46,4 @@ main:focus,h1:focus{outline:0}
 .an{scroll-margin-top:76px}
 /* ana sitede bilgisayarda çizim sağa kayar, kart sola oturur; tasarımlarda çizim bütün genişliği kullanır, başlık şeridi üstüne biner */
 .sahne-wrap{--sol:0px;--ust:0px}.sahne::before{display:none}.dz .hud{height:auto;align-content:start}.hud .ses{position:static}.hud:has(.ses) .hud-l{padding-right:0}
+.modwrap .ctrl{grid-template-columns:minmax(0,1fr)}

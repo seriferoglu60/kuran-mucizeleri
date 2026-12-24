@@ -381,19 +381,19 @@ MODS.berzah=(el)=>{
    read:x=>['Atlas Okyanusu suyu (daha az tuzlu)',x<12?'Atlas Okyanusu suyu (daha az tuzlu)':'Akdeniz suyu (daha tuzlu)']}};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const sky=H*.16,bed=H*.94,x=+probe.value,px=W*x/100,small=W<520;
   const fresh=css('--fresh'),fresh2=css('--fresh2'),salt=css('--deep'),salt2=css('--deep2'),coral=css('--coral'),sand=css('--sand');
-  let b=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${salt}"/><stop offset="1" stop-color="${salt2}"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh2}"/><stop offset="1" stop-color="${fresh}"/></linearGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset="1" stop-color="#eef7fa"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh}" stop-opacity="0"/><stop offset="1" stop-color="${salt}"/></linearGradient><linearGradient id="gmed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fa3"/><stop offset="1" stop-color="#16596e"/></linearGradient></defs><rect width="${W}" height="${sky}" fill="url(#sk)"/>`;
+  let ust='',b=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${salt}"/><stop offset="1" stop-color="${salt2}"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh2}"/><stop offset="1" stop-color="${fresh}"/></linearGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset="1" stop-color="#eef7fa"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh}" stop-opacity="0"/><stop offset="1" stop-color="${salt}"/></linearGradient><linearGradient id="gmed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fa3"/><stop offset="1" stop-color="#16596e"/></linearGradient></defs><rect width="${W}" height="${sky}" fill="url(#sk)"/>`;
   if(scene==='nehir'){const pts=[];for(let i=0;i<=40;i++){const xx=i/40*100;pts.push([W*xx/100,sky+(bed-sky)*iface(xx)])}const wp=pts.filter(p=>p[0]>=W*.3).map(p=>'L'+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
    b+=`<rect x="0" y="${sky}" width="${W}" height="${bed-sky}" fill="url(#gf)"/><rect x="${W*.78}" y="${sky}" width="${W*.22}" height="${bed-sky}" fill="url(#gm)"/><path d="M${W*.3},${bed} ${wp} L${W},${bed}Z" fill="url(#gs)"/><path d="M${W*.3},${bed} ${wp}" fill="none" stroke="${coral}" stroke-width="3" stroke-dasharray="7 6"/><path d="M0,${sky} L${W*.22},${sky} Q${W*.12},${sky-18} 0,${sky-26}Z" fill="${sand}"/>`;
    for(let i=0;i<5;i++){const y=sky+14+i*16,x0=W*(.05+i*.09);b+=`<path d="M${x0},${y} l${small?28:46},0 m-8,-5 l8,5 -8,5" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`}
    const ix=W*(small?.52:.6),iy=sky+(bed-sky)*iface(small?52:60);
-   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Tatlı nehir suyu</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Tuzlu deniz suyu</text><text x="${ix}" y="${iy-26}" text-anchor="middle" fill="#7a2408" stroke="#fff">Sınır: temsilî geçiş bölgesi</text>`;
+   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Tatlı nehir suyu</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Tuzlu deniz suyu</text>`;const sy=sky+(bed-sky)*.44;ust=small?`<text text-anchor="end" fill="#7a2408" stroke="#fff"><tspan x="${W*.74}" y="${sy}">Sınır:</tspan><tspan x="${W*.74}" y="${sy+17}">temsilî geçiş bölgesi</tspan></text>`:`<text x="${ix}" y="${iy-26}" text-anchor="middle" fill="#7a2408" stroke="#fff">Sınır: temsilî geçiş bölgesi</text>`;
   }else{// Cebelitarık kesiti: üstte doğuya giren Atlas suyu, altta batıya çıkan Akdeniz suyu, arada karışma katmanı
    const h=bed-sky,X=q=>(W*q/100).toFixed(1),dip=q=>bed-h*.42*Math.exp(-((q-46)**2)/150),ara=q=>{const k=1/(1+Math.exp(-(q-36)/4.5));return Math.min(dip(q),(1-k)*(bed-h*.2*Math.min(1,Math.max(0,(q-12)/14)))+k*(sky+h*(.46-.1*(q-36)/64)))};
    const yol=(f,d)=>{let r='';for(let i=0;i<=100;i+=2)r+=(i?'L':'M')+X(i)+','+(f(i)+(d||0)).toFixed(1);return r},alt=`L${W},${bed}L0,${bed}Z`,ok=(x,y,d,cc)=>`<path d="M${X(x)},${y.toFixed(1)}h${d*(small?26:44)}m${-d*8},-5l${d*8},5l${-d*8},5" stroke="${cc}" stroke-width="2" fill="none"/>`;
    b+=`<rect x="0" y="${sky}" width="${W}" height="${h}" fill="url(#gs)"/><path d="${yol(ara)}${alt}" fill="url(#gmed)"/>`+[.3,.2,.12].map((o,i)=>`<path d="${yol(ara)}" stroke="#8fd6c6" stroke-opacity="${o}" stroke-width="${[6,14,24][i]}" fill="none"/>`).join('')+`<path d="${yol(dip)}${alt}" fill="${sand}"/>`
     +[8,40,72].map(q=>ok(q,sky+h*.12,1,'#fff')).join('')+[92,70].map(q=>ok(q,sky+h*.66,-1,'#d7fff4')).join('')
     +`<text x="16" y="${sky+h*.3}" fill="#fff" stroke="${salt2}">Atlas Okyanusu</text><text x="16" y="${sky+h*.3+17}" fill="#fff" stroke="${salt2}" style="font-size:12px">daha az tuzlu</text><text x="${W-16}" y="${sky+h*.8}" text-anchor="end" fill="#fff" stroke="#16596e">Akdeniz</text><text x="${W-16}" y="${sky+h*.8+17}" text-anchor="end" fill="#fff" stroke="#16596e" style="font-size:12px">daha tuzlu</text><text x="${X(small?58:62)}" y="${(ara(62)-14).toFixed(1)}" text-anchor="middle" fill="#fff" stroke="${salt2}">ikisinin karıştığı katman</text><text x="${X(46)}" y="${bed-8}" text-anchor="middle" fill="#fff" stroke="#2c2416" style="font-size:12px">Cebelitarık eşiği</text>`}
-  b+=`<rect x="0" y="${bed}" width="${W}" height="${H-bed}" fill="${sand}"/><line x1="${px}" y1="${sky-30}" x2="${px}" y2="${bed-6}" stroke="#fff" stroke-width="2"/><circle cx="${px}" cy="${sky+6}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><circle cx="${px}" cy="${bed-8}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><rect x="${px-14}" y="${sky-44}" width="28" height="16" rx="4" fill="${coral}"/>`;
+  b+=`<rect x="0" y="${bed}" width="${W}" height="${H-bed}" fill="${sand}"/><line x1="${px}" y1="${sky-30}" x2="${px}" y2="${bed-6}" stroke="#fff" stroke-width="2"/><circle cx="${px}" cy="${sky+6}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><circle cx="${px}" cy="${bed-8}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><rect x="${px-25}" y="${Math.max(2,sky-46)}" width="50" height="20" rx="10" fill="${coral}"/><text x="${px}" y="${Math.max(2,sky-46)+14}" text-anchor="middle" fill="#2a0f06" style="font-size:12px;stroke:none">sonda</text>`+ust;
   sv.innerHTML=b;const [t,bb]=SC[scene].read(x);$('rTop').textContent=t;$('rBot').textContent=bb;$('rWhere').textContent=SC[scene].where;$('sceneNote').textContent=SC[scene].note};
  const ro=new ResizeObserver(draw);ro.observe(sv);cleanup.push(()=>ro.disconnect());probe.addEventListener('input',draw);
  const set=s=>{scene=s;$('bNehir').setAttribute('aria-pressed',s==='nehir');$('bBogaz').setAttribute('aria-pressed',s==='bogaz');probe.value=s==='nehir'?38:30;draw()};
@@ -1217,7 +1217,7 @@ function klay(W,H){const key=W+'x'+H;if(KC[key])return KC[key];
  const rw=a.w/(n+1),rwi=Math.min(rw*.75,22);
  M.forEach((m,i)=>{
   L[0][i]={x:sc[i].x,y:sc[i].y,w:iw,h:ih,a:0};
-  L[1][i]={x:a.x0+(i%cols+.5)*cw,y:a.y0+30+Math.floor(i/cols+.5)*ch,w:iw,h:ih,a:1};
+  L[1][i]={x:a.x0+(i%cols+.5)*cw,y:a.y0+30+(Math.floor(i/cols)+.5)*ch,w:iw,h:ih,a:1};
   if(m.r){const r0=yx(m.r[0]),r1=yx(m.r[1]);L[2][i]={x:(r0+r1)/2,y:a.y0+8+brow*(bi++ +.5),w:Math.max(3,r1-r0),h:Math.min(7,brow*.7),a:1}}
   else L[2][i]={x:L[1][i].x,y:L[1][i].y+10,w:iw,h:ih,a:0};
   const g=gcell[m.ulke],k=g.i++,gx=k%g.cc,gy=Math.floor(k/g.cc);
@@ -5286,7 +5286,7 @@ function solar(c,cx,cy,u,t,a,b,la,acc){
  if(la>.01){const col=`rgba(255,255,255,${.88*la})`;
   lab(c,'Güneş',S0[0],S0[1]-rs-9,'center',col,13);
   lab(c,'Dünya',E0[0],E0[1]+re+16+(b?0:Rm*.0),'center',col,13);
-  lab(c,'Ay',M[0]+Math.cos(ph)*14,M[1]+Math.sin(ph)*14+4,'center',`rgba(220,220,220,${.8*la})`,12)}
+  lab(c,'Ay',M[0]+Math.cos(ph)*20,M[1]+Math.sin(ph)*14+4+Math.max(0,Math.sin(ph))*8,'center',`rgba(220,220,220,${.8*la})`,12)}
  // Vega yönü
  if(b>.05){const x1=S0[0]+DIR[0]*(rs+6),y1=S0[1]+DIR[1]*(rs+6),x2=S0[0]+DIR[0]*.66*u,y2=S0[1]+DIR[1]*.66*u;
   c.strokeStyle=RA(acc,b);c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
@@ -5343,7 +5343,7 @@ SCN.yorunge=(c,W,H,f,t,h)=>{
   glow(c,sx,sy,.25*u,'rgba(255,170,60,.35)');disk(c,sx,sy,.075*u,'#fff3c4','#f5a623');
   disk(c,mx,my,Math.max(3,.035*u),'#fff','#b9b9b9');
   lab(c,'Güneş',sx,sy-.075*u-8,'center','rgba(255,255,255,.88)',13);
-  lab(c,'Ay',mx+Math.cos(pm)*14,my+Math.sin(pm)*14+4,'center','rgba(220,220,220,.85)',12);
+  lab(c,'Ay',mx+Math.cos(pm)*20,my+Math.sin(pm)*14+4+Math.max(0,Math.sin(pm))*8,'center','rgba(220,220,220,.85)',12);
   const la=-2.3;lab(c,'felek',cx+Rs*Math.cos(la)-6,cy+Rs*Math.sin(la)-10,'center',RA(acc,1),15);
   c.restore()}
 };
@@ -6423,7 +6423,7 @@ MODS.yeralti=(el,s)=>{
  const base=`<defs><marker id="yaA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#5BA8E0"/></marker></defs>
   <rect width="400" height="220" fill="#0a0a0a"/><rect x="0" y="80" width="110" height="140" fill="#0f4a6b"/><rect x="110" y="80" width="290" height="140" fill="#17110c"/>
   <path d="M190,80 L280,20 L390,80z" fill="#241a12"/>
-  <text x="55" y="205" fill="#fff" fill-opacity=".7" font-size="12" text-anchor="middle">okyanus</text><text x="200" y="205" fill="#fff" fill-opacity=".55" font-size="12" text-anchor="middle">toprak</text>
+  <text x="55" y="205" fill="#fff" fill-opacity=".7" font-size="12" text-anchor="middle">okyanus</text><text x="145" y="205" fill="#fff" fill-opacity=".55" font-size="12" text-anchor="middle">toprak</text>
   <circle cx="370" cy="80" r="5" fill="#5BA8E0"/><text x="370" y="68" fill="#fff" font-size="12" text-anchor="middle">kaynak</text>`;
  const A={
   thales:`<path d="M95,78 Q150,-10 200,110" fill="none" stroke="#5BA8E0" stroke-width="3" marker-end="url(#yaA)"/><text x="150" y="40" fill="#cfe6ff" font-size="12">rüzgâr</text>`,
@@ -6454,8 +6454,8 @@ MODS.sudan=(el,s)=>{
  const sv=$('suS');
  const dropP=(x,y,s,f)=>`<path d="M${x},${y-s*1.3} C${x+s*.2},${y-s*.7} ${x+s},${y-s*.1} ${x+s},${y+s*.35} A${s},${s} 0 0 1 ${x-s},${y+s*.35} C${x-s},${y-s*.1} ${x-s*.2},${y-s*.7} ${x},${y-s*1.3}z" fill="${f}"/>`;
  const G={
-  su:()=>`<rect width="400" height="220" fill="#0a0a0a"/><ellipse cx="200" cy="108" rx="140" ry="90" fill="#ffffff" fill-opacity=".06" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="200" cy="96" rx="34" ry="28" fill="#2a200e"/><text x="200" y="100" fill="#fff" fill-opacity=".8" font-size="12" text-anchor="middle">çekirdek</text>
-   ${[[120,150],[160,165],[240,160],[285,140],[140,120],[265,110],[200,170],[300,100],[100,100]].map(p=>dropP(p[0],p[1],10,'#5BA8E0')).join('')}<text x="200" y="22" fill="#F5A36A" font-size="14" font-weight="600" text-anchor="middle">hücre</text><text x="200" y="212" fill="#cfe6ff" font-size="14" font-weight="600" text-anchor="middle">% 60-80 su (kaynağa göre)</text>`,
+  su:()=>`<rect width="400" height="220" fill="#0a0a0a"/><ellipse cx="200" cy="110" rx="140" ry="78" fill="#ffffff" fill-opacity=".06" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="200" cy="96" rx="34" ry="28" fill="#2a200e"/><text x="200" y="100" fill="#fff" fill-opacity=".8" font-size="12" text-anchor="middle">çekirdek</text>
+   ${[[120,150],[160,158],[240,156],[285,140],[140,120],[265,110],[200,166],[300,100],[100,100]].map(p=>dropP(p[0],p[1],10,'#5BA8E0')).join('')}<text x="200" y="20" fill="#F5A36A" font-size="14" font-weight="600" text-anchor="middle">hücre</text><text x="200" y="212" fill="#cfe6ff" font-size="14" font-weight="600" text-anchor="middle">% 60-80 su (kaynağa göre)</text>`,
   deniz:()=>`<rect width="400" height="220" fill="#0a0a0a"/><rect x="20" y="40" width="360" height="170" fill="#0f4a6b"/><path d="M20,40 q30,-8 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" fill="none" stroke="#96d2ff" stroke-opacity=".6" stroke-width="2"/>
    ${[50,90,130,170].map((x,i)=>`<path d="M${x},210 q${i%2?8:-8},-30 ${i%2?14:-14},-60" stroke="#5ABE64" stroke-width="4" stroke-linecap="round" fill="none"/>`).join('')}<text x="40" y="150" fill="#96e6a0" font-size="13">alg</text>
    ${[0,1,2].map(i=>`<ellipse cx="${240+i*50}" cy="${100+i*14}" rx="16" ry="9" fill="#F0AA6E"/><path d="M${224+i*50},${100+i*14} l-12,-8 v16z" fill="#F0AA6E"/>`).join('')}<text x="300" y="75" fill="#ffc896" font-size="13" text-anchor="middle">hayvan</text>
@@ -6596,7 +6596,7 @@ function coast(c,x,y,w,h,melt,acc){
  c.fillStyle='#6b5035';c.beginPath();c.moveTo(x,y+h);c.lineTo(x,land(0));for(let i=1;i<=20;i++)c.lineTo(x+w*i/20,land(i/20));c.lineTo(x+w,y+h);c.closePath();c.fill();
  c.fillStyle='rgba(30,90,140,.45)';c.fillRect(x,lvl,w,y+h-lvl);
  c.strokeStyle='rgba(160,210,255,.9)';c.lineWidth=1.6;c.beginPath();c.moveTo(x,lvl);c.lineTo(x+w,lvl);c.stroke();
- const iw=w*.34*(1-.75*melt),ih=h*.28*(1-.75*melt);c.fillStyle='#e8f4fb';c.fillRect(x+4,land(0)-ih,iw,ih);
+ const iw=w*.34*(1-.75*melt),ih=h*.28*(1-.75*melt);c.fillStyle='#e8f4fb';c.beginPath();c.moveTo(x,land(0));c.lineTo(x,land(0)-ih*.8);c.quadraticCurveTo(x+iw*.55,land(0)-ih*.75,x+iw,land(iw/w));c.closePath();c.fill();
  const sx=x+w*((lvl-y)/h-.34)/.56;c.fillStyle=RA(acc,1);c.beginPath();c.arc(sx,lvl,4,0,7);c.fill();
  c.restore()}
 SCN['uclar']=(c,W,H,f,t,h)=>{
@@ -6687,7 +6687,7 @@ MODS['dag-kazik']=(el)=>{
   ["Kitaba göre kök, dağın görünen kısmının 10-15 katına kadar çıkabilir; Everest yerin yaklaşık 9 km üstünde, kökü yaklaşık 125 km'dir.","Bugünkü ölçümler ise Himalaya ve Tibet altında kabuğun tamamını yaklaşık 70-80 km bulur."],
   ["Kitaba göre yerkabuğu çoğunlukla 5 km, dağların altında 35 km'ye varan kalınlıktadır.","Bugünkü bilgiye göre 5 km dolayı okyanus tabanının, 30 km dolayı ise kıtaların ortalama kalınlığıdır; büyük dağların altında kabuk çok daha kalındır."]];
  const RD=[[["Kaynak","Bucaille s. 121"],["Kıvrım boyutu","1-10 mil"]],[["Yerin üstü (Everest)","9 km"],["Kök (kitaba göre)","125 km"],["Kök / görünen (kitap)","10-15 kat"]],[["Kabuk (kitaba göre)","5 km"],["Dağların altında (kitap)","35 km'ye varan"]]];
- el.innerHTML=`${FIG}<div class="ctrl">${segHtml('kz',['Çadır kazığı','Everest','Kabuk'])}<label style="display:grid;gap:2px"><span class="ref">Yüzeyden köke</span><input type="range" id="kr" min="0" max="100" value="0" aria-label="Kesit derinliği"></label></div>
+ el.innerHTML=`${FIG}<div class="ctrl">${segHtml('kz',['Çadır kazığı','Everest','Kabuk'])}<label style="display:grid;gap:2px"><span class="ref">Yüzeyden köke</span><input type="range" id="kr" min="0" max="100" value="60" aria-label="Kesit derinliği"></label></div>
   <div class="read" id="kd"></div><div class="card" id="kt" style="margin-top:14px" aria-live="polite"></div>
   <p class="note">Çizim temsilîdir, ölçekli değildir.</p>`;
  let mode=0;const acc=accOf();
@@ -6703,7 +6703,7 @@ MODS['dag-kazik']=(el)=>{
   if(mode===2){const th=hh*.12;kazikCrust(c,x0,x1,g,th,hh*.5,cx,hw*.3,hh*.09,sacc,false,t);L('5 km (kitap)',x0+6,g+th+20,'left');L('35 km',cx,g+th+hh*.5+22,'center',RA(sacc,1),14)}
   c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.beginPath();c.moveTo(x0,g);c.lineTo(x1,g);c.stroke();
   // kesit perdesi: henüz açılmamış kısım
-  c.fillStyle='rgba(6,6,6,.96)';c.fillRect(x0-4,rv,x1-x0+8,H-rv);c.strokeStyle=RA(sacc,.9);c.lineWidth=2;c.setLineDash([8,6]);c.beginPath();c.moveTo(x0-4,rv);c.lineTo(x1+4,rv);c.stroke();c.setLineDash([]);
+  c.fillStyle='#060606';c.fillRect(0,rv,W,H-rv);c.strokeStyle=RA(sacc,.9);c.lineWidth=2;c.setLineDash([8,6]);c.beginPath();c.moveTo(x0-4,rv);c.lineTo(x1+4,rv);c.stroke();c.setLineDash([]);
   L('temsilî, ölçekli değil',x0,14,'left','rgba(255,255,255,.5)',11)});
  const show=()=>{$('kd').innerHTML=RD[mode].map(r=>`<div><small>${esc(r[0])}</small><strong>${esc(r[1])}</strong></div>`).join('');$('kt').innerHTML=TX[mode].map(s=>`<p>${esc(s)}</p>`).join('')};
  segBind(el,'kz',i=>{mode=i;show()});$('kr').addEventListener('input',()=>{});show();
@@ -6721,9 +6721,9 @@ MODS['dag-hareket']=(el)=>{
  const km=(M,cm)=>M*10*cm; // M milyon yıl x cm/yıl: 1 milyon yıl x 1 cm = 10 km
  live(el.querySelector('.fig'),(c,W,H,t)=>{
   const M=+$('hr').value,s=SR[src],acc=accOf(),rows=[['En düşük',s.lo],['En yüksek',s.hi]],mw=Math.min(W*.2,110),maxGap=W*.5;
-  rows.forEach((r,i)=>{const cy=H*(.27+i*.42),d=km(M,r[1]),gap=d/15000*maxGap;
-   drawLandPair(c,W/2,cy,0,gap,mw,H*.22);lab(c,`${r[0]} hız: ${r[1]} cm/yıl`,W/2,cy-H*.2,'center','rgba(255,255,255,.85)',W<500?12:13);
-   lab(c,fmt(d),W/2,cy+H*.2,'center',RA(acc,1),15)});
+  rows.forEach((r,i)=>{const cy=H*(.23+i*.46),d=km(M,r[1]),gap=d/15000*maxGap;
+   drawLandPair(c,W/2,cy,0,gap,mw,H*.22);lab(c,`${r[0]} hız: ${r[1]} cm/yıl`,W/2,cy-H*.145,'center','rgba(255,255,255,.85)',W<500?12:13);
+   lab(c,fmt(d),W/2,cy+H*.185,'center',RA(acc,1),15)});
   lab(c,'temsilî, ölçekli değil',8,H-8,'left','rgba(255,255,255,.5)',11)});
  const upd=()=>{const M=+$('hr').value;$('hy').textContent=M;$('h1').textContent=fmt(km(M,SR[src].lo));$('h2').textContent=fmt(km(M,SR[src].hi));$('ht').textContent=SR[src].t};
  segBind(el,'hs',i=>{src=i;upd()});$('hr').addEventListener('input',upd);upd();
@@ -7037,9 +7037,9 @@ MODS.yuvarlak=(el,s)=>{
   <div class="card" id="yvd" style="margin-top:14px" aria-live="polite"></div>
   <p class="note">Çizimler temsilîdir.</p>`;
  let tab=0,pr=0;
- const draw=(c,W,H,t)=>{const R=Math.min(H*.32,W*.2),cx=W/2,cy=H/2-4;
+ const draw=(c,W,H,t)=>{const R=Math.min(H*.32,W*.17),cx=W/2,cy=H/2-4;
   if(tab===0){const p=ease((Math.sin(t*.0009)+1)/2);head(c,cx-R*1.5,cy,R,p,1);globe(c,cx+R*1.5,cy,R,t,1,{noNight:true});arrow(c,cx-R*.35,cy,cx+R*.35,cy,'rgba(255,255,255,.6)',2);lab(c,'Sarık sarmak',cx-R*1.5,cy+R+22,'center',1,13,'#F5A36A');lab(c,'Küre',cx+R*1.5,cy+R+22,'center',1,13,'#F5A36A')}
-  else if(tab===1){const m=ease((Math.sin(t*.0009)+1)/2);const kx=Math.min(R*1.7,W*.27);slab(c,cx-kx,cy,R,R*1.15,R*.1,1);slab(c,cx+kx,cy,R,R,R,1);lab(c,'döşemek, düzeltmek',cx-kx,cy+R*.5,'center',1,W<500?10:13,'#F5A36A');lab(c,'yuvarlak olarak döşemek',cx+kx,cy+R+22,'center',1,13,'#F5A36A');lab(c,'?',cx,cy,'center',1,36,'#F5A36A')}
+  else if(tab===1){const m=ease((Math.sin(t*.0009)+1)/2);const kx=Math.min(R*1.7,W*.26);slab(c,cx-kx,cy,R,R*1.15,R*.1,1);slab(c,cx+kx,cy,R,R,R,1);lab(c,'döşemek, düzeltmek',cx-kx,cy+R*.5,'center',1,W<500?10:13,'#F5A36A');lab(c,'yuvarlak olarak döşemek',cx+kx,cy+R+22,'center',1,13,'#F5A36A');lab(c,'?',cx,cy,'center',1,36,'#F5A36A')}
   else{const rw=['Diyanet Vakfı','Kur\'an\'ın Bilimsel Mucizeleri','Hiç Tükenmeyen Mucize'],tt=['“döşedi”','“serip döşedi”','“yayıp yuvarlattı”'];for(let i=0;i<3;i++){const y=H*.22+i*H*.28;lab(c,rw[i],W*.08,y,'left',1,14,'rgba(255,255,255,.7)');lab(c,tt[i],W*.08,y+22,'left',1,18,'#F5A36A')}}
  };
  const A2=attach($('yvc'),draw);
@@ -7422,7 +7422,7 @@ MODS.gul=(el)=>{
  $('gua').textContent=arW('55:37',1);$('gub').textContent=arW('55:37',5);
  let tab=0,star=-1;
  const paint=live($('guc'),(c,W,H,t,red)=>{const acc=accOf(),u=Math.min(W*.4,H*.42),cx=W/2,cy=H*.5;
-  if(tab===0){c.fillStyle='#0b0b12';c.fillRect(0,0,W,H);crack(c,cx,0,H,W*.6,1,t,acc,1);lab(c,'kıyamet sahnesi',cx,H-14,'center','rgba(255,255,255,.9)',14)}
+  if(tab===0){c.fillStyle='#0b0b12';c.fillRect(0,0,W,H);crack(c,cx,0,H-40,W*.6,1,t,acc,1);lab(c,'kıyamet sahnesi',cx,H-14,'center','rgba(255,255,255,.9)',14)}
   else if(tab===1)nebula(c,cx,cy-8,u*1.05,t,1,acc);
   else starEnd(c,cx-W*.04,cy,Math.min(W*.29,u),{g:1,o:1},star,t,1,acc)});
  const txt=()=>{const g=$('gun');if(tab===0)g.innerHTML=[0,1,2].map(i=>`<p style="margin:${i?'8px':'0'} 0 0">${esc(MT[i])}</p>`).join('');
@@ -7555,7 +7555,7 @@ SCN.meni=(c,W,H,f,t,h)=>{
 /* ============ SAYISAL ============ */
 const num=(c,v,x,y,size,col,al)=>{const b0=c.globalAlpha;c.globalAlpha=b0*(al==null?1:al);c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.fillStyle=col;c.fillText(String(Math.round(v)),x,y);c.globalAlpha=b0};
 SCN.sayisal=(c,W,H,f,t,h)=>{
- const A0=area(W,H,125),m=A0.m,u0=m?Math.min(W*.8,(H*.6-16-140)*.85):Math.min(W*.42,(A0.B-A0.T)*.95),A={...A0,u:u0,cx:m?W/2:W*.6,cy:m?140+u0*.42:A0.cy},acc=accOf(),{cx,cy,u}=A,L=Math.max(11,Math.min(14,W/32)),R=reduced()?0:1,fs=u*.2;
+ const A0=area(W,H,125),m=A0.m,u0=m?Math.min(W*.8,(H*.6-86)/1.12):Math.min(W*.42,(A0.B-A0.T)*.95),A={...A0,u:u0,cx:m?W/2:W*.6,cy:m?64+(H*.6-86-u0*1.04)/2+u0*.42:A0.cy},acc=accOf(),{cx,cy,u}=A,L=Math.max(11,Math.min(14,W/32)),R=reduced()?0:1,fs=u*.2;
  let g=stg(f,0);if(g>0){c.globalAlpha=g;const k=1;
   const y=cy-u*.05;glow(c,cx,y,u*.2,'rgba(255,170,60,.35)');disk(c,cx,y,u*.06,'#fff3c4','#f5a623');c.strokeStyle=W_+'.18)';c.lineWidth=1;c.beginPath();c.arc(cx,y,u*.3,0,7);c.stroke();
   const a=R?t*.0008:1;EARTH(c,cx+Math.cos(a)*u*.3,y+Math.sin(a)*u*.3,u*.028,{rot:t*.02,t});
@@ -7964,7 +7964,7 @@ MODS.hiyeroglif=(el)=>{
  const words=(S.ayet&&S.ayet['44:29'])?S.ayet['44:29'].ar.split(' '):[];
  // metin içinde belirli ifadeleri, metni değiştirmeden düğmeye çevir
  const mark=(txt,pairs)=>{let out='',i=0;const hits=[];pairs.forEach(([s,k])=>{const p=txt.indexOf(s);if(p>=0)hits.push([p,s,k])});hits.sort((a,b)=>a[0]-b[0]);
-  for(const [p,s,k] of hits){if(p<i)continue;out+=esc(txt.slice(i,p))+`<button type="button" class="hyw" data-k="${k}" aria-pressed="false">${esc(s)}</button>`;i=p+s.length}return out+esc(txt.slice(i))};
+  for(const [p,s,k] of hits){if(p<i)continue;out+=esc(txt.slice(i,p))+`<button type="button" class="hyw" data-k="${k}" aria-pressed="false">${esc(s)}</button>`;i=p+s.length;const nk=/^[;,.”]+/.exec(txt.slice(i));if(nk){out=out.replace(/<button(?!.*<button)/s,'<span class="nb"><button')+esc(nk[0])+'</span>';i+=nk[0].length}}return out+esc(txt.slice(i))};
  const split=s=>{const m=s.match(/^(.*)\s(\([^()]*\))$/);return m?[m[1],m[2]]:[s,'']};
  const [t0,r0]=split(T[0]),[t1,r1]=split(T[1]),[t2,r2]=split(T[2]);
  const arRow=words.map((w,i)=>{const a=AR.find(x=>x.i===i);return a?`<button type="button" class="hyw ar" lang="ar" dir="rtl" data-k="${a.k}" aria-pressed="false" aria-label="${esc(w)}: ${esc(a.anlam)}">${esc(w)}</button>`:`<span>${esc(w)}</span>`}).join(' ');
@@ -8359,7 +8359,7 @@ MODS.kevser=(el,s)=>{
  const state={l:-1,r:-1};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const col=acc();
   const br=(x,y,l,a,d,ok,cut)=>{if(d<0)return '';const ex=x+Math.sin(a)*l,ey=y-Math.cos(a)*l;let o=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="${ok?col:'#999'}" stroke-width="${1+d*.9}" stroke-linecap="round"/>`;if(d===0)return o+(ok?`<circle cx="${ex}" cy="${ey}" r="3.5" fill="${col}"/>`:'');return o+br(ex,ey,l*.74,a-.5,d-1,ok,cut)+(cut&&d===2?'':br(ex,ey,l*.74,a+.5,d-1,ok,cut))};
-  const hh=H*.34;
+  const hh=(H-34)*.38;
   sv.innerHTML=`<g>${br(W*.27,H-26,hh,0,3,false,true)}<text x="${W*.27}" y="${H-6}" text-anchor="middle" fill="#ddd" stroke="none" style="paint-order:normal">Soyu kesik</text></g><g>${br(W*.73,H-26,hh,0,3,true,false)}<text x="${W*.73}" y="${H-6}" text-anchor="middle" fill="${col}" stroke="none" style="paint-order:normal">Kevser</text></g>`;
   sv.querySelectorAll('text').forEach(t=>{t.style.stroke='none'})};
  const ro=new ResizeObserver(draw);ro.observe(sv);cleanup.push(()=>ro.disconnect());
@@ -8697,7 +8697,7 @@ function skin(c,x,y,w,h,lv,t,acc,labels,fl){
  c.restore();
  rr(c,x,y,w,h,8);c.strokeStyle=WH+'.22)';c.lineWidth=1.5;c.stroke();
  if(labels){const sz=Math.max(11,Math.min(14,w*0.045));const tx=x+w+10;
-  [['üst katman',0.11],['orta katman',0.42],['alt katman',0.81]].forEach(a=>fit(c,a[0],tx,y+h*a[1]+4,Math.min(90,w*0.4),sz,WH+'.6)','left'));
+  [['üst katman',0.11],['orta katman',0.42],['alt katman',0.74]].forEach(a=>fit(c,a[0],tx,y+h*a[1]+4,Math.min(90,w*0.4),sz,WH+'.6)','left'));
   fit(c,'sinir uçları',tx,y+h*0.95,Math.min(90,w*0.4),sz,RA(acc,.95),'left')}
 }
 function flames(c,x,y,w,t,acc,al,m){c.save();c.globalAlpha=al;const n=7;
@@ -8756,10 +8756,10 @@ MODS.aci=(el)=>{
   const c=cvs.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.fillStyle='#0c0a08';c.fillRect(0,0,W,H);
   const acc=rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
   const target=LV[cur]==null?4:LV[cur];shown+=(target-shown)*(rm?1:0.12);if(Math.abs(target-shown)<0.01)shown=target;
-  const sw=Math.min(W*0.6,420),sh=H*0.62,sx=(W-sw)/2-(W<520?0:20),sy=H*0.2;
+  const dar=W<520,sw=Math.min(W*0.6,420),sh=H*(dar?.56:.6),sx=dar?14:(W-sw)/2-20,sy=H*(dar?.31:.28);
   skin(c,sx,sy,sw,sh,shown,rm?0:t,acc,true,!rm);
   if(cur===0)flames(c,sx,sy,sw,rm?0:t,acc,1,W<520);
-  fit(c,['yanıksız deri','yüzeyel','yüzeyel kısmi kalınlık','derin kısmi kalınlık','tam kalınlık','tam kalınlık (örnek)'][cur],W/2,sy-14,W-20,W<520?14:16,RA(acc,1));
+  fit(c,['yanıksız deri','yüzeyel','yüzeyel kısmi kalınlık','derin kısmi kalınlık','tam kalınlık','tam kalınlık (örnek)'][cur],sx+sw/2,20,W-20,dar?14:16,RA(acc,1));
   fit(c,'temsilî çizim, ölçeksiz',W/2,H-8,W-20,12,WH+'.5)')};
  const gor=gorunurluk(cvs);const loop=t=>{if(gor())draw(t);raf=requestAnimationFrame(loop)};
  const show=i=>{cur=i;el.querySelectorAll('#acb button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -9216,7 +9216,7 @@ function draw(c,W,H,f,t,opt){opt=opt||{};
   lab('15',q[0],q[1]+3,'center',heatOn,'#fff',L+5,700);lab(T.dk,q[0],q[1]+16,'center',heatOn*.8,'rgba(255,255,255,.7)',10);
   lab(T.oner,q[0],q[1]-r-10,'center',heatOn*.85,'rgba(255,255,255,.75)',11);
   if(hp<.12)lab(T.don,q[0],q[1]+r+18,'center',heatOn*(1-hp/.12),RA(acc,1),11);
-  const b=P(s.x,Y0+.12);lab(T.bas,b[0],b[1]+30,'center',heatOn,'rgba(255,170,130,.95)',L+1)}
+  const b=P(s.x,Y0+.12);lab(T.bas,b[0],Math.min(H-10,Math.max(b[1]+30,P(s.x,Y0-.012)[1]+68)),'center',heatOn,'rgba(255,170,130,.95)',L+1)}
  // yorum ve 300+9
  const yA=on(f,5);if(yA>0&&!opt.mod){const k=ease(seg(f,4.15,4.7)),n=Math.round(300*k),q=P(.08,-.36);
   lab(String(n),q[0]-(k>.98?18:0),q[1],'center',yA,'#fff',Math.min(54,W/14),800);
@@ -9237,7 +9237,7 @@ MODS.uyku=(el,s)=>{prevMod&&prevMod(el,s);const fig=document.getElementById('uf'
  [bK,bC].forEach((b,i)=>b&&b.addEventListener('click',()=>{set(i);requestAnimationFrame(()=>{fig.innerHTML='';fig.appendChild(cv)})}));set(0);
  const gor=gorunurluk(cv);const loop=t=>{if(!cv.isConnected&&!fig.isConnected)return;if(!gor()||!cv.isConnected){requestAnimationFrame(loop);return}const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;if(W<2||H<2){requestAnimationFrame(loop);return}if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
-  const f=mode?4:1.6+0*Math.sin(t*.0004);draw(c,W,H,mode?4:(Math.floor(t/7000)%2?2:1),t,{mod:1,full:1,top:10,cam:mode?{x:-.15,y:.06,z:2.1}:{x:.68,y:-.07,z:3.1}});
+  const f=mode?4:1.6+0*Math.sin(t*.0004);draw(c,W,H,mode?4:(Math.floor(t/7000)%2?2:1),t,{mod:1,full:1,top:10,cam:mode?{x:-.15,y:.06,z:2.1}:{x:.68,y:W>H*1.5?.06:-.07,z:3.1}});
   requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 })();
 
@@ -9764,7 +9764,7 @@ G3.wrap('berzah',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1
   G3.render(c,W,H,S.sc,S.cam,A.cx,A.cy);
   const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);const fr=U.front.value;
   if(g4>.01&&g4<.99){c.save();c.globalAlpha=gd;c.fillStyle='#050505';c.fillRect(0,0,W,H);c.restore()}
-  const a=1-seg(g4,0,.4),b=seg(g4,.6,1);let q=P([fr-3.2,.3,0]);G3.lab(c,LZ.tat,q[0],q[1],'center',a,'rgba(225,235,170,.95)',L);q=P([fr+3.4,.3,-2]);G3.lab(c,LZ.tuz,q[0],q[1],'center',a,'rgba(170,210,255,.95)',L);
+  const a=1-seg(g4,0,.4),b=seg(g4,.6,1);let q=P([fr-3.2,.3,0]);G3.zemin(c,LZ.tat,q[0],q[1],'center',a,'rgba(232,240,180,1)',L);q=P([fr+3.4,.3,-2]);G3.lab(c,LZ.tuz,q[0],q[1],'center',a,'rgba(170,210,255,.95)',L);
   q=P([fr,.4,3]);G3.lab(c,LZ.ber,q[0],q[1],'center',on(f,3)*a,RGBA(acc,1),L+2);G3.lab(c,LZ.kar,q[0],q[1],'center',on(f,2),'rgba(255,255,255,.85)',L);
   if(b>.01){const X=A.m?2.35:3.9;q=P([-X,-.98,.05]);G3.lab(c,LZ.at,q[0],q[1]+6,'center',b,'rgba(226,244,255,1)',L);G3.lab(c,LZ.ka,q[0],q[1]+22,'center',b,'rgba(226,244,255,.85)',12,500);
    q=P([X,-2.62,.05]);G3.lab(c,LZ.ak,q[0],q[1],'center',b,'rgba(190,255,240,1)',L);G3.lab(c,LZ.kc,q[0],q[1]+16,'center',b,'rgba(190,255,240,.85)',12,500);
@@ -9814,7 +9814,7 @@ G3.wrap('berzah',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1
   const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);
   let q=P([0,1.7,0]);G3.lab(c,f<.5?LDm.yz:LDm.ck,q[0],q[1]-16,'center',sA,'rgba(255,235,190,.95)',L);
   q=P([0,-.6,0]);G3.lab(c,LDm.cek,q[0],q[1]+18,'center',on(f,1),'rgba(255,245,210,.95)',L);
-  if(oA>.05){LDm.lay.forEach((n,j)=>{const rr=3.2*(1-j*.16)-.25;const p=P([-.05,rr,0]);G3.zemin(c,n,p[0]+4,p[1]+4,'left',oA*.95,'#fff',11)});const p=P([.0,-.5*feS,0]);G3.pin(c,p[0],p[1],40,30,LDm.fe,oA*seg(f,1.8,2.2),RGBA(acc,1),L);q=P([0,3.3,0]);G3.lab(c,LDm.big,q[0],q[1]-14,'center',oA*(1-seg(f,2.4,2.6)),'rgba(255,255,255,.88)',L)}
+  if(oA>.05){LDm.lay.forEach((n,j)=>{const rr=3.2*(1-j*.16)-.25;const p=P([-.05,rr,0]);G3.zemin(c,n,p[0]+4,p[1]+4,'left',oA*.95,'#fff',11)});const p=P([.0,-.5*feS,0]);{const fa=oA*seg(f,1.8,2.2);G3.pin(c,p[0],p[1],40,30,'',fa,'#3a1a08',L);G3.zemin(c,LDm.fe,p[0]+64,p[1]+34,'left',fa,RGBA(acc,1),L)}q=P([0,3.3,0]);G3.lab(c,LDm.big,q[0],q[1]-14,'center',oA*(1-seg(f,2.4,2.6)),'rgba(255,255,255,.88)',L)}
   q=P([0,2.5,0]);G3.lab(c,LDm.pat,q[0],q[1],'center',on(f,3),RGBA(acc,1),L+2);
   q=P([0,-1.3,0]);G3.lab(c,LDm.dun,q[0],q[1]+20,'center',eA,'rgba(200,225,255,.95)',L+1);
   return true};
@@ -11282,7 +11282,7 @@ W3('tebbet',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,200)
   fade(S.bal,a5);const tilt=r?Math.sin(TT*.0012)*.06:0;S.bal.userData.beam.rotation.z=tilt;S.bal.userData.pans.forEach(p=>p.rotation.z=-tilt);
   const ly=a3>.5?1.7:a5>.5?1.6:a4>.5?.8:1.2;S.cam.position.set(Math.sin(TT*.00008)*1.2,ly+(a4>.5?1.8:.9),a3>.5?6.4:a4>.5?6:8);S.cam.lookAt(0,ly,0);
   G3.render(c,W,H,S.sc,S.cam,A.cx,A.cy);
-  const L=L0(W),P=P3(S,W,H);let q=P([S.light.position.x,-.1,.8]);tag(c,LT.pey,q[0],q[1]+22,pa,'#fff',L);q=P([S.eb.position.x,-.1,0]);tag(c,LT.ebl,q[0],q[1]+22,pa,RGBA(acc,1),L);
+  const L=L0(W),P=P3(S,W,H);let q=P([S.light.position.x,-.1,.8]);const pk=(LT.pey.length+LT.ebl.length)*L*.29+26,px=P([S.eb.position.x,-.1,0])[0];tag(c,LT.pey,Math.min(q[0],px-pk),q[1]+22,pa,'#fff',L);q=P([S.eb.position.x,-.1,0]);tag(c,LT.ebl,q[0],q[1]+22,pa,RGBA(acc,1),L);
   q=P([S.light.position.x,3.3,.25]);G3.lab(c,LT.him,q[0],q[1],'center',on1*(1-off1)*pa,'rgba(255,230,180,1)',L+1);tag(c,LT.kop,A.cx,A.T+34,a1*off1,RGBA(acc,1),L);tag(c,LT.alay,A.cx,A.T+34,a2,RGBA(acc,1),L);
   tag(c,LT.sur,A.cx,A.T+34,a3,RGBA(acc,1),L+1);
   arT(c,AYS('111:2',0,6),A.cx,A.T+48,A.m?28:38,'#fff',a4);tag(c,LT.hab,A.cx,A.B-6,a4,RGBA(acc,1),L);

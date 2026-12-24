@@ -1,11 +1,12 @@
 // İngilizce sayfalar için tasarımın kendi yazıları (konu metinleri assets/app-en.js'ten gelir).
 // yap.mjs bunları ortak.js, tasarim.js ve tasarim.css içinde sırayla değiştirir; bulunamayan satır hata verir.
 export const ORTAK=[
+[', s.\\u00a0${esc(q.sayfa)}',', p.\\u00a0${esc(q.sayfa)}'],
+[', s.\\u00a0${q(a.q).sayfa}',', p.\\u00a0${q(a.q).sayfa}'],
 ["'Biz demiri de indirdik'","'And We sent down iron'"],
 ['Kitaplarda aktarılan, ilk kaynağı verilmemiş','Reported in the books, original source not given'],
 ['<p class="cev">Çeviri: ${esc(h.ceviri)}</p>','${h.ceviri?`<p class="cev">Translation: ${esc(h.ceviri)}</p>`:\'\'}'],
 ['Çeviri: ','Translation: '],
-['}, s. ${','}, p. ${'],
 ['Hadis · kaynağın verdiği referansla','Hadith · with the reference given by the source'],
 ["'tr-TR'","'en-US'"],
 ['Arapça: Uthmani metin. Meal: Türkiye Diyanet Vakfı. İkisi de alquran.cloud üzerinden alındı.','Arabic: Uthmani text. Translation: Saheeh International. Both were taken from alquran.cloud.'],
