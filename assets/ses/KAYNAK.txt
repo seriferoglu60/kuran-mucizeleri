@@ -1,0 +1,16 @@
+Bu klasördeki kayıtlar kamu malıdır ya da CC0 1.0 ile bırakılmıştır; kullanım için izin ya da atıf gerekmez. Kaynakları yine de yazıyoruz.
+Hepsi kısaltıldı, ses düzeyi eşitlendi ve tek kanala indirildi. (24 Aralık 2026)
+
+GNOME Blanket 0.8.0 (Ubuntu paketi; lisanslar paketin copyright dosyasından)
+  gemi        boat.ogg          Falcet, CC0            https://freesound.org/people/Falcet/sounds/439365/
+  kalabalik   coffee-shop.ogg   stephan, kamu malı     https://soundbible.com/1664-Restaurant-Ambiance.html
+  d-gece      summer-night.ogg  Lisa Redfern, kamu malı https://soundbible.com/2083-Crickets-Chirping-At-Night.html
+  d-kuslar    birds.ogg         Kevin Garlic, CC0      https://freesound.org/people/kvgarlic/sounds/156826/
+
+game-sound-effects 0.2.5 (npm; CC0: Kenney, OpenGameArt ve FSD50K'daki CC0 kayıtlar)  https://www.npmjs.com/package/game-sound-effects
+  gicirti creak3 | soluma breath-3 | kabarcik bubbles-1 | su, d-su water_flow-2 | sicrama splash-3 | buz ice-1
+  yanik frying_sizzle-1 | yaprak leaves-4 | gok thunder-1 | dalga ocean_wave-1 | kus bird-5 | kalp heartbeat-2
+  sayfa page_turn-1 | kalem pencil-1 | dal twig_snap-2 | ates, d-ates campfire-1 | d-ruzgar wind-2 | d-yagmur rain-2 | d-orman forest-3
+
+SFX Kit, Wyzowl (npm: @fastmotion/sfx 0.7.0, CC0)  https://github.com/wyzowl/sfx-kit
+  radyo       digital-radio

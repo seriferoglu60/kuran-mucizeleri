@@ -5,17 +5,19 @@
 import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright'),d=import.meta.dirname,[,,is='olc',hedef,konu]=process.argv,oku=f=>fs.readFileSync(path.join(d,f),'utf8');
 const AF=path.join(d,'ayar.js'),AYAR=is!=='olc'&&fs.existsSync(AF)?JSON.parse(fs.readFileSync(AF,'utf8').replace(/^[^{]*|;\s*$/g,'')):{};
+const KY=path.join(d,'../../assets/ses'),KD=Object.fromEntries(fs.readdirSync(KY).filter(f=>f.endsWith('.mp3')).map(f=>[f.slice(0,-4),fs.readFileSync(path.join(KY,f)).toString('base64')]));
 const b=await chromium.launch(),yeni=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error('HATA',e.message);process.exitCode=1});
  await p.setContent('<p>');await p.addScriptTag({content:oku('motor.js')+oku('sahneler.js')+`
  window.SESLER=SESLER;window.SM=SM;window.KATSES=KATSES;
  // kulağın bası az duymasını taklit eden süzgeçle en gürültülü 0,4 saniye ve ortalama (dB)
- window.uret=async(sn,f,AY)=>{const SR=32000,c=new OfflineAudioContext(2,SR*sn,SR),m=c.createGain();m.connect(c.destination);window.m_son=m;await f(SM(c,m,AY),c);const r=await c.startRendering();
+ const HAM=${JSON.stringify(KD)},KAY={};window.yukle=async()=>{for(const [a,b] of Object.entries(HAM)){const u=Uint8Array.from(atob(b),x=>x.charCodeAt(0));KAY[a]=await new OfflineAudioContext(1,1,32000).decodeAudioData(u.buffer)}};
+ window.uret=async(sn,f,AY)=>{const SR=32000,c=new OfflineAudioContext(2,SR*sn,SR),m=c.createGain();m.connect(c.destination);window.m_son=m;await f(SM(c,m,AY,KAY),c);const r=await c.startRendering();
   const o=new OfflineAudioContext(2,SR*sn,SR),s=o.createBufferSource(),h=o.createBiquadFilter(),k=o.createBiquadFilter();h.type='highpass';h.frequency.value=140;h.Q.value=.5;k.type='highshelf';k.frequency.value=1700;k.gain.value=4;s.buffer=r;s.connect(h).connect(k).connect(o.destination);s.start();const w=await o.startRendering();
   const a=w.getChannelData(0),b=w.getChannelData(1),p=SR*.1|0,E=[];let tepe=0;for(const q of [r.getChannelData(0),r.getChannelData(1)])for(const v of q)if(Math.abs(v)>tepe)tepe=Math.abs(v);
   for(let i=0;i+p<=a.length;i+=p){let e=0;for(let j=i;j<i+p;j++)e+=a[j]*a[j]+b[j]*b[j];E.push(e/p)}
   let en=0;for(let i=0;i+4<=E.length;i++)en=Math.max(en,(E[i]+E[i+1]+E[i+2]+E[i+3])/4);const ic=E.slice(25),dB=x=>10*Math.log10(x+1e-12);
   return {en:dB(en),ort:dB(ic.length?ic.reduce((x,y)=>x+y,0)/ic.length:0),tepe,ham:r}};
- window.wav=r=>{const n=r.length,a=new Int16Array(n*2),x=r.getChannelData(0),y=r.getChannelData(1);for(let i=0;i<n;i++){a[i*2]=Math.max(-1,Math.min(1,x[i]))*32767;a[i*2+1]=Math.max(-1,Math.min(1,y[i]))*32767}let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};`});return p};
+ window.wav=r=>{const n=r.length,a=new Int16Array(n*2),x=r.getChannelData(0),y=r.getChannelData(1);for(let i=0;i<n;i++){a[i*2]=Math.max(-1,Math.min(1,x[i]))*32767;a[i*2+1]=Math.max(-1,Math.min(1,y[i]))*32767}let s='';const u=new Uint8Array(a.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};`});await p.evaluate(()=>yukle());return p};
 const yaz=(ad,b64)=>{const v=Buffer.from(b64,'base64'),h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+v.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(32000,24);h.writeUInt32LE(128000,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(v.length,40);fs.mkdirSync(hedef,{recursive:true});fs.writeFileSync(path.join(hedef,ad+'.wav'),Buffer.concat([h,v]))};
 const paralel=async(isler,f)=>{await Promise.all(Array.from({length:4},async()=>{const p=await yeni();for(let x;x=isler.shift();)await f(p,x);await p.close()}))};
 const p0=await yeni(),adlar=await p0.evaluate(()=>{const c=new OfflineAudioContext(2,100,32000),m=SM(c,c.destination);return [...Object.keys(m.V).map(a=>['v',a]),...Object.keys(m.L).map(a=>['k',a])]});await p0.close();

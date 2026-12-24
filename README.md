@@ -32,4 +32,4 @@ Ayet ve hadisler yalnızca sağlam, güvenilir kaynaklardan birebir alınır; ez
 
 ## Sesler
 
-Animasyon efektleri ve arka plan sesleri tarayıcıda üretilir; ses dosyası yoktur. `tasarimlar/ses/motor.js` sesleri, `sahneler.js` hangi konunun hangi adımında ne çalacağını, `ayar.js` ölçülmüş düzeyleri tutar. Bir ses değişince `node tasarimlar/ses/olc.mjs` düzeyleri yeniden ölçer, ardından `node araclar/sayfalar.mjs` siteyi üretir.
+Animasyon efektleri ve arka plan sesleri tarayıcıda üretilir; üretince inandırıcı olmayanlar `assets/ses` içindeki serbest lisanslı kayıtlardır (kaynakları `assets/ses/KAYNAK.txt`) ve yalnız ses açılınca, konunun gerektirdiği kadarı iner. `tasarimlar/ses/motor.js` sesleri, `sahneler.js` hangi konunun hangi adımında ne çalacağını, `ayar.js` ölçülmüş düzeyleri tutar. Bir ses değişince `node tasarimlar/ses/olc.mjs` düzeyleri yeniden ölçer, ardından `node araclar/sayfalar.mjs` siteyi üretir.

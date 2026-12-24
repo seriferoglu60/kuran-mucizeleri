@@ -2,7 +2,7 @@
 // Kullanım: node tasarimlar/yap.mjs <çıktı klasörü>   (denemeler, tek dosya)
 //           node tasarimlar/yap.mjs --site           (yayındaki site: assets/tasarim-tr.* ve tasarim-en.*; araclar/sayfalar.mjs çağırır)
 // Metin, sahne ve modüller assets/app-tr.js içinden aynen gelir; tasarımlar yalnızca düzeni değiştirir.
-import fs from 'node:fs';import path from 'node:path';
+import fs from 'node:fs';import crypto from 'node:crypto';import path from 'node:path';
 import {ORTAK,TASARIM,CSS} from './ingilizce.mjs';
 const SITE=process.argv[2]==='--site',kok=path.resolve(import.meta.dirname,'..'),cikti=path.resolve(process.argv[2]||path.join(kok,'tasarimlar/cikti'));
 const oku=f=>fs.readFileSync(path.join(kok,f),'utf8'),b64=f=>fs.readFileSync(path.join(kok,f)).toString('base64');
@@ -48,8 +48,11 @@ return app}
 const app=yama('tr');
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');
 const ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
-const sesJs=oku('tasarimlar/ses/motor.js')+'\n'+oku('tasarimlar/ses/ayar.js')+oku('tasarimlar/ses/sahneler.js'); // sahnelerin sesleri: tarayıcıda üretilir, dosya yok
-const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+sesJs+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
+const sesJs=oku('tasarimlar/ses/motor.js')+'\n'+oku('tasarimlar/ses/ayar.js')+oku('tasarimlar/ses/sahneler.js'); // sahnelerin sesleri
+// kayıtlar: sitede ayrı dosyalar (gerekince iner), tek dosyalık denemede sayfanın içinde
+const SESD=fs.readdirSync(path.join(kok,'assets/ses')).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4)),sesSurum=crypto.createHash('sha1').update(Buffer.concat(SESD.map(a=>fs.readFileSync(path.join(kok,`assets/ses/${a}.mp3`))))).digest('hex').slice(0,8);
+const sesYol=SITE?`const SESKOK=new URL('ses/',document.currentScript.src).href,SESYOL=ad=>SESKOK+ad+'.mp3?v=${sesSurum}';\n`:'const SESKOK="https://seriferoglu60.github.io/kuran-mucizeleri/assets/ses/",SESYOL=(k=>ad=>"data:audio/mpeg;base64,"+k[ad])('+JSON.stringify(Object.fromEntries(SESD.map(a=>[a,b64(`assets/ses/${a}.mp3`)])))+');\n';
+const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+sesYol+sesJs+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
 if(SITE){const t=T.find(x=>x.ad==='3-gokten-yere-temel-basta'),d='tasarimlar/'+t.kaynak+'/';
  for(const f of ['familjen-grotesk-latin-wght-normal.woff2','familjen-grotesk-latin-ext-wght-normal.woff2','LISANS-familjen-grotesk.txt'])fs.copyFileSync(path.join(kok,'tasarimlar/yazi',f),path.join(kok,'assets/yazi',f));
  const y=['latin','latin-ext'].map(k=>`@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(yazi/familjen-grotesk-${k}-wght-normal.woff2) format('woff2');unicode-range:${k==='latin'?LATIN:EXT}}`).join('\n');

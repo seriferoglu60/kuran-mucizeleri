@@ -76,7 +76,7 @@ function about(){
   <div><b>Quotations word for word</b><p>Every quotation was taken from the books listed and compared one by one with the source text. The book title and PDF page number are shown next to it.</p></div>
   <div><b>Reported statements are marked</b><p>Statements that the books attribute to someone else but whose original source is not given are shown with the label “Reported in the books”.</p></div>
   <div><b>Differences are not hidden</b><p>If the sources disagree on a year or an interpretation, this is stated openly in the “A closer look” section of each topic.</p></div></div>
-  <h2 style="font-size:28px;margin:44px 0 14px">Sources</h2><ol class="fn" style="font-size:16px">${Object.values(S.kaynak).map(k=>`<li>${esc(k)}</li>`).join('')}</ol>
+  <h2 style="font-size:28px;margin:44px 0 14px">Sources</h2><ol class="fn" style="font-size:16px">${Object.values(S.kaynak).map(k=>`<li>${esc(k)}</li>`).join('')}</ol><p class="note">The sound effects are generated in the browser; water, wind, fire, birds and similar sounds are free recordings (CC0 or public domain): <a href="${SESKOK}KAYNAK.txt" target="_blank" rel="noopener">sources of the recordings</a>.</p>
   <p style="margin-top:36px"><a href="${yol('')}">← Back to the miracles</a></p></div></section>`;
 }
 
@@ -607,12 +607,17 @@ const SFX=(()=>{
   kat(q){ortam(KATSES[q],0)},
   setOn(b){on=b;try{localStorage.setItem('ses',b?'1':'0')}catch(e){}if(b){dokun=true;cal();if(son&&gorunur)efekt(true)}else{sus();susEfekt()}}
  };
- const motor=()=>{const c=ctx();return mot||(mot=SM(c,E,SESAYAR))};
+ const KAYIT={},yolda={};
+ const motor=()=>{const c=ctx();return mot||(mot=SM(c,E,SESAYAR,KAYIT))};
+ // gerekli kayıtları indir (ses açılmadan hiçbiri inmez); biri inmezse öteki sesler yine çalar
+ const indir=l=>Promise.all(l.map(ad=>yolda[ad]||(yolda[ad]=fetch(SESYOL(ad)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(b=>{KAYIT[ad]=b}).catch(()=>{delete yolda[ad]}))));
  const susEfekt=()=>{if(sonV){const g=sonV;sonV=null;g.gain.setTargetAtTime(0,AC.currentTime,.09);setTimeout(()=>g.disconnect(),900)}};
- const efekt=ilk=>{bekler=false;if(!on||!dokun||document.hidden)return;const s=SESLER[son.id],m=motor();if(!s||!s.adim)return;susEfekt();sonV=AC.createGain();sonV.connect(E); // hızlı geçişte önceki adımın sesi kesilir
-  const t=AC.currentTime+.03;if(!ilk)m.vurus(s.gecis,t,sonV);if(s.adim[son.k])m.vurus(s.adim[son.k],t+(ilk?.15:.5),sonV)};
+ const efekt=ilk=>{bekler=false;if(!on||!dokun||document.hidden)return;const s=SESLER[son.id],m=motor(),bu=son;if(!s||!s.adim)return;susEfekt();
+  indir(sesGerek([s.gecis,s.adim[bu.k]||''],null)).then(()=>{if(son!==bu||!on||document.hidden)return;susEfekt();indir(sesGerek([s.adim[bu.k+1]||''],null)); // sıradaki adımın kaydı önceden insin
+  sonV=AC.createGain();sonV.connect(E); // hızlı geçişte önceki adımın sesi kesilir
+  const t=AC.currentTime+.03;if(!ilk)m.vurus(s.gecis,t,sonV);if(s.adim[son.k])m.vurus(s.adim[bu.k],t+(ilk?.15:.5),sonV)})};
  const sus=()=>{clearInterval(tur);if(arkaK){arkaK.kapat();arkaK=null}};
- const cal=()=>{sus();if(!on||!dokun||!arkaT)return;const a=arkaK=motor().arka(arkaT,son?son.k:isK),f=()=>{a.yetis();a.plan(AC.currentTime+2.5)};f();tur=setInterval(f,600)};
+ const cal=()=>{sus();if(!on||!dokun||!arkaT)return;const m=motor(),tarif=arkaT;indir(sesGerek([],tarif)).then(()=>{if(!on||arkaT!==tarif||arkaK)return;const a=arkaK=m.arka(tarif,son?son.k:isK),f=()=>{a.yetis();a.plan(AC.currentTime+2.5)};f();tur=setInterval(f,600)})};
  const ortam=(t,k)=>{if(t===arkaT)return;arkaT=t;isK=k;clearTimeout(ortam.b);ortam.b=setTimeout(cal,arkaK?250:0)}; // hızlı kaydırmada her katmanı tek tek başlatma
  // tarayıcı sesi ancak dokunuştan sonra başlatır; tercih açık kayıtlıysa ilk dokunuş yeter
  const ac=()=>{if(!on)return;if(!dokun){dokun=true;cal();if(son&&gorunur)efekt(true)}else if(AC&&AC.state!=='running')ctx()};['pointerup','keydown','click'].forEach(o=>addEventListener(o,ac,true));
