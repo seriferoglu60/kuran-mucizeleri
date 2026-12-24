@@ -2,6 +2,8 @@
 
 Etkileşimli sunum: https://seriferoglu60.github.io/kuran-mucizeleri/
 
+Neler değişti, hangi sürüm yayında: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
+
 ## Yapı
 
 - `assets/app-tr.js`, `assets/app-en.js`: metinler ve etkileşimli anlatımlar
