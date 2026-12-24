@@ -21,8 +21,6 @@ const ALT=oku('index.html').match(/<footer class="ft">[\s\S]*?<\/footer>/)[0]; /
 // ayrıntılı anlatım: konu başına bir dosya, tasarimlar/anlatim-dene.mjs denetler
 const ANL='{'+fs.readdirSync(path.join(kok,'tasarimlar/anlatim')).filter(f=>f.endsWith('.json')).map(f=>JSON.stringify(f.slice(0,-5))+':'+JSON.stringify(JSON.parse(oku('tasarimlar/anlatim/'+f)))).join(',')+'}';
 let app=oku('assets/app-tr.js');
-// meal dosyasındaki üç harf hatası (kelime değişmez)
-for(const [a,b] of [["Kur an'ı kesinlikle","Kur'an'ı kesinlikle"],['Yapıpyaratanların','Yapıp yaratanların'],['bahçeler, çeimeler','bahçeler, çeşmeler']])app=degis(app,a,b);
 // ayrıntılı anlatım artık başka tefsirleri de verdiği için iki cevap ona gönderir
 app=degis(app,'klasik tefsir yorumları kaynaklarımızda yer almıyor; bu yüzden sunumda yalnızca bir kaynağın yorumu aktarılır.','klasik tefsir yorumları bu kitaplarda yer almıyor; onlar “Ayrıntılı anlatım” bölümünde veriliyor.');
 app=degis(app,'Bu yüzden yorum tek bir kaynağa dayanıyor.','Yani taradığımız kitaplar içinde yorum tek bir kitaba dayanıyor; başka tefsirlerin ne dediği “Ayrıntılı anlatım” bölümünde.');
