@@ -20,7 +20,7 @@ const O=(()=>{
  // başlıktaki ayetten fazlası (öncesi, sonrası, notu) varsa gösterilmeli
  const ayetVar=s=>!!s.ayetNot||s.ayetler.some(([,ks])=>ks.some(k=>!s.hero.includes(k)));
  const META='Arapça: Uthmani metin. Meal: Türkiye Diyanet Vakfı. İkisi de alquran.cloud üzerinden alındı.';
- const digerAyetler=(s,dinle)=>s.ayetler.map(([t,ks])=>`<details><summary>${esc(t)}</summary><p class="ar" lang="ar" dir="rtl">${DINLE.metin(ks)}</p>${dinle?DINLE.kucuk(ks):''}<p class="tr">${ks.map(k=>(ks.length>1?'<b>'+k.split(':')[1]+'.</b> ':'')+esc(S.ayet[k].tr)).join(' ')}</p></details>`).join('')+(s.ayetNot?`<p class="vnote">${esc(s.ayetNot)}</p>`:'')+`<p class="vnote">${META}</p>`;
+ const digerAyetler=s=>s.ayetler.map(([t,ks])=>`<details><summary>${esc(t)}</summary><p class="ar" lang="ar" dir="rtl">${ks.map(k=>esc(S.ayet[k].ar)).join(' ۝ ')}</p><p class="tr">${ks.map(k=>(ks.length>1?'<b>'+k.split(':')[1]+'.</b> ':'')+esc(S.ayet[k].tr)).join(' ')}</p></details>`).join('')+(s.ayetNot?`<p class="vnote">${esc(s.ayetNot)}</p>`:'')+`<p class="vnote">${META}</p>`;
  const sorular=(s,acik)=>s.sorular.map(([q,a],j)=>`<details${acik===true||acik===j?' open':''} data-j="${j}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
  const kaynakca=s=>`<ol class="fn">${s.kaynaklar.map(k=>`<li>${esc(S.kaynak[k])}</li>`).join('')}${ekKaynak(s)}</ol>`,kaynakSay=s=>s.kaynaklar.length+(s.ekKaynak||[]).length;
  const zaman=s=>{const g=GAP[s.id];if(!g)return '';return `<div class="zm"><div class="zm-b"><b>${g.text?esc(g.text):(g.count??(g.to-g.from)).toLocaleString('tr-TR')}</b> <span>${esc(g.unit)}</span></div>

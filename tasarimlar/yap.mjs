@@ -3,7 +3,7 @@
 //           node tasarimlar/yap.mjs --site           (yayındaki site: assets/tasarim-tr.* ve tasarim-en.*; araclar/sayfalar.mjs çağırır)
 // Metin, sahne ve modüller assets/app-tr.js içinden aynen gelir; tasarımlar yalnızca düzeni değiştirir.
 import fs from 'node:fs';import path from 'node:path';
-import {ORTAK,DINLEME,TASARIM,CSS} from './ingilizce.mjs';
+import {ORTAK,TASARIM,CSS} from './ingilizce.mjs';
 const SITE=process.argv[2]==='--site',kok=path.resolve(import.meta.dirname,'..'),cikti=path.resolve(process.argv[2]||path.join(kok,'tasarimlar/cikti'));
 const oku=f=>fs.readFileSync(path.join(kok,f),'utf8'),b64=f=>fs.readFileSync(path.join(kok,f)).toString('base64');
 const degis=(s,a,b)=>{if(!s.includes(a))throw new Error('Uygulama değişmiş, bulunamadı: '+a);return s.replace(a,()=>b)};
@@ -47,9 +47,8 @@ app=degis(app,'if(!gor()){','if(!gor()||!cv.width||!cv.height){').replaceAll('if
 return app}
 const app=yama('tr');
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');
-const SESZ=oku('tasarimlar/ses-zaman.json'); // kelime zamanları: araclar/ses-zaman.mjs
-const dinleJs=oku('tasarimlar/ortak/dinle.js'),ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
-const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\nconst SESZAMAN='+SESZ+';\n'+(t.on||'')+'\n'+cev(dinleJs,DINLEME)+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
+const ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
+const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
 if(SITE){const t=T.find(x=>x.ad==='3-gokten-yere-temel-basta'),d='tasarimlar/'+t.kaynak+'/';
  for(const f of ['familjen-grotesk-latin-wght-normal.woff2','familjen-grotesk-latin-ext-wght-normal.woff2','LISANS-familjen-grotesk.txt'])fs.copyFileSync(path.join(kok,'tasarimlar/yazi',f),path.join(kok,'assets/yazi',f));
  const y=['latin','latin-ext'].map(k=>`@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(yazi/familjen-grotesk-${k}-wght-normal.woff2) format('woff2');unicode-range:${k==='latin'?LATIN:EXT}}`).join('\n');
