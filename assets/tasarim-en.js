@@ -11356,7 +11356,7 @@ const TEMELBASTA=true;
    Ses gerçek kâri kayıtlarıdır (everyayah.com); yapay ses yoktur. SESZAMAN: kelime başlangıçları (ms), araclar/ses-zaman.mjs üretir.
    ZAMANI olmayan kâride yalnız okunan ayet işaretlenir. */
 const DINLE=(()=>{
- const Y={dinle:'Listen',duraklat:'Pause',devam:'Resume',yeniden:'Try again',okuyan:'Reciter',tekrar:'Repeat',yukleniyor:'Loading',hata:'Audio could not be loaded. Check your connection and try again.',kelime:'Tap a word to start the recitation from there.',git:'Go to the verse being recited',kaynak:'Recordings',izin:'Tap to continue the recitation.',yavas:'The connection is slow or lost. The recitation will continue where it stopped once it is back.'};
+ const Y={dinle:'Listen',duraklat:'Pause',devam:'Resume',yeniden:'Try again',okuyan:'Reciter',tekrar:'Repeat',yukleniyor:'Loading',hata:'Audio could not be loaded. Check your connection and try again.',kelime:'Tap a word to start the recitation from there.',git:'Go to the verse being recited',kaynak:'Recordings'};
  const KARI=[['Husary_64kbps','Mahmoud Khalil Al-Husary'],['Alafasy_128kbps','Mishary Rashid Alafasy'],['Minshawy_Murattal_128kbps','Muhammad Siddiq Al-Minshawi'],['Yasser_Ad-Dussary_128kbps','Yasser Al-Dosari']];
  const adres=(ka,k)=>`https://everyayah.com/data/${ka}/${k.split(':').map(x=>x.padStart(3,'0')).join('')}.mp3`;
  const harfli=w=>/[\u0621-\u064a\u0671]/.test(w);
@@ -11369,63 +11369,48 @@ const DINLE=(()=>{
  const kucuk=ks=>`<div class="dl" data-dl>${dugme(ks)}</div>`;
  // kok: .dl kutularını ve hemen önlerindeki ayet metnini (.ar) içeren bölüm
  const bagla=kok=>{
-  if(!kok||!kok.querySelector('.dl'))return;
   const au=new Audio(),on=new Audio();au.preload='none';on.preload='auto';
-  let g=null,ks=[],i=-1,cal=false,tekrar=false,raf=0,hedefKelime=-1,gorunur=true,kls=[],zmn=null,sonK=-1,rid=0,hedefT=-1,hedefId=0,yukT=0,duyT=0;
+  let g=null,ks=[],i=-1,cal=false,tekrar=false,raf=0,hedefKelime=-1,gorunur=true,kls=[],zmn=null,sonK=-1;
   const bas=document.querySelector('.ust'),cb=document.createElement('div');cb.className='cal';cb.hidden=true;
-  cb.innerHTML=`<button type="button" class="cal-b" aria-label="${Y.dinle}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PL}" fill="currentColor"/></svg></button><button type="button" class="cal-a" aria-label="${Y.git}"></button>`;if(bas)bas.prepend(cb);
-  const dls=kok.querySelector('.dl-s'),kb=dls&&dls.parentElement,durum=document.createElement('p');durum.className='dl-d';durum.setAttribute('role','status');durum.setAttribute('aria-live','polite');durum.setAttribute('aria-atomic','true');if(kb)kb.append(durum);
-  const yazi=()=>g&&g.previousElementSibling;
-  const duyur=t=>{clearTimeout(duyT);durum.textContent='';if(!t)return;const id=rid;duyT=setTimeout(()=>{if(id===rid)durum.textContent=t},30)};
-  const bekle=()=>{clearTimeout(yukT);const id=rid;yukT=setTimeout(()=>{if(id!==rid||!cal||au.readyState>2)return;duyur(Y.yukleniyor);yukT=setTimeout(()=>{if(id===rid&&cal&&au.readyState<3)duyur(Y.yavas)},8000)},400)};
-  const onTemiz=()=>{if(on.getAttribute('src')){on.removeAttribute('src');on.load()}};
-  const onYukle=()=>{if(!cal||i<0||(navigator.connection&&navigator.connection.saveData))return;const nx=i+1<ks.length?ks[i+1]:(tekrar&&ks.length>1?ks[0]:null);if(!nx)return;const u=adres(kari,nx);if(on.src!==u)on.src=u};
-  const serit=()=>{const v=!!g&&i>=0&&!gorunur;cb.hidden=!v;if(bas)bas.classList.toggle('caliyor',v)};
-  const io=new IntersectionObserver(e=>{const f=e.filter(x=>x.target===g);if(f.length){gorunur=f[f.length-1].isIntersecting;serit()}},{rootMargin:'-60px 0px 0px 0px'});
-  const ms=navigator.mediaSession;
-  const meta=()=>{if(!ms||!window.MediaMetadata||i<0||!ks[i])return;const kr=KARI.find(x=>x[0]===kari),ad=document.querySelector('.ust .ad');ms.metadata=new MediaMetadata({title:refOf([ks[i]]),artist:kr?kr[1]:'',album:ad?ad.textContent:''})};
-  const konum=()=>{if(!ms||!ms.setPositionState)return;try{if(i<0||!isFinite(au.duration)||!(au.duration>0))ms.setPositionState(null);else ms.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}};
-  const ui=et=>{if(!g)return;const b=g.querySelector('.dl-b'),r=i>=0&&ks[i]?refOf([ks[i]]):'';b.querySelector('span').textContent=et;b.setAttribute('aria-label',et+': '+refOf(ks));b.querySelector('path').setAttribute('d',cal?PA:PL);g.classList.toggle('caliyor',cal);
-   const c=cb.querySelector('.cal-b'),ca=cb.querySelector('.cal-a');c.setAttribute('aria-label',et+': '+(r||refOf(ks)));c.querySelector('path').setAttribute('d',cal?PA:PL);ca.textContent=r;ca.setAttribute('aria-label',r?r+', '+Y.git:Y.git);serit();
-   if(ms)ms.playbackState=i<0?'none':cal?'playing':'paused'};
-  const sil=()=>{kok.querySelectorAll('.kl.on,.ay.on,[aria-current]').forEach(e=>{e.classList.remove('on');e.removeAttribute('aria-current')});sonK=-1};
+  cb.innerHTML=`<button type="button" class="cal-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><button type="button" class="cal-a" aria-label="${Y.git}"></button>`;bas.prepend(cb);
+  const kb=kok.querySelector('.dl-s').parentElement,durum=document.createElement('p');durum.className='dl-d';durum.setAttribute('role','status');
+  const yazi=()=>g.previousElementSibling;
+  const serit=()=>{const v=!!g&&i>=0&&!gorunur;cb.hidden=!v;bas.classList.toggle('caliyor',v)};
+  const io=new IntersectionObserver(e=>{gorunur=e[e.length-1].isIntersecting;serit()},{rootMargin:'-60px 0px 0px 0px'});
+  const ui=et=>{if(!g)return;const b=g.querySelector('.dl-b');b.querySelector('span').textContent=et;b.setAttribute('aria-label',et+': '+refOf(ks));b.querySelector('path').setAttribute('d',cal?PA:PL);g.classList.toggle('caliyor',cal);
+   const c=cb.querySelector('.cal-b');c.setAttribute('aria-label',et);c.querySelector('path').setAttribute('d',cal?PA:PL);cb.querySelector('.cal-a').textContent=i>=0?refOf([ks[i]]):'';serit();
+   if(navigator.mediaSession)navigator.mediaSession.playbackState=i<0?'none':cal?'playing':'paused'};
+  const sil=()=>{kok.querySelectorAll('.kl.on,.ay.on').forEach(e=>e.classList.remove('on'));sonK=-1};
   const dolu=u=>{const c=g&&g.querySelector('.dl-c i');if(c)c.style.width=(u*100).toFixed(1)+'%'};
-  const isaretle=()=>{const d=au.duration,f=isFinite(d)&&d>0?Math.min(1,Math.max(0,au.currentTime/d)):0;dolu(i<0||!ks.length?0:(i+f)/ks.length);if(!zmn)return;const t=au.currentTime*1000;let j=-1;for(let n=0;n<zmn.length;n++)if(zmn[n]>=0&&zmn[n]<=t)j=n;
+  const isaretle=()=>{const f=au.duration>0?au.currentTime/au.duration:0;dolu(i<0?0:(i+f)/ks.length);if(!zmn)return;const t=au.currentTime*1000;let j=-1;for(let n=0;n<zmn.length;n++)if(zmn[n]>=0&&zmn[n]<=t)j=n;
    if(j!==sonK){if(kls[sonK])kls[sonK].classList.remove('on');if(kls[j])kls[j].classList.add('on');sonK=j}};
   const don=()=>{isaretle();raf=cal?requestAnimationFrame(don):0};
-  const atla=()=>{if(hedefT<0||hedefId!==rid||au.readyState<1)return;const d=au.duration,t=isFinite(d)&&d>0?Math.min(hedefT,Math.max(0,d-.05)):hedefT;if(au.seekable&&!au.seekable.length&&au.readyState<3)return;try{au.currentTime=t;if(Math.abs(au.currentTime-t)<.15||au.readyState>=3){hedefT=-1;isaretle();konum()}}catch(e){}};
-  const hata=()=>{rid++;hedefT=-1;clearTimeout(yukT);cal=false;cancelAnimationFrame(raf);au.pause();duyur(Y.hata);ui(Y.yeniden);konum()};
-  const oynat=()=>{const id=rid,p=au.play();document.dispatchEvent(new CustomEvent('ses-basla',{detail:au}));if(au.readyState<3)bekle();if(p&&p.then)p.then(()=>{if(id===rid&&cal){clearTimeout(yukT);duyur('');cancelAnimationFrame(raf);don();konum()}}).catch(e=>{if(id!==rid||e.name==='AbortError')return;if(e.name==='NotAllowedError'){dur();duyur(Y.izin);return}hata()})};
-  const ayet=n=>{if(!g||!ks.length)return;rid++;hedefT=-1;clearTimeout(yukT);sil();if(n>=ks.length){if(tekrar)n=0;else{i=-1;cal=false;cancelAnimationFrame(raf);duyur('');dolu(0);ui(Y.dinle);konum();onTemiz();return}}
-   const y=yazi(),k=ks[n],a=y&&y.querySelector(`.ay[data-k="${k}"]`);if(!a){i=-1;cal=false;cancelAnimationFrame(raf);ui(Y.dinle);konum();return}
-   i=n;kls=[...a.querySelectorAll('.kl')];zmn=(SESZAMAN[kari]||{})[k]||null;a.classList.toggle('on',ks.length>1||!zmn);a.setAttribute('aria-current','true');
-   const u=adres(kari,k),ayni=au.src===u&&!au.error&&(au.readyState>=1||au.networkState===2);
-   let h=hedefKelime;hedefKelime=-1;if(h>=0&&zmn)while(h>=0&&zmn[h]<0)h--;const t=h>=0&&zmn&&zmn[h]>=0?zmn[h]/1000:-1;
-   if(ayni){if(t>=0){hedefT=t;hedefId=rid;atla()}else if(au.readyState>=1)try{au.currentTime=0}catch(e){}}
-   else{if(on.src&&on.src!==u)onTemiz();if(t>=0){hedefT=t;hedefId=rid}au.src=u}
-   meta();duyur('');ui(Y.duraklat);isaretle();oynat()};
-  const sec=y=>{if(g===y)return;rid++;hedefT=-1;clearTimeout(yukT);duyur('');if(g){cal=false;cancelAnimationFrame(raf);au.pause();onTemiz();sil();dolu(0);i=-1;ui(Y.dinle);konum();io.unobserve(g)}g=y;ks=y.querySelector('.dl-b').dataset.ks.split(' ').filter(Boolean);i=-1;gorunur=true;if(durum.parentElement!==y)y.append(durum);io.observe(y)};
-  const dur=()=>{rid++;hedefT=-1;cal=false;cancelAnimationFrame(raf);clearTimeout(yukT);au.pause();duyur('');ui(Y.devam);konum()};
-  const surdur=()=>{if(!g)return;cal=true;if(i<0)ayet(0);else if(au.error||au.networkState===3||!au.getAttribute('src'))ayet(i);else{rid++;duyur('');ui(Y.duraklat);oynat()}};
+  const oynat=()=>{const src=au.src;document.dispatchEvent(new CustomEvent('ses-basla',{detail:au}));au.play().then(()=>{if(au.src===src&&cal){durum.textContent='';cancelAnimationFrame(raf);don()}}).catch(e=>{if(e.name==='AbortError'||au.src!==src)return;cal=false;durum.textContent=Y.hata;ui(Y.yeniden)})};
+  const ayet=n=>{sil();if(n>=ks.length){if(tekrar)n=0;else{i=-1;cal=false;dolu(0);ui(Y.dinle);return}}
+   i=n;const k=ks[i],a=yazi().querySelector(`.ay[data-k="${k}"]`);kls=[...a.querySelectorAll('.kl')];zmn=(SESZAMAN[kari]||{})[k]||null;a.classList.toggle('on',ks.length>1||!zmn);
+   au.src=adres(kari,k);if(ks[i+1])on.src=adres(kari,ks[i+1]);
+   if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:refOf([k]),artist:KARI.find(x=>x[0]===kari)[1],album:document.querySelector('.ust .ad').textContent});
+   if(hedefKelime>0&&zmn&&zmn[hedefKelime]>=0){const t=zmn[hedefKelime]/1000,src=au.src;au.addEventListener('loadedmetadata',()=>{if(au.src===src)au.currentTime=t},{once:true})}hedefKelime=-1;
+   durum.textContent='';ui(Y.duraklat);oynat()};
+  const sec=y=>{if(g===y)return;if(g){au.pause();sil();dolu(0);cal=false;i=-1;ui(Y.dinle);io.unobserve(g)}g=y;ks=y.querySelector('.dl-b').dataset.ks.split(' ');i=-1;y.append(durum);io.observe(y)};
+  const dur=()=>{cal=false;au.pause();ui(Y.devam)};
+  const surdur=()=>{cal=true;if(i<0)ayet(0);else if(au.error||au.networkState===3)ayet(i);else{ui(Y.duraklat);oynat()}};
   const degis=()=>cal?dur():surdur();
-  const notu=()=>{if(kb){const n=kb.querySelector('.dl-i');if(n)n.hidden=!SESZAMAN[kari]}kok.classList.toggle('kelimeli',!!SESZAMAN[kari])};notu();
+  const notu=()=>{kb.querySelector('.dl-i').hidden=!SESZAMAN[kari];kok.classList.toggle('kelimeli',!!SESZAMAN[kari])};notu();
   kok.addEventListener('click',e=>{const b=e.target.closest('.dl-b');if(b){sec(b.closest('.dl'));degis();return}
-   const tt=e.target.closest('.dl-t');if(tt){tekrar=!tekrar;tt.setAttribute('aria-pressed',String(tekrar));if(cal&&tekrar&&i===ks.length-1)onYukle();return}
+   if(e.target.closest('.dl-t')){tekrar=!tekrar;e.target.closest('.dl-t').setAttribute('aria-pressed',tekrar);return}
    // kelimeye dokununca oradan okur; metin seçiliyorsa karışmaz
-   const w=e.target.closest('.kl'),sl=getSelection();if(!w||!SESZAMAN[kari]||(sl&&String(sl)))return;const p=w.closest('.ar'),y=p&&p.nextElementSibling;if(!y||!y.matches('.dl'))return;
-   const a=w.closest('.ay'),b2=y.querySelector('.dl-b'),ix=a&&b2&&(SESZAMAN[kari]||{})[a.dataset.k]?b2.dataset.ks.split(' ').indexOf(a.dataset.k):-1;if(ix<0)return;
-   sec(y);hedefKelime=[...a.querySelectorAll('.kl')].indexOf(w);cal=true;ayet(ix)});
-  if(kb){const sl=kb.querySelector('select');if(sl)sl.addEventListener('change',e=>{kari=e.target.value;try{localStorage.setItem('kari',kari)}catch(x){}notu();onTemiz();if(i<0)return;if(cal)ayet(i);else{rid++;hedefT=-1;clearTimeout(yukT);au.pause();if(au.getAttribute('src')){au.removeAttribute('src');au.load()}sil();dolu(ks.length?i/ks.length:0);duyur('');ui(Y.devam);meta();konum()}})}
-  cb.querySelector('.cal-b').addEventListener('click',degis);cb.querySelector('.cal-a').addEventListener('click',()=>{const y=yazi();if(!y)return;(y.querySelector('.ay.on')||y).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=g&&g.querySelector('.dl-b');if(b)b.focus({preventScroll:true})});
-  au.addEventListener('loadedmetadata',()=>{atla();konum()});au.addEventListener('canplay',()=>{atla();clearTimeout(yukT);if(cal)duyur('')});au.addEventListener('canplaythrough',onYukle);au.addEventListener('durationchange',konum);au.addEventListener('seeked',()=>{isaretle();konum()});
-  au.addEventListener('ended',()=>{if(cal&&au.ended)ayet(i+1)});au.addEventListener('waiting',()=>{if(cal)bekle()});au.addEventListener('playing',()=>{clearTimeout(yukT);duyur('');atla();meta();konum();if(cal){cancelAnimationFrame(raf);don()}});au.addEventListener('error',()=>{if(cal&&au.getAttribute('src'))hata()});
+   const w=e.target.closest('.kl');if(!w||!SESZAMAN[kari]||String(getSelection()))return;const p=w.closest('.ar'),y=p.nextElementSibling;if(!y||!y.matches('.dl'))return;
+   sec(y);const a=w.closest('.ay');hedefKelime=[...a.querySelectorAll('.kl')].indexOf(w);cal=true;ayet(ks.indexOf(a.dataset.k))});
+  kb.querySelector('select').addEventListener('change',e=>{kari=e.target.value;try{localStorage.setItem('kari',kari)}catch(x){}notu();if(i<0)return;if(cal)ayet(i);else{au.pause();sil();dolu(0);i=-1;ui(Y.dinle)}});
+  cb.querySelector('.cal-b').addEventListener('click',degis);cb.querySelector('.cal-a').addEventListener('click',()=>yazi().scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}));
+  au.addEventListener('ended',()=>{if(cal)ayet(i+1)});au.addEventListener('waiting',()=>{if(cal)durum.textContent=Y.yukleniyor});au.addEventListener('playing',()=>{durum.textContent=''});
   // telefon kulaklığından ya da kilit ekranından durdurulursa düğme de değişsin
-  au.addEventListener('pause',()=>{if(cal&&au.paused&&!au.ended&&!au.error)dur()});
+  au.addEventListener('pause',()=>{if(cal&&!au.ended&&!au.error&&au.readyState>2)dur()});
   const sus=e=>{if(e.detail!==au&&cal)dur()};document.addEventListener('ses-basla',sus);
-  const gor=()=>{if(!document.hidden&&cal){isaretle();konum()}};document.addEventListener('visibilitychange',gor);
-  const MS={play:()=>{if(g&&!cal)surdur()},pause:()=>{if(cal)dur()},stop:()=>{if(g&&i>=0){rid++;hedefT=-1;cal=false;cancelAnimationFrame(raf);clearTimeout(yukT);au.pause();sil();dolu(0);i=-1;duyur('');ui(Y.dinle);konum();onTemiz()}},previoustrack:()=>{if(g&&i>=0){cal=true;ayet(Math.max(0,i-1))}},nexttrack:()=>{if(g&&i>=0&&(i<ks.length-1||tekrar)){cal=true;ayet(i+1)}},seekto:d=>{if(g&&i>=0&&isFinite(au.duration)&&d&&d.seekTime!=null){try{au.currentTime=Math.max(0,Math.min(d.seekTime,au.duration));isaretle();konum()}catch(e){}}}};
+  const ms=navigator.mediaSession,MS={play:()=>{if(!cal)surdur()},pause:()=>{if(cal)dur()},previoustrack:()=>{if(i>=0){cal=true;ayet(Math.max(0,i-1))}},nexttrack:()=>{if(i>=0&&i<ks.length-1){cal=true;ayet(i+1)}}};
   if(ms)for(const a in MS)try{ms.setActionHandler(a,MS[a])}catch(e){}
-  cleanup.push(()=>{rid++;hedefT=-1;cal=false;cancelAnimationFrame(raf);clearTimeout(yukT);clearTimeout(duyT);document.removeEventListener('ses-basla',sus);document.removeEventListener('visibilitychange',gor);io.disconnect();au.pause();if(au.getAttribute('src')){au.removeAttribute('src');au.load()}onTemiz();cb.remove();if(bas)bas.classList.remove('caliyor');if(ms){ms.metadata=null;ms.playbackState='none';try{if(ms.setPositionState)ms.setPositionState(null)}catch(e){}for(const a in MS)try{ms.setActionHandler(a,null)}catch(e){}}})};
+  cleanup.push(()=>{cal=false;cancelAnimationFrame(raf);document.removeEventListener('ses-basla',sus);io.disconnect();au.pause();au.removeAttribute('src');on.removeAttribute('src');cb.remove();bas.classList.remove('caliyor');if(ms){ms.metadata=null;ms.playbackState='none';for(const a in MS)try{ms.setActionHandler(a,null)}catch(e){}}})};
  return {metin,kutu,kucuk,bagla}
 })();
 // Hakkında: kayıtların ve kelime zamanlarının kaynağı (CC BY 4.0 adın anılmasını ister)
