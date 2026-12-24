@@ -32,7 +32,7 @@ app=degis(app,'Bu yüzden yorum tek bir kaynağa dayanıyor.','Yani taradığım
 if(!SITE)app=degis(app,"YEREL=location.protocol==='file:'","YEREL=true");
 else app=degis(app,"document.querySelectorAll('header.bar a:not([data-kok])')","document.querySelectorAll('.ust a:not([data-kok])')"); // adres değişince menü bağlantıları bozulmasın
 app=degis(app,"const KMQ=matchMedia('(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10)');","const KMQ={matches:true,addEventListener(){},removeEventListener(){}}; // tasarımlarda sahneler her ekranda dokunarak ilerler\n");
-app=degis(app,"if(KMQ.matches){const k=8;","if(this.canvas.height>this.canvas.width){const k=8;");
+app=degis(app,"if(KMQ.matches){const k=8;","if(DIK||this.canvas.height>this.canvas.width){const k=8;");
 // çift tıklayınca açılan dosyada adres boşsa ana sayfa demektir (yoksa Geri tuşu konuda takılı kalıyor)
 if(!SITE)app=degis(app,"if(!h)return null;const id=","if(!h)return '';const id=");
 // sahnelerin zemini hep siyah: açık temanın koyu vurgu rengi yerine --sh-green kullanılsın
@@ -40,10 +40,22 @@ app=degis(app,"css:n=>getComputedStyle(document.documentElement).getPropertyValu
 // kapak kartının arkasındaki sahnede tuval yazıları gizlenebilsin
 app=app.replaceAll("ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--green')","ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')");
 app=degis(app,"x.fillText=function(s,px,py,mw){const m=","x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=");
+app=app.replaceAll("getComputedStyle(document.documentElement).getPropertyValue('--green')",'shYesil()');
+app=degis(app,"const css=n=>","const shYesil=()=>{const c=getComputedStyle(document.documentElement);return c.getPropertyValue('--sh-green')||c.getPropertyValue('--green')};\nlet DIK=false;\nconst css=n=>"); // çizimlerin zemini hep siyah: açık renkli katmanlarda da parlak vurgu rengi
+// yazı kutusu çizimin altında durduğu için sahneler hep dikey düzeni kullanır; alçak bilgisayar ekranında tuval enine kaçınca çizimin altı kutunun arkasında kalıyordu
+// 3B sahneler telefon enine göre yakınlaştırılmıştı; kutu genişledikçe aynı oranda geri çekilir ki üstü altı kesilmesin
+app=degis(app,'const G3={T:T3,YAKIN,','const uzakK=(W,H)=>Math.min(1,Math.max(.625,H*.62/W));\nconst G3={T:T3,YAKIN,uzakK,');
+app=degis(app,'if(S.cam&&YAKIN[id]){const z=m?YAKIN[id]:','if(S.cam&&(m||YAKIN[id])){const z=m?(YAKIN[id]||1)*uzakK(W,H):');
+app=degis(app,'const z=A.m?(S.mz||.72):1;','const z=A.m?(S.mz||.72)*G3.uzakK(A.W,A.H):1;');
+app=degis(app,'S.cam.zoom=H>W?G3.YAKIN.demir:1;','S.cam.zoom=H>W?G3.YAKIN.demir*G3.uzakK(W,H):1;');
+app=degis(app,'y>(H>W?.5:.8)','y>.5').replaceAll('H>W','(DIK||H>W)');
+app=degis(app,"try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}","DIK=true;try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}DIK=false;");
+app=degis(app,'shown=prog;draw(t);hud();','shown=prog;DIK=true;draw(t);DIK=false;hud();');
 app=degis(app,'const T=62,B=H*.6-8;','const T=window.SAHNEUST||62,B=H*.6-8;'); // kartlarda üst çubuk daha yüksek
 // demir sayfasının anlatısı metni değişmeden alınabilsin (O.demirAnlati)
 app=degis(app,"function demirPage(s,i){","function demirPage(s,i,$=id=>document.getElementById(id)){");
-app=degis(app,'if(!gor()){','if(!gor()||!cv.width||!cv.height){').replaceAll('if(!gor()){','if(!gor()||!cv.width||!cv.height){'); // gizli bölümdeki tuval beklesin
+app=degis(app,'const loop=t=>{if(!gor()){raf=requestAnimationFrame(loop);return}if(gec)','const loop=t=>{if(!gor()||!cv.width||!cv.height){raf=requestAnimationFrame(loop);return}if(gec)');
+app=degis(app,'function loop(t){if(!gor()){','function loop(t){if(!gor()||!cv.width||!cv.height){').replace(/gorunurluk\(cv\);const loop=(\w+)=>\{if\(!gor\(\)\)\{/g,'gorunurluk(cv);const loop=$1=>{if(!gor()||!cv.width||!cv.height){'); // gizli bölümdeki tuval beklesin
 return app}
 const app=yama('tr');
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');

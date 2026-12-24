@@ -8,6 +8,8 @@ const SURE={"2":"Al-Baqarah","10":"Yunus","11":"Hud","15":"Al-Hijr","17":"Al-Isr
 /* Künye: ardışık ayetler tire, aynı suredeki ayrı ayetler virgül, farklı sureler orta nokta ile ayrılır. */
 const refOf=ks=>{const G=[];for(const k of ks){const [s,a]=k.split(':').map(Number),g=G[G.length-1];if(!g||g.s!==s){G.push({s,r:[[a,a]]});continue}const r=g.r[g.r.length-1];if(a===r[1]+1)r[1]=a;else g.r.push([a,a])}
  return G.map(g=>SURE[g.s]+' '+g.s+':'+g.r.map(([x,y])=>x===y?x:x+'-'+y).join(', ')).join(' · ')};
+const shYesil=()=>{const c=getComputedStyle(document.documentElement);return c.getPropertyValue('--sh-green')||c.getPropertyValue('--green')};
+let DIK=false;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const pad=n=>String(n).padStart(2,'0');
 const MARK={korunmusluk:"We will be its guardian","meydan-okuma":"produce a surah the like thereof",genisleme:"We are [its] expander",embriyo:"We covered the bones with flesh",berzah:"Between them is a barrier",rum:"will overcome",firavun:"today We will save you in body"};
@@ -381,19 +383,19 @@ MODS.berzah=(el)=>{
    read:x=>['Atlantic Ocean water (less salty)',x<12?'Atlantic Ocean water (less salty)':'Mediterranean water (saltier)']}};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const sky=H*.16,bed=H*.94,x=+probe.value,px=W*x/100,small=W<520;
   const fresh=css('--fresh'),fresh2=css('--fresh2'),salt=css('--deep'),salt2=css('--deep2'),coral=css('--coral'),sand=css('--sand');
-  let b=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${salt}"/><stop offset="1" stop-color="${salt2}"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh2}"/><stop offset="1" stop-color="${fresh}"/></linearGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset="1" stop-color="#eef7fa"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh}" stop-opacity="0"/><stop offset="1" stop-color="${salt}"/></linearGradient><linearGradient id="gmed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fa3"/><stop offset="1" stop-color="#16596e"/></linearGradient></defs><rect width="${W}" height="${sky}" fill="url(#sk)"/>`;
+  let ust='',b=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${salt}"/><stop offset="1" stop-color="${salt2}"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh2}"/><stop offset="1" stop-color="${fresh}"/></linearGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset="1" stop-color="#eef7fa"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${fresh}" stop-opacity="0"/><stop offset="1" stop-color="${salt}"/></linearGradient><linearGradient id="gmed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fa3"/><stop offset="1" stop-color="#16596e"/></linearGradient></defs><rect width="${W}" height="${sky}" fill="url(#sk)"/>`;
   if(scene==='nehir'){const pts=[];for(let i=0;i<=40;i++){const xx=i/40*100;pts.push([W*xx/100,sky+(bed-sky)*iface(xx)])}const wp=pts.filter(p=>p[0]>=W*.3).map(p=>'L'+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
    b+=`<rect x="0" y="${sky}" width="${W}" height="${bed-sky}" fill="url(#gf)"/><rect x="${W*.78}" y="${sky}" width="${W*.22}" height="${bed-sky}" fill="url(#gm)"/><path d="M${W*.3},${bed} ${wp} L${W},${bed}Z" fill="url(#gs)"/><path d="M${W*.3},${bed} ${wp}" fill="none" stroke="${coral}" stroke-width="3" stroke-dasharray="7 6"/><path d="M0,${sky} L${W*.22},${sky} Q${W*.12},${sky-18} 0,${sky-26}Z" fill="${sand}"/>`;
    for(let i=0;i<5;i++){const y=sky+14+i*16,x0=W*(.05+i*.09);b+=`<path d="M${x0},${y} l${small?28:46},0 m-8,-5 l8,5 -8,5" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>`}
    const ix=W*(small?.52:.6),iy=sky+(bed-sky)*iface(small?52:60);
-   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Fresh river water</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Salt seawater</text><text x="${ix}" y="${iy-26}" text-anchor="middle" fill="#7a2408" stroke="#fff">Boundary: illustrative transition</text>`;
+   b+=`<text x="16" y="${sky+(bed-sky)*.55}" fill="#06302b" stroke="${fresh2}">Fresh river water</text><text x="${W-16}" y="${bed-18}" text-anchor="end" fill="#fff" stroke="${salt2}">Salt seawater</text>`;const sy=sky+(bed-sky)*.44;ust=small?`<text text-anchor="end" fill="#7a2408" stroke="#fff"><tspan x="${W*.74}" y="${sy}">Boundary:</tspan><tspan x="${W*.74}" y="${sy+17}">illustrative transition</tspan></text>`:`<text x="${ix}" y="${iy-26}" text-anchor="middle" fill="#7a2408" stroke="#fff">Boundary: illustrative transition</text>`;
   }else{// Cebelitarık kesiti: üstte doğuya giren Atlas suyu, altta batıya çıkan Akdeniz suyu, arada karışma katmanı
    const h=bed-sky,X=q=>(W*q/100).toFixed(1),dip=q=>bed-h*.42*Math.exp(-((q-46)**2)/150),ara=q=>{const k=1/(1+Math.exp(-(q-36)/4.5));return Math.min(dip(q),(1-k)*(bed-h*.2*Math.min(1,Math.max(0,(q-12)/14)))+k*(sky+h*(.46-.1*(q-36)/64)))};
    const yol=(f,d)=>{let r='';for(let i=0;i<=100;i+=2)r+=(i?'L':'M')+X(i)+','+(f(i)+(d||0)).toFixed(1);return r},alt=`L${W},${bed}L0,${bed}Z`,ok=(x,y,d,cc)=>`<path d="M${X(x)},${y.toFixed(1)}h${d*(small?26:44)}m${-d*8},-5l${d*8},5l${-d*8},5" stroke="${cc}" stroke-width="2" fill="none"/>`;
    b+=`<rect x="0" y="${sky}" width="${W}" height="${h}" fill="url(#gs)"/><path d="${yol(ara)}${alt}" fill="url(#gmed)"/>`+[.3,.2,.12].map((o,i)=>`<path d="${yol(ara)}" stroke="#8fd6c6" stroke-opacity="${o}" stroke-width="${[6,14,24][i]}" fill="none"/>`).join('')+`<path d="${yol(dip)}${alt}" fill="${sand}"/>`
     +[8,40,72].map(q=>ok(q,sky+h*.12,1,'#fff')).join('')+[92,70].map(q=>ok(q,sky+h*.66,-1,'#d7fff4')).join('')
     +`<text x="16" y="${sky+h*.3}" fill="#fff" stroke="${salt2}">Atlantic Ocean</text><text x="16" y="${sky+h*.3+17}" fill="#fff" stroke="${salt2}" style="font-size:12px">less salty</text><text x="${W-16}" y="${sky+h*.8}" text-anchor="end" fill="#fff" stroke="#16596e">Mediterranean</text><text x="${W-16}" y="${sky+h*.8+17}" text-anchor="end" fill="#fff" stroke="#16596e" style="font-size:12px">saltier</text><text x="${X(small?58:62)}" y="${(ara(62)-14).toFixed(1)}" text-anchor="middle" fill="#fff" stroke="${salt2}">layer where the two mix</text><text x="${X(46)}" y="${bed-8}" text-anchor="middle" fill="#fff" stroke="#2c2416" style="font-size:12px">Gibraltar sill</text>`}
-  b+=`<rect x="0" y="${bed}" width="${W}" height="${H-bed}" fill="${sand}"/><line x1="${px}" y1="${sky-30}" x2="${px}" y2="${bed-6}" stroke="#fff" stroke-width="2"/><circle cx="${px}" cy="${sky+6}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><circle cx="${px}" cy="${bed-8}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><rect x="${px-14}" y="${sky-44}" width="28" height="16" rx="4" fill="${coral}"/>`;
+  b+=`<rect x="0" y="${bed}" width="${W}" height="${H-bed}" fill="${sand}"/><line x1="${px}" y1="${sky-30}" x2="${px}" y2="${bed-6}" stroke="#fff" stroke-width="2"/><circle cx="${px}" cy="${sky+6}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><circle cx="${px}" cy="${bed-8}" r="7" fill="#fff" stroke="${coral}" stroke-width="3"/><rect x="${px-25}" y="${Math.max(2,sky-46)}" width="50" height="20" rx="10" fill="${coral}"/><text x="${px}" y="${Math.max(2,sky-46)+14}" text-anchor="middle" fill="#2a0f06" style="font-size:12px;stroke:none">probe</text>`+ust;
   sv.innerHTML=b;const [t,bb]=SC[scene].read(x);$('rTop').textContent=t;$('rBot').textContent=bb;$('rWhere').textContent=SC[scene].where;$('sceneNote').textContent=SC[scene].note};
  const ro=new ResizeObserver(draw);ro.observe(sv);cleanup.push(()=>ro.disconnect());probe.addEventListener('input',draw);
  const set=s=>{scene=s;$('bNehir').setAttribute('aria-pressed',s==='nehir');$('bBogaz').setAttribute('aria-pressed',s==='bogaz');probe.value=s==='nehir'?38:30;draw()};
@@ -526,7 +528,7 @@ function demirSahne(){
  const P=Array.from({length:420},()=>({a:rnd()*Math.PI*2,r:rnd(),s:.4+rnd()*1.6,h:rnd()}));
  const stars=Array.from({length:160},()=>({x:rnd(),y:rnd(),s:rnd()*1.3+.2,tw:rnd()*6}));
  const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);if(cv.width===Math.floor(r.width*dpr)&&cv.height===Math.floor(r.height*dpr)&&W)return;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
- const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
+ const acc=()=>shYesil().trim()||'#F28A3C';
  const lerp=(a,b,t)=>a+(b-a)*t, cl=x=>Math.max(0,Math.min(1,x)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  function disk(x,y,r,c0,c1){const g=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
  function label(txt,x,y,al='center'){ctx.font='600 13px Figtree,sans-serif';ctx.textAlign=al;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(txt,x,y)}
@@ -566,7 +568,7 @@ function demirSahne(){
  function hud(){const k=gec?gec.adim():Math.min(N-1,Math.round(shown*(N-1)));if(k!==stage){stage=k;const a=DEMIR_ASAMA[k];const hv=$('hv');hv.textContent=a.t;hv.classList.remove('fl');void hv.offsetWidth;hv.classList.add('fl');$('hn').textContent=a.n;tone(k);const DS=document.querySelectorAll('#sw .d-step');DS.forEach((d,j)=>d.classList.toggle('on',j===Math.round(k*(DS.length-1)/Math.max(1,N-1))))}
   $('rf').style.transform=`scaleX(${shown})`;$('rp').style.left=(shown*100)+'%'}
  yaziSinirla(ctx,sw.querySelector('.hud'));const gor=gorunurluk(cv);
- function loop(t){if(!gor()||!cv.width||!cv.height){raf=requestAnimationFrame(loop);return}if(gec)prog=shown=gec.yer(t,red);else shown+=red?prog-shown:(prog-shown)*.12;if(Math.abs(prog-shown)<.0005)shown=prog;draw(t);hud();raf=requestAnimationFrame(loop)}
+ function loop(t){if(!gor()||!cv.width||!cv.height){raf=requestAnimationFrame(loop);return}if(gec)prog=shown=gec.yer(t,red);else shown+=red?prog-shown:(prog-shown)*.12;if(Math.abs(prog-shown)<.0005)shown=prog;DIK=true;draw(t);DIK=false;hud();raf=requestAnimationFrame(loop)}
  const onScroll=()=>{if(gec)return;const r=sw.getBoundingClientRect();const tot=r.height-sahneVh(sw);prog=cl(-r.top/(tot||1))};
  // ses
  let AC=null,osc=null,gain=null,on=false;
@@ -627,7 +629,7 @@ document.addEventListener('click',e=>{if(!SFX.isOn())return;const el=e.target.cl
 function heroScene(cv,kind){
  const c=cv.getContext('2d');const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,raf=0,run=true;
  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
- const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim();
+ const acc=()=>shYesil().trim();
  const ink=()=>getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
  const P=Array.from({length:140},()=>({x:rnd(),y:rnd(),a:rnd()*6.28,s:rnd(),v:rnd()}));
@@ -789,7 +791,7 @@ function hudSol(W,ust,en,sag){const h=document.querySelector('#sw .hud');return 
 function yaziSinirla(x,hud){const ft=x.fillText;let kare=-1,yer=[];x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=this.getTransform();if(!m.b&&!m.c&&m.a>0){
   const o=this.measureText(s),w=o.width,W=this.canvas.width/m.a,H=this.canvas.height/m.d,dx=m.e/m.a,dy=m.f/m.d,al=this.textAlign,rtl=this.direction==='rtl';
   const sol=dx+px-(al==='center'?w/2:al==='right'||al===(rtl?'start':'end')?w:0),ust=dy+py-(o.actualBoundingBoxAscent||10),alt=dy+py+(o.actualBoundingBoxDescent||3);
-  if(this.canvas.height>this.canvas.width){const k=8;if(w<W-2*k&&sol<W&&sol+w>0){if(sol<k)px+=k-sol;else if(sol+w>W-k)px-=sol+w-(W-k)}
+  if(DIK||this.canvas.height>this.canvas.width){const k=8;if(w<W-2*k&&sol<W&&sol+w>0){if(sol<k)px+=k-sol;else if(sol+w>W-k)px-=sol+w-(W-k)}
    const T=window.SAHNEUST||62,B=H*.6-8;let kay=0;if(ust<T&&alt>-30)kay=T-ust;else if(alt>B&&ust<B+60)kay=B-alt;
    const an=document.timeline?document.timeline.currentTime:performance.now();if(an!==kare){kare=an;yer=[]}
    const x0=dx+px-(al==='center'?w/2:al==='right'||al===(rtl?'start':'end')?w:0);
@@ -813,7 +815,7 @@ function sahneBaslat(s){
   c.save();const bg=c.createRadialGradient(W*.58,H*.5,0,W*.58,H*.5,Math.max(W,H)*.75);bg.addColorStop(0,'rgb('+ACR.split(',').map(v=>Math.round(6+v*.07)).join(',')+')');bg.addColorStop(.6,'#070708');bg.addColorStop(1,'#030303');c.fillStyle=bg;c.fillRect(0,0,W,H);
   const z=1;c.translate(W*.58,H*.5);c.scale(z,z);c.translate(-W*.58,-H*.5);
   {const F=shown*(N-1),k0=Math.floor(F),fr=F-k0;
-   const one=(ff,a)=>{if(a<=0)return;ox.save();ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,oc.width,oc.height);ox.restore();try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(oc,0,0);c.restore()};
+   const one=(ff,a)=>{if(a<=0)return;ox.save();ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,oc.width,oc.height);ox.restore();DIK=true;try{draw(ox,W,H,ff,red?4000:t,SH)}catch(e){console.log('sahne hatası',e)}DIK=false;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=a;c.drawImage(oc,0,0);c.restore()};
    // dokunarak geçişte eski çizim tamamen kararır, sonra yenisi açılır; ikisi aynı anda görünmez
   if(gec&&fr>0&&k0<N-1){if(fr<.5)one(k0+fr*.4,1-fr*2);else one(k0+1-(1-fr)*.4,fr*2-1)}
   else if(fr<=.33||fr>=.67||k0>=N-1)one(F,1);else{const q=(fr-.33)/.34;if(q<.5)one(k0+.33,1-q*2);else one(k0+.67,q*2-1)}}c.restore();
@@ -832,7 +834,7 @@ function sahneBaslat(s){
 
 (()=>{
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const TEAL=[47,158,143],BLUE=[62,99,221];
@@ -5194,12 +5196,13 @@ function glowTex(k){k=k||'w';if(texCache[k])return texCache[k];const cv=document
 function rnd(s){return ()=>(s=s*16807%2147483647)/2147483647}
 // telefonda geniş sahneler sığsın diye uzaklaştırma
 const YAKIN={yorunge:.82,'dag-hareket':.9,uclar:.72,zaman:.72,petrol:.85,meni:.72,ruzgar:.64,'dag-kazik':.84,sudan:.75,ciftler:.75,yuvarlak:.78,aci:.86,orumcek:.9,yukselme:.9,yeralti:.92,demir:.82,bulut:.95};
-const G3={T:T3,YAKIN,cl,lerp,ease,seg,rnd,mob,
+const uzakK=(W,H)=>Math.min(1,Math.max(.625,H*.62/W));
+const G3={T:T3,YAKIN,uzakK,cl,lerp,ease,seg,rnd,mob,
  tr:(f,k)=>ease(seg(f,k+.35,k+.65)),on:(f,k)=>{const a=k<=0?1:ease(seg(f,k-.65,k-.35)),b=ease(seg(f,k+.35,k+.65));return a*(1-b)},
  ok:()=>!!get(),env:()=>{get();return ENV},
  render(c,W,H,scene,cam,cx,cy){const r=get();if(!r)return false;const d=Math.min(devicePixelRatio||1,mob()?1.5:2);
   if(r.getPixelRatio()!==d)r.setPixelRatio(d);const s=r.getSize(new T3.Vector2());if(s.x!==Math.round(W)||s.y!==Math.round(H))r.setSize(W,H,false);
-  cam.aspect=W/H;if(cam.isPerspectiveCamera){if(!cam.userData.f0)cam.userData.f0=cam.fov;const f0=cam.userData.f0*Math.PI/180,aE=W/(H>W?H*.62:H);cam.fov=aE<1.6?2*Math.atan(Math.tan(f0/2)*1.6/aE)*180/Math.PI:cam.userData.f0}if(cx!=null)cam.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
+  cam.aspect=W/H;if(cam.isPerspectiveCamera){if(!cam.userData.f0)cam.userData.f0=cam.fov;const f0=cam.userData.f0*Math.PI/180,aE=W/((DIK||H>W)?H*.62:H);cam.fov=aE<1.6?2*Math.atan(Math.tan(f0/2)*1.6/aE)*180/Math.PI:cam.userData.f0}if(cx!=null)cam.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
   if(scene.environment===undefined||scene.userData.env||(scene.environment&&scene.environment.g3&&scene.environment!==ENV))scene.environment=ENV;
   r.render(scene,cam);c.drawImage(r.domElement,0,0,W,H);return true},
  proj(v,cam,W,H){const p=(v.isVector3?v.clone():new T3.Vector3(v[0],v[1],v[2])).project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H,p.z<1&&p.z>-1]},
@@ -5215,7 +5218,7 @@ const G3={T:T3,YAKIN,cl,lerp,ease,seg,rnd,mob,
  wrap(id,build,frame){const old=SCN[id];let S=null,bad=false;
   SCN[id]=(c,W,H,f,t,h)=>{if(bad||!G3.ok()){return old&&old(c,W,H,f,t,h)}
    if(!S){try{S=build()}catch(e){console.log('3D kurulum',id,e);bad=true;return old&&old(c,W,H,f,t,h)}}
-   const m=H>W,T=m?62:34,B=m?H*.6-14:H-60;if(S.cam&&YAKIN[id]){const z=m?YAKIN[id]:id==='ruzgar'&&W<H*1.6?.86:1;if(S.cam.zoom!==z)S.cam.zoom=z}const A={m,T,B,cx:m?W/2:W*.58,cy:(T+B)/2,W,H};
+   const m=(DIK||H>W),T=m?62:34,B=m?H*.6-14:H-60;if(S.cam&&(m||YAKIN[id])){const z=m?(YAKIN[id]||1)*uzakK(W,H):id==='ruzgar'&&W<H*1.6?.86:1;if(S.cam.zoom!==z)S.cam.zoom=z}const A={m,T,B,cx:m?W/2:W*.58,cy:(T+B)/2,W,H};
    // eski 2D çizimi bir katman olarak (belirli f değeriyle) üstüne bas
    A.old=(fv,al)=>{if(!old||al<.02)return;const cv=c.canvas;let o=G3._off;if(!o){o=G3._off=document.createElement('canvas')}if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height}const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,o.width,o.height);x.setTransform(c.getTransform());try{old(x,W,H,fv,t,h)}catch(e){}c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=al;c.drawImage(o,0,0);c.restore()};
    frame(S,c,W,H,f,t,A)}},
@@ -5237,10 +5240,10 @@ window.G3=G3;
 
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+const accOf=()=>rgbOf(shYesil());
 const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5281,7 +5284,7 @@ function solar(c,cx,cy,u,t,a,b,la,acc){
  if(la>.01){const col=`rgba(255,255,255,${.88*la})`;
   lab(c,'Sun',S0[0],S0[1]-rs-9,'center',col,13);
   lab(c,'Earth',E0[0],E0[1]+re+16+(b?0:Rm*.0),'center',col,13);
-  lab(c,'Moon',M[0]+Math.cos(ph)*14,M[1]+Math.sin(ph)*14+4,'center',`rgba(220,220,220,${.8*la})`,12)}
+  lab(c,'Moon',M[0]+Math.cos(ph)*26,M[1]+Math.sin(ph)*14+4+Math.max(0,Math.sin(ph))*8,'center',`rgba(220,220,220,${.8*la})`,12)}
  // Vega yönü
  if(b>.05){const x1=S0[0]+DIR[0]*(rs+6),y1=S0[1]+DIR[1]*(rs+6),x2=S0[0]+DIR[0]*.66*u,y2=S0[1]+DIR[1]*.66*u;
   c.strokeStyle=RA(acc,b);c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
@@ -5338,7 +5341,7 @@ SCN.yorunge=(c,W,H,f,t,h)=>{
   glow(c,sx,sy,.25*u,'rgba(255,170,60,.35)');disk(c,sx,sy,.075*u,'#fff3c4','#f5a623');
   disk(c,mx,my,Math.max(3,.035*u),'#fff','#b9b9b9');
   lab(c,'Sun',sx,sy-.075*u-8,'center','rgba(255,255,255,.88)',13);
-  lab(c,'Moon',mx+Math.cos(pm)*14,my+Math.sin(pm)*14+4,'center','rgba(220,220,220,.85)',12);
+  lab(c,'Moon',mx+Math.cos(pm)*26,my+Math.sin(pm)*14+4+Math.max(0,Math.sin(pm))*8,'center','rgba(220,220,220,.85)',12);
   const la=-2.3;lab(c,'falak',cx+Rs*Math.cos(la)-6,cy+Rs*Math.sin(la)-10,'center',RA(acc,1),15);
   c.restore()}
 };
@@ -5585,7 +5588,7 @@ MODS.dalga=(el)=>{
 
 (()=>{
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const cl=x=>Math.max(0,Math.min(1,x));
@@ -5892,7 +5895,7 @@ MODS.orumcek=(el)=>{
 })();
 
 (()=>{
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const cl=x=>Math.max(0,Math.min(1,x));
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
@@ -6418,7 +6421,7 @@ MODS.yeralti=(el,s)=>{
  const base=`<defs><marker id="yaA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#5BA8E0"/></marker></defs>
   <rect width="400" height="220" fill="#0a0a0a"/><rect x="0" y="80" width="110" height="140" fill="#0f4a6b"/><rect x="110" y="80" width="290" height="140" fill="#17110c"/>
   <path d="M190,80 L280,20 L390,80z" fill="#241a12"/>
-  <text x="55" y="205" fill="#fff" fill-opacity=".7" font-size="12" text-anchor="middle">ocean</text><text x="200" y="205" fill="#fff" fill-opacity=".55" font-size="12" text-anchor="middle">soil</text>
+  <text x="55" y="205" fill="#fff" fill-opacity=".7" font-size="12" text-anchor="middle">ocean</text><text x="145" y="205" fill="#fff" fill-opacity=".55" font-size="12" text-anchor="middle">soil</text>
   <circle cx="370" cy="80" r="5" fill="#5BA8E0"/><text x="370" y="68" fill="#fff" font-size="12" text-anchor="middle">spring</text>`;
  const A={
   thales:`<path d="M95,78 Q150,-10 200,110" fill="none" stroke="#5BA8E0" stroke-width="3" marker-end="url(#yaA)"/><text x="150" y="40" fill="#cfe6ff" font-size="12">wind</text>`,
@@ -6449,8 +6452,8 @@ MODS.sudan=(el,s)=>{
  const sv=$('suS');
  const dropP=(x,y,s,f)=>`<path d="M${x},${y-s*1.3} C${x+s*.2},${y-s*.7} ${x+s},${y-s*.1} ${x+s},${y+s*.35} A${s},${s} 0 0 1 ${x-s},${y+s*.35} C${x-s},${y-s*.1} ${x-s*.2},${y-s*.7} ${x},${y-s*1.3}z" fill="${f}"/>`;
  const G={
-  su:()=>`<rect width="400" height="220" fill="#0a0a0a"/><ellipse cx="200" cy="108" rx="140" ry="90" fill="#ffffff" fill-opacity=".06" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="200" cy="96" rx="34" ry="28" fill="#2a200e"/><text x="200" y="100" fill="#fff" fill-opacity=".8" font-size="12" text-anchor="middle">nucleus</text>
-   ${[[120,150],[160,165],[240,160],[285,140],[140,120],[265,110],[200,170],[300,100],[100,100]].map(p=>dropP(p[0],p[1],10,'#5BA8E0')).join('')}<text x="200" y="22" fill="#F5A36A" font-size="14" font-weight="600" text-anchor="middle">cell</text><text x="200" y="212" fill="#cfe6ff" font-size="14" font-weight="600" text-anchor="middle">60-80% water (per source)</text>`,
+  su:()=>`<rect width="400" height="220" fill="#0a0a0a"/><ellipse cx="200" cy="110" rx="140" ry="78" fill="#ffffff" fill-opacity=".06" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="200" cy="96" rx="34" ry="28" fill="#2a200e"/><text x="200" y="100" fill="#fff" fill-opacity=".8" font-size="12" text-anchor="middle">nucleus</text>
+   ${[[120,150],[160,158],[240,156],[285,140],[140,120],[265,110],[200,166],[300,100],[100,100]].map(p=>dropP(p[0],p[1],10,'#5BA8E0')).join('')}<text x="200" y="20" fill="#F5A36A" font-size="14" font-weight="600" text-anchor="middle">cell</text><text x="200" y="212" fill="#cfe6ff" font-size="14" font-weight="600" text-anchor="middle">60-80% water (per source)</text>`,
   deniz:()=>`<rect width="400" height="220" fill="#0a0a0a"/><rect x="20" y="40" width="360" height="170" fill="#0f4a6b"/><path d="M20,40 q30,-8 60,0 t60,0 t60,0 t60,0 t60,0 t60,0" fill="none" stroke="#96d2ff" stroke-opacity=".6" stroke-width="2"/>
    ${[50,90,130,170].map((x,i)=>`<path d="M${x},210 q${i%2?8:-8},-30 ${i%2?14:-14},-60" stroke="#5ABE64" stroke-width="4" stroke-linecap="round" fill="none"/>`).join('')}<text x="40" y="150" fill="#96e6a0" font-size="13">algae</text>
    ${[0,1,2].map(i=>`<ellipse cx="${240+i*50}" cy="${100+i*14}" rx="16" ry="9" fill="#F0AA6E"/><path d="M${224+i*50},${100+i*14} l-12,-8 v16z" fill="#F0AA6E"/>`).join('')}<text x="300" y="75" fill="#ffc896" font-size="13" text-anchor="middle">animal</text>
@@ -6463,10 +6466,10 @@ MODS.sudan=(el,s)=>{
 
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,hw:m?W*.44:Math.min(W*.34,430)}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,hw:m?W*.44:Math.min(W*.34,430)}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+const accOf=()=>rgbOf(shYesil());
 const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6532,7 +6535,7 @@ SCN['dag-kazik']=(c,W,H,f,t,h)=>{
   for(const s of[-1,1]){const bx=a.cx+s*a.hw*.75;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;for(let k=0;k<3;k++){c.beginPath();c.arc(bx,g+8,14+k*10,Math.PI*1.15,Math.PI*1.85);c.stroke()}}
   L('Not shaking',a.cx,a.T+6+(a.m?6:0),'center',RA(acc,1),14);L('Al-Anbiya 21:31',a.cx,a.T+24+(a.m?6:0),'center','rgba(255,255,255,.7)',12)});
 };
-function a0(W,H){return H>W?54:46}
+function a0(W,H){return (DIK||H>W)?54:46}
 
 /* ======================= SABİT SANDIĞIN DAĞLAR: sahne ======================= */
 function blob(c,x,y,w,h,col,seed){const r=mk(seed),n=14;c.fillStyle=col;c.beginPath();for(let i=0;i<=n;i++){const an=i/n*Math.PI*2,k=.82+r()*.3;const px=x+Math.cos(an)*w/2*k,py=y+Math.sin(an)*h/2*k;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill()}
@@ -6591,7 +6594,7 @@ function coast(c,x,y,w,h,melt,acc){
  c.fillStyle='#6b5035';c.beginPath();c.moveTo(x,y+h);c.lineTo(x,land(0));for(let i=1;i<=20;i++)c.lineTo(x+w*i/20,land(i/20));c.lineTo(x+w,y+h);c.closePath();c.fill();
  c.fillStyle='rgba(30,90,140,.45)';c.fillRect(x,lvl,w,y+h-lvl);
  c.strokeStyle='rgba(160,210,255,.9)';c.lineWidth=1.6;c.beginPath();c.moveTo(x,lvl);c.lineTo(x+w,lvl);c.stroke();
- const iw=w*.34*(1-.75*melt),ih=h*.28*(1-.75*melt);c.fillStyle='#e8f4fb';c.fillRect(x+4,land(0)-ih,iw,ih);
+ const iw=w*.34*(1-.75*melt),ih=h*.28*(1-.75*melt);c.fillStyle='#e8f4fb';c.beginPath();c.moveTo(x,land(0));c.lineTo(x,land(0)-ih*.8);c.quadraticCurveTo(x+iw*.55,land(0)-ih*.75,x+iw,land(iw/w));c.closePath();c.fill();
  const sx=x+w*((lvl-y)/h-.34)/.56;c.fillStyle=RA(acc,1);c.beginPath();c.arc(sx,lvl,4,0,7);c.fill();
  c.restore()}
 SCN['uclar']=(c,W,H,f,t,h)=>{
@@ -6682,7 +6685,7 @@ MODS['dag-kazik']=(el)=>{
   ["According to the book, the root can reach up to 10-15 times the visible part of the mountain; Everest rises about 9 km and its root is about 125 km.","Present measurements, however, put the whole crust under the Himalaya and Tibet at about 70-80 km."],
   ["According to the book, the Earth’s crust is mostly 5 km thick, and up to 35 km thick under mountains.","By present knowledge, about 5 km is the thickness under the oceans and about 30 km is the average under the continents; under great mountains the crust is far thicker."]];
  const RD=[[["Source","Bucaille p. 121"],["Fold size","1-10 miles"]],[["Above ground (Everest)","9 km"],["Root (per the book)","125 km"],["Root / visible (book)","10-15 times"]],[["Crust (per the book)","5 km"],["Under mountains (book)","up to 35 km"]]];
- el.innerHTML=`${FIG}<div class="ctrl">${segHtml('kz',['Tent stake','Everest','Crust'])}<label style="display:grid;gap:2px"><span class="ref">Surface to root</span><input type="range" id="kr" min="0" max="100" value="0" aria-label="Section depth"></label></div>
+ el.innerHTML=`${FIG}<div class="ctrl">${segHtml('kz',['Tent stake','Everest','Crust'])}<label style="display:grid;gap:2px"><span class="ref">Surface to root</span><input type="range" id="kr" min="0" max="100" value="60" aria-label="Section depth"></label></div>
   <div class="read" id="kd"></div><div class="card" id="kt" style="margin-top:14px" aria-live="polite"></div>
   <p class="note">The drawing is schematic, not to scale.</p>`;
  let mode=0;const acc=accOf();
@@ -6698,7 +6701,7 @@ MODS['dag-kazik']=(el)=>{
   if(mode===2){const th=hh*.12;kazikCrust(c,x0,x1,g,th,hh*.5,cx,hw*.3,hh*.09,sacc,false,t);L('5 km (book)',x0+6,g+th+20,'left');L('35 km',cx,g+th+hh*.5+22,'center',RA(sacc,1),14)}
   c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;c.beginPath();c.moveTo(x0,g);c.lineTo(x1,g);c.stroke();
   // kesit perdesi: henüz açılmamış kısım
-  c.fillStyle='rgba(6,6,6,.96)';c.fillRect(x0-4,rv,x1-x0+8,H-rv);c.strokeStyle=RA(sacc,.9);c.lineWidth=2;c.setLineDash([8,6]);c.beginPath();c.moveTo(x0-4,rv);c.lineTo(x1+4,rv);c.stroke();c.setLineDash([]);
+  c.fillStyle='#060606';c.fillRect(0,rv,W,H-rv);c.strokeStyle=RA(sacc,.9);c.lineWidth=2;c.setLineDash([8,6]);c.beginPath();c.moveTo(x0-4,rv);c.lineTo(x1+4,rv);c.stroke();c.setLineDash([]);
   L('schematic, not to scale',x0,14,'left','rgba(255,255,255,.5)',11)});
  const show=()=>{$('kd').innerHTML=RD[mode].map(r=>`<div><small>${esc(r[0])}</small><strong>${esc(r[1])}</strong></div>`).join('');$('kt').innerHTML=TX[mode].map(s=>`<p>${esc(s)}</p>`).join('')};
  segBind(el,'kz',i=>{mode=i;show()});$('kr').addEventListener('input',()=>{});show();
@@ -6716,9 +6719,9 @@ MODS['dag-hareket']=(el)=>{
  const km=(M,cm)=>M*10*cm; // M milyon yıl x cm/year: 1 milyon yıl x 1 cm = 10 km
  live(el.querySelector('.fig'),(c,W,H,t)=>{
   const M=+$('hr').value,s=SR[src],acc=accOf(),rows=[['Lowest',s.lo],['Highest',s.hi]],mw=Math.min(W*.2,110),maxGap=W*.5;
-  rows.forEach((r,i)=>{const cy=H*(.27+i*.42),d=km(M,r[1]),gap=d/15000*maxGap;
-   drawLandPair(c,W/2,cy,0,gap,mw,H*.22);lab(c,`${r[0]} speed: ${r[1]} cm/year`,W/2,cy-H*.2,'center','rgba(255,255,255,.85)',W<500?12:13);
-   lab(c,fmt(d),W/2,cy+H*.2,'center',RA(acc,1),15)});
+  rows.forEach((r,i)=>{const cy=H*(.23+i*.46),d=km(M,r[1]),gap=d/15000*maxGap;
+   drawLandPair(c,W/2,cy,0,gap,mw,H*.22);lab(c,`${r[0]} speed: ${r[1]} cm/year`,W/2,cy-H*.145,'center','rgba(255,255,255,.85)',W<500?12:13);
+   lab(c,fmt(d),W/2,cy+H*.185,'center',RA(acc,1),15)});
   lab(c,'schematic, not to scale',8,H-8,'left','rgba(255,255,255,.5)',11)});
  const upd=()=>{const M=+$('hr').value;$('hy').textContent=M;$('h1').textContent=fmt(km(M,SR[src].lo));$('h2').textContent=fmt(km(M,SR[src].hi));$('ht').textContent=SR[src].t};
  segBind(el,'hs',i=>{src=i;upd()});$('hr').addEventListener('input',upd);upd();
@@ -6765,7 +6768,7 @@ MODS['petrol']=(el)=>{
 
 (()=>{
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const lerp=(a,b,t)=>a+(b-a)*t,cl=x=>Math.max(0,Math.min(1,x)),seg=(f,a,b)=>cl((f-a)/(b-a)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const tri=(f,k,w)=>cl(1-Math.abs(f-k)/w);
 const wordAr=(ref,i)=>{try{const w=S.ayet[ref].ar.split(' ');return w[Math.min(i,w.length-1)]}catch(e){return ''}};
@@ -7032,9 +7035,9 @@ MODS.yuvarlak=(el,s)=>{
   <div class="card" id="yvd" style="margin-top:14px" aria-live="polite"></div>
   <p class="note">The drawings are schematic.</p>`;
  let tab=0,pr=0;
- const draw=(c,W,H,t)=>{const R=Math.min(H*.32,W*.2),cx=W/2,cy=H/2-4;
+ const draw=(c,W,H,t)=>{const R=Math.min(H*.32,W*.17),cx=W/2,cy=H/2-4;
   if(tab===0){const p=ease((Math.sin(t*.0009)+1)/2);head(c,cx-R*1.5,cy,R,p,1);globe(c,cx+R*1.5,cy,R,t,1,{noNight:true});arrow(c,cx-R*.35,cy,cx+R*.35,cy,'rgba(255,255,255,.6)',2);lab(c,'Turban wrap',cx-R*1.5,cy+R+22,'center',1,13,'#F5A36A');lab(c,'Sphere',cx+R*1.5,cy+R+22,'center',1,13,'#F5A36A')}
-  else if(tab===1){const m=ease((Math.sin(t*.0009)+1)/2);const kx=Math.min(R*1.7,W*.27);slab(c,cx-kx,cy,R,R*1.15,R*.1,1);slab(c,cx+kx,cy,R,R,R,1);lab(c,'some commentators: to lay out, level',cx-kx,cy+R*.5,'center',1,W<500?10:13,'#F5A36A');lab(c,'laying out round',cx+kx,cy+R+22,'center',1,13,'#F5A36A');lab(c,'?',cx,cy,'center',1,36,'#F5A36A')}
+  else if(tab===1){const m=ease((Math.sin(t*.0009)+1)/2);const kx=Math.min(R*1.7,W*.26);slab(c,cx-kx,cy,R,R*1.15,R*.1,1);slab(c,cx+kx,cy,R,R,R,1);lab(c,'some commentators: to lay out, level',cx-kx,cy+R*.5,'center',1,W<500?10:13,'#F5A36A');lab(c,'laying out round',cx+kx,cy+R+22,'center',1,13,'#F5A36A');lab(c,'?',cx,cy,'center',1,36,'#F5A36A')}
   else{const rw=['Diyanet Vakfı translation','Scientific Miracles of the Qur’an','The Inexhaustible Miracle'],tt=['“laid out”','“spread and laid out”','“spread out and made round”'];for(let i=0;i<3;i++){const y=H*.22+i*H*.28;lab(c,rw[i],W*.08,y,'left',1,14,'rgba(255,255,255,.7)');lab(c,tt[i],W*.08,y+22,'left',1,18,'#F5A36A')}}
  };
  const A2=attach($('yvc'),draw);
@@ -7051,10 +7054,10 @@ MODS.yuvarlak=(el,s)=>{
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
 const vis=(f,k)=>cl(2-Math.abs(f-k)*3);
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+const accOf=()=>rgbOf(shYesil());
 const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7417,7 +7420,7 @@ MODS.gul=(el)=>{
  $('gua').textContent=arW('55:37',1);$('gub').textContent=arW('55:37',5);
  let tab=0,star=-1;
  const paint=live($('guc'),(c,W,H,t,red)=>{const acc=accOf(),u=Math.min(W*.4,H*.42),cx=W/2,cy=H*.5;
-  if(tab===0){c.fillStyle='#0b0b12';c.fillRect(0,0,W,H);crack(c,cx,0,H,W*.6,1,t,acc,1);lab(c,'Day of Resurrection scene',cx,H-14,'center','rgba(255,255,255,.9)',14)}
+  if(tab===0){c.fillStyle='#0b0b12';c.fillRect(0,0,W,H);crack(c,cx,0,H-40,W*.6,1,t,acc,1);lab(c,'Day of Resurrection scene',cx,H-14,'center','rgba(255,255,255,.9)',14)}
   else if(tab===1)nebula(c,cx,cy-8,u*1.05,t,1,acc);
   else starEnd(c,cx-W*.04,cy,Math.min(W*.29,u),{g:1,o:1},star,t,1,acc)});
  const txt=()=>{const g=$('gun');if(tab===0)g.innerHTML=[0,1,2].map(i=>`<p style="margin:${i?'8px':'0'} 0 0">${esc(MT[i])}</p>`).join('');
@@ -7432,10 +7435,10 @@ MODS.gul=(el)=>{
 
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;const cx=m?W/2:W*0.58,cy=(T+B)/2;return {m,T,B,cx,cy,u:Math.min(m?W*.9:W*.5,(B-T)*1.05)}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;const cx=m?W/2:W*0.58,cy=(T+B)/2;return {m,T,B,cx,cy,u:Math.min(m?W*.9:W*.5,(B-T)*1.05)}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+const accOf=()=>rgbOf(shYesil());
 const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7686,7 +7689,7 @@ const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseI
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const ayetKel=(k,i)=>{try{return S.ayet[k].ar.split(' ')[i]||''}catch(e){return ''}};
 const SAND=[201,164,106],INK='#3a2512';
-const reg=(W,H)=>{const m=H>W;const T=m?72:110,B=m?H*0.6-6:H-60;const x0=m?W*0.05:W*0.42,x1=m?W*0.95:W*0.97;return {m,T,B,x0,x1,w:x1-x0,h:B-T,cx:(x0+x1)/2,cy:(T+B)/2}};
+const reg=(W,H)=>{const m=(DIK||H>W);const T=m?72:110,B=m?H*0.6-6:H-60;const x0=m?W*0.05:W*0.42,x1=m?W*0.95:W*0.97;return {m,T,B,x0,x1,w:x1-x0,h:B-T,cx:(x0+x1)/2,cy:(T+B)/2}};
 
 /* ---------- dokular (bir kez üretilir) ---------- */
 let PAP=null,STO=null;
@@ -7959,7 +7962,7 @@ MODS.hiyeroglif=(el)=>{
  const words=(S.ayet&&S.ayet['44:29'])?S.ayet['44:29'].ar.split(' '):[];
  // metin içinde belirli ifadeleri, metni değiştirmeden düğmeye çevir
  const mark=(txt,pairs)=>{let out='',i=0;const hits=[];pairs.forEach(([s,k])=>{const p=txt.indexOf(s);if(p>=0)hits.push([p,s,k])});hits.sort((a,b)=>a[0]-b[0]);
-  for(const [p,s,k] of hits){if(p<i)continue;out+=esc(txt.slice(i,p))+`<button type="button" class="hyw" data-k="${k}" aria-pressed="false">${esc(s)}</button>`;i=p+s.length}return out+esc(txt.slice(i))};
+  for(const [p,s,k] of hits){if(p<i)continue;out+=esc(txt.slice(i,p))+`<button type="button" class="hyw" data-k="${k}" aria-pressed="false">${esc(s)}</button>`;i=p+s.length;const nk=/^[;,.”]+/.exec(txt.slice(i));if(nk){out=out.replace(/<button(?!.*<button)/s,'<span class="nb"><button')+esc(nk[0])+'</span>';i+=nk[0].length}}return out+esc(txt.slice(i))};
  const split=s=>{const m=s.match(/^(.*)\s(\([^()]*\))$/);return m?[m[1],m[2]]:[s,'']};
  const [t0,r0]=split(T[0]),[t1,r1]=split(T[1]),[t2,r2]=split(T[2]);
  const arRow=words.map((w,i)=>{const a=AR.find(x=>x.i===i);return a?`<button type="button" class="hyw ar" lang="ar" dir="rtl" data-k="${a.k}" aria-pressed="false" aria-label="${esc(w)}: ${esc(a.anlam)}">${esc(w)}</button>`:`<span>${esc(w)}</span>`}).join(' ');
@@ -8100,10 +8103,10 @@ MODS.hiyeroglif=(el)=>{
 
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.5:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.5:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+const accOf=()=>rgbOf(shYesil());
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
 const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8350,11 +8353,11 @@ MODS.kevser=(el,s)=>{
   <div style="margin-top:16px"><button type="button" id="kvb" aria-expanded="false" style="font:500 15px Figtree,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer">A look at today</button>
    <div class="card" id="kvn" hidden style="margin-top:10px"><p class="note" style="margin:0;font-size:15px;color:var(--ink)">${esc(M[5])}</p></div></div>
   <p class="note">Each card shows only what Meriç or the translation of the verse says. The drawing is illustrative and not to scale.</p>`;
- const sv=$('kvs');const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
+ const sv=$('kvs');const acc=()=>shYesil().trim()||'#F28A3C';
  const state={l:-1,r:-1};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const col=acc();
   const br=(x,y,l,a,d,ok,cut)=>{if(d<0)return '';const ex=x+Math.sin(a)*l,ey=y-Math.cos(a)*l;let o=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="${ok?col:'#999'}" stroke-width="${1+d*.9}" stroke-linecap="round"/>`;if(d===0)return o+(ok?`<circle cx="${ex}" cy="${ey}" r="3.5" fill="${col}"/>`:'');return o+br(ex,ey,l*.74,a-.5,d-1,ok,cut)+(cut&&d===2?'':br(ex,ey,l*.74,a+.5,d-1,ok,cut))};
-  const hh=H*.34;
+  const hh=(H-34)*.38;
   sv.innerHTML=`<g>${br(W*.27,H-26,hh,0,3,false,true)}<text x="${W*.27}" y="${H-6}" text-anchor="middle" fill="#ddd" stroke="none" style="paint-order:normal">Cut off</text></g><g>${br(W*.73,H-26,hh,0,3,true,false)}<text x="${W*.73}" y="${H-6}" text-anchor="middle" fill="${col}" stroke="none" style="paint-order:normal">Kawthar</text></g>`;
   sv.querySelectorAll('text').forEach(t=>{t.style.stroke='none'})};
  const ro=new ResizeObserver(draw);ro.observe(sv);cleanup.push(()=>ro.disconnect());
@@ -8399,7 +8402,7 @@ MODS.belagat=(el,s)=>{
 
 /* cizim-l.js : parmak-izi, on-lob, irem (sahne + modül). Metinler yeni/<id>.json'dan birebir; Arapça yalnızca S.ayet indeksiyle. */
 (()=>{
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,w:m?W*0.9:W*0.62,h:B-T}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,w:m?W*0.9:W*0.62,h:B-T}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const cl=x=>Math.max(0,Math.min(1,x));
@@ -8487,7 +8490,7 @@ MODS['parmak-izi']=(el)=>{
   <div class="card" id="pfd" style="margin-top:14px" aria-live="polite"></div>
   <p class="note">The fingerprint drawing is illustrative; it is not a real fingerprint.</p>`;
  const sv=$('pfs');
- const draw=(i)=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const acc=getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
+ const draw=(i)=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const acc=shYesil().trim()||'#F28A3C';
   const n=11,cx=W/2,cy=H/2,rx=Math.min(W,H*0.8)*0.22,ry=rx*1.45;let b=`<defs><clipPath id="pfc"><path d="M${cx-rx},${cy+ry} L${cx-rx},${cy-ry+rx} A${rx},${rx} 0 0 1 ${cx+rx},${cy-ry+rx} L${cx+rx},${cy+ry}Z"/></clipPath></defs><rect width="${W}" height="${H}" fill="#0c0a08"/><path d="M${cx-rx},${cy+ry} L${cx-rx},${cy-ry+rx} A${rx},${rx} 0 0 1 ${cx+rx},${cy-ry+rx} L${cx+rx},${cy+ry}Z" fill="#2f251d" stroke="#ffffff30" stroke-width="1.5"/><g clip-path="url(#pfc)" fill="none" stroke="${acc}" stroke-width="2" stroke-linecap="round" opacity="${i===2?1:.8}">`;
   for(let k=0;k<n;k++){const s=(k+1)/n;b+=`<ellipse cx="${cx}" cy="${cy-ry*0.05}" rx="${(rx*.88*s).toFixed(1)}" ry="${(ry*.8*s).toFixed(1)}" stroke-dasharray="${i===3?'6 5':'none'}" opacity="${i===3?.35:1}"/>`}
   b+=`</g>`;if(i===2)b+=`<text x="${cx+rx+16}" y="${cy-ry*0.55}" fill="${acc}" stroke="none" font-size="15" font-weight="600">el-Benân</text>`;
@@ -8665,7 +8668,7 @@ const lerp=(a,b,u)=>a+(b-a)*u;
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const WH='rgba(255,255,255,';
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,w:m?W*0.9:W*0.62,h:B-T}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,w:m?W*0.9:W*0.62,h:B-T}};
 function fit(c,txt,x,y,maxW,size,col,al,wt){c.save();let s=size;c.font=`${wt||600} ${s}px Figtree,sans-serif`;while(s>9&&c.measureText(txt).width>maxW){s--;c.font=`${wt||600} ${s}px Figtree,sans-serif`}c.textAlign=al||'center';c.fillStyle=col;c.fillText(txt,x,y);c.restore()}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function qmark(c,x,y,size,col){c.save();c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText('?',x,y);c.restore()}
@@ -8692,7 +8695,7 @@ function skin(c,x,y,w,h,lv,t,acc,labels,fl){
  c.restore();
  rr(c,x,y,w,h,8);c.strokeStyle=WH+'.22)';c.lineWidth=1.5;c.stroke();
  if(labels){const sz=Math.max(11,Math.min(14,w*0.045));const tx=x+w+10;
-  [['upper layer',0.11],['middle layer',0.42],['lower layer',0.81]].forEach(a=>fit(c,a[0],tx,y+h*a[1]+4,Math.min(90,w*0.4),sz,WH+'.6)','left'));
+  [['upper layer',0.11],['middle layer',0.42],['lower layer',0.74]].forEach(a=>fit(c,a[0],tx,y+h*a[1]+4,Math.min(90,w*0.4),sz,WH+'.6)','left'));
   fit(c,'nerve endings',tx,y+h*0.95,Math.min(90,w*0.4),sz,RA(acc,.95),'left')}
 }
 function flames(c,x,y,w,t,acc,al,m){c.save();c.globalAlpha=al;const n=7;
@@ -8749,12 +8752,12 @@ MODS.aci=(el)=>{
  const draw=(t)=>{const dpr=Math.min(2,window.devicePixelRatio||1),W=cvs.clientWidth,H=cvs.clientHeight;if(!W||!H)return;
   if(cvs.width!==Math.round(W*dpr)||cvs.height!==Math.round(H*dpr)){cvs.width=Math.round(W*dpr);cvs.height=Math.round(H*dpr)}
   const c=cvs.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.fillStyle='#0c0a08';c.fillRect(0,0,W,H);
-  const acc=rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'));
+  const acc=rgbOf(shYesil());
   const target=LV[cur]==null?4:LV[cur];shown+=(target-shown)*(rm?1:0.12);if(Math.abs(target-shown)<0.01)shown=target;
-  const sw=Math.min(W*0.6,420),sh=H*0.62,sx=(W-sw)/2-(W<520?0:20),sy=H*0.2;
+  const dar=W<520,sw=Math.min(W*0.6,420),sh=H*(dar?.56:.6),sx=dar?14:(W-sw)/2-20,sy=H*(dar?.31:.28);
   skin(c,sx,sy,sw,sh,shown,rm?0:t,acc,true,!rm);
   if(cur===0)flames(c,sx,sy,sw,rm?0:t,acc,1,W<520);
-  fit(c,['unburned skin','superficial','superficial partial thickness','deep partial thickness','full thickness','full thickness (example)'][cur],W/2,sy-14,W-20,W<520?14:16,RA(acc,1));
+  fit(c,['unburned skin','superficial','superficial partial thickness','deep partial thickness','full thickness','full thickness (example)'][cur],sx+sw/2,20,W-20,dar?14:16,RA(acc,1));
   fit(c,'illustrative drawing, not to scale',W/2,H-8,W-20,12,WH+'.5)')};
  const gor=gorunurluk(cvs);const loop=t=>{if(gor())draw(t);raf=requestAnimationFrame(loop)};
  const show=i=>{cur=i;el.querySelectorAll('#acb button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -8770,7 +8773,7 @@ MODS.aci=(el)=>{
 
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
-const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.5:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
+const area=(W,H,T)=>{const m=(DIK||H>W);T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.5:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2}};
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
@@ -8862,14 +8865,14 @@ MODS.nas=(el,s)=>{
   <div class="card" id="nsp" style="margin-top:12px" aria-live="polite"></div>
   <div class="read">${R.map(o=>`<div><small>${esc(o[0])}</small><strong>${esc(o[1])}</strong></div>`).join('')}</div>
   <p class="note">${esc(M[6])}</p>`;
- let sel=0;const sv=$('nsv');const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
+ let sel=0;const sv=$('nsv');const acc=()=>shYesil().trim()||'#F28A3C';
  const ro_=reduced();let raf=0;
  const draw=(tm)=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const col=acc(),ph=ro_?0:tm*.003,x0=W*.06,x1=W*.9;let o='';
   for(let i=0;i<6;i++){const y=H*(.12+i*.15),on=i===sel;
    o+=`<path d="${waveP(x0,x1,y,H*.035,-ph+i*.6,q=>1-q*.85)}" fill="none" stroke="${on?col:'#8a8a8a'}" stroke-width="${on?3:1.8}" stroke-linecap="round" opacity="${on?1:.55}"/><circle cx="${x1}" cy="${y}" r="${on?5.5:3.5}" fill="${col}"/><text x="${x0-4}" y="${y+4}" text-anchor="end" font-size="11" fill="#bbb" stroke="none" style="paint-order:normal">${i+1}</text>`}
   o+=`<line x1="${x1}" y1="${H*.04}" x2="${x1}" y2="${H*.96}" stroke="#777" stroke-dasharray="3 4"/><text x="${W-4}" y="${H-3}" text-anchor="end" font-size="11" fill="#bbb" stroke="none" style="paint-order:normal">illustrative</text>`;
   sv.innerHTML=o;sv.querySelectorAll('text').forEach(t=>{t.style.stroke='none'})};
- const gor=gorunurluk(sv);const loop=tm=>{if(!gor()||!cv.width||!cv.height){raf=requestAnimationFrame(loop);return}draw(tm);raf=requestAnimationFrame(loop)};
+ const gor=gorunurluk(sv);const loop=tm=>{if(!gor()){raf=requestAnimationFrame(loop);return}draw(tm);raf=requestAnimationFrame(loop)};
  const showA=i=>{sel=i;const r=REFS[i];$('nsm').innerHTML=`<span class="ref">${r}</span> ${esc(S.ayet[r].tr)}`;$('nsw').textContent=lastWord(r);
   el.querySelectorAll('#nsa button').forEach(b=>tg(b,+b.dataset.i===i));if(ro_)draw(0)};
  const showT=i=>{$('nsp').innerHTML=T[i][2].map((x,k)=>`<p style="margin:${k?'10px':'0'} 0 0">${esc(x)}</p>`).join('')+(i===1?'<p class="note" style="margin:10px 0 0">This is a sound-meaning interpretation; it is not a measurable criterion.</p>':'');
@@ -9061,7 +9064,7 @@ window.EARTH=(c,cx,cy,R,o)=>{o=o||{};if(R<1)return;const al=o.alpha==null?1:o.al
 (()=>{
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(f,a,b)=>cl((f-a)/(b-a));
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:[242,138,60]};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]:[242,138,60]};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={mag:'cave',perde:'veil',kulak:'ear',ses:'sound waves',duy:'Senses · per the source',S:['Sight','Smell','Taste','Touch','Hearing'],akt:'active',pas:'passive',sag:'right',sol:'left',bas:'pressure points',omuz:'shoulder',kalca:'hip',topuk:'heel',dk:'min',oner:'interval per the source',yil:'years',sure:'Al-Kahf 18:25 · length of sleep',yorum:'interpretation and context',tems:'illustrative, not to scale',don:'position changed'};
 // tohumlu rastgele
@@ -9119,7 +9122,7 @@ function sleeper(c,s,roll,br,px,acc,earGlow,heat){
  return [kx,ky,hx,hy]}
 
 function draw(c,W,H,f,t,opt){opt=opt||{};
- const acc=ACC(),R=RED()?0:1,m=H>W,T0=opt.top==null?100:opt.top,B=opt.full?H-10:(m?H*.6:H-60),cx=opt.full?W/2:(m?W/2:W*.58),cy=(T0+B)/2;
+ const acc=ACC(),R=RED()?0:1,m=(DIK||H>W),T0=opt.top==null?100:opt.top,B=opt.full?H-10:(m?H*.6:H-60),cx=opt.full?W/2:(m?W/2:W*.58),cy=(T0+B)/2;
  const u=Math.min(m?W*.95:W*.5,(B-T0)*1.15),S=u*(m&&!opt.full?.66:.5),cam=opt.cam||camAt(f),z=cam.z,K=S*z,px=1/K;
  const P=(x,y)=>[cx+(x-cam.x)*K,cy+(y-cam.y)*K];
  // arka plan
@@ -9211,7 +9214,7 @@ function draw(c,W,H,f,t,opt){opt=opt||{};
   lab('15',q[0],q[1]+3,'center',heatOn,'#fff',L+5,700);lab(T.dk,q[0],q[1]+16,'center',heatOn*.8,'rgba(255,255,255,.7)',10);
   lab(T.oner,q[0],q[1]-r-10,'center',heatOn*.85,'rgba(255,255,255,.75)',11);
   if(hp<.12)lab(T.don,q[0],q[1]+r+18,'center',heatOn*(1-hp/.12),RA(acc,1),11);
-  const b=P(s.x,Y0+.12);lab(T.bas,b[0],b[1]+30,'center',heatOn,'rgba(255,170,130,.95)',L+1)}
+  const b=P(s.x,Y0+.12);lab(T.bas,b[0],Math.min(H-10,Math.max(b[1]+30,P(s.x,Y0-.012)[1]+68)),'center',heatOn,'rgba(255,170,130,.95)',L+1)}
  // yorum ve 300+9
  const yA=on(f,5);if(yA>0&&!opt.mod){const k=ease(seg(f,4.15,4.7)),n=Math.round(300*k),q=P(.08,-.36);
   lab(String(n),q[0]-(k>.98?18:0),q[1],'center',yA,'#fff',Math.min(54,W/14),800);
@@ -9232,13 +9235,13 @@ MODS.uyku=(el,s)=>{prevMod&&prevMod(el,s);const fig=document.getElementById('uf'
  [bK,bC].forEach((b,i)=>b&&b.addEventListener('click',()=>{set(i);requestAnimationFrame(()=>{fig.innerHTML='';fig.appendChild(cv)})}));set(0);
  const gor=gorunurluk(cv);const loop=t=>{if(!cv.isConnected&&!fig.isConnected)return;if(!gor()||!cv.isConnected){requestAnimationFrame(loop);return}const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;if(W<2||H<2){requestAnimationFrame(loop);return}if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
-  const f=mode?4:1.6+0*Math.sin(t*.0004);draw(c,W,H,mode?4:(Math.floor(t/7000)%2?2:1),t,{mod:1,full:1,top:10,cam:mode?{x:-.15,y:.06,z:2.1}:{x:.68,y:-.07,z:3.1}});
+  const f=mode?4:1.6+0*Math.sin(t*.0004);draw(c,W,H,mode?4:(Math.floor(t/7000)%2?2:1),t,{mod:1,full:1,top:10,cam:mode?{x:-.15,y:.06,z:2.1}:{x:.68,y:W>H*1.5?.06:-.07,z:3.1}});
   requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 })();
 
 /* ============ 3D sahneler · parti 1: genişleme, yörünge, embriyo, dağ-kazık ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -9342,7 +9345,7 @@ G3.wrap('yorunge',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.
  });
 
 // "uzaklaşan gökadalar" oku merkezi değil, görünen kenardaki bir gökadayı göstersin: evrenin merkezi yoktur
-const uzakGal=(S,W,H)=>{let en=S.gals[0],p0=-1;S.gals.forEach(g=>{const q=G3.proj(g.position,S.cam,W,H);if(!q[2])return;const x=q[0]/W,y=q[1]/H;if(x<.12||x>.62||y<.22||y>(H>W?.5:.8))return;const p=Math.hypot(x-.5,y-.5)*g.userData.s;if(p>p0){p0=p;en=g}});return en.position};
+const uzakGal=(S,W,H)=>{let en=S.gals[0],p0=-1;S.gals.forEach(g=>{const q=G3.proj(g.position,S.cam,W,H);if(!q[2])return;const x=q[0]/W,y=q[1]/H;if(x<.12||x>.62||y<.22||y>.5)return;const p=Math.hypot(x-.5,y-.5)*g.userData.s;if(p>p0){p0=p;en=g}});return en.position};
 /* ---------- Embriyo (5 evre, 3D) ---------- */
 const LE={n:'nutfah',a:'alaqah',m:'mudghah',i:'izam',l:'lahm',rahim:'uterine wall',kik:'cartilage → bone',kas:'muscle tissue'};
 G3.wrap('embriyo',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.05,100);sc.environment=G3.env();
@@ -9463,7 +9466,7 @@ G3.wrap('dag-kazik',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1
 
 /* ============ 3D sahneler · parti 2: bulut, tavan, yuvarlak, dağ hareketi, direksiz ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on,tr=G3.tr;
@@ -9715,7 +9718,7 @@ false&&G3.wrap('direksiz',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamer
 
 /* ============ 3D sahneler · parti 3: berzah, demir, pulsar, dalga, arı, örümcek ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on,tr=G3.tr;
@@ -9804,7 +9807,7 @@ G3.wrap('berzah',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1
   S.shock.scale.setScalar(.5+e*10);S.shock.material.uniforms.opacity.value=1.4*(1-e)*(e>0?1:0);S.flash.material.opacity=e>0?Math.max(0,1-e*4):0;S.flash.scale.setScalar(4+e*20);
   fade(S.earth,eA);S.earth.rotation.y=TT*.0002;
   const z=lerp(lerp(lerp(7,5.5,tr(f,0)),11,tr(f,1)),16,ex)-lerp(0,6,eA);S.cam.position.set(Math.sin(.3)*z,z*.18,Math.cos(.3)*z);S.cam.lookAt(0,0,0);
-  const cx=W/2,cy=H>W?H*.34:H*.56;S.cam.zoom=H>W?G3.YAKIN.demir:1;
+  const cx=W/2,cy=(DIK||H>W)?H*.34:H*.56;S.cam.zoom=(DIK||H>W)?G3.YAKIN.demir*G3.uzakK(W,H):1;
   G3.render(c,W,H,S.sc,S.cam,cx,cy);
   const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);
   let q=P([0,1.7,0]);G3.lab(c,f<.5?LDm.yz:LDm.ck,q[0],q[1]-16,'center',sA,'rgba(255,235,190,.95)',L);
@@ -10000,7 +10003,7 @@ G3.wrap('orumcek',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.
 
 /* ============ 3D sahneler · parti 4: rüzgâr, yeraltı, sudan, ayrılma, gül, parmak izi ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on,tr=G3.tr;
@@ -10324,7 +10327,7 @@ false&&G3.wrap('parmak-izi',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCam
 
 /* ============ 3D sahneler · parti 5: uçlar, geri döndüren gök, yükselme, zaman ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on,tr=G3.tr;
@@ -10509,7 +10512,7 @@ G3.wrap('zaman',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,
 
 /* ============ 3D sahneler · parti 6: firavun, acı, çiftler, İrem, petrol, meni ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on;
@@ -10748,7 +10751,7 @@ G3.wrap('meni',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,2
 
 /* ============ 3D sahneler · parti 7: kevser, tebbet, ön lob ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on;
@@ -10915,7 +10918,7 @@ false&&G3.wrap('on-lob',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(
 
 /* ============ 3D sahneler · yeniden yapım: direksiz, gül, parmak izi, firavun, İrem, kevser, tebbet, ön lob ============ */
 (()=>{if(!window.G3)return;const {T,cl,lerp,ease,seg,rnd}=G3;
-const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
+const ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||shYesil()||'').trim();return /^#[0-9a-f]{6}$/i.test(h)?h:'#f28a3c'};
 const RGBA=(hx,a)=>{const n=parseInt(hx.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const RED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const on=G3.on;
@@ -10928,7 +10931,7 @@ const arT=(c,txt,x,y,size,col,a)=>{if(!txt||a<.02)return;c.save();c.globalAlpha*
 const tag=(c,txt,x,y,a,col,size,w)=>{if(a<.02||!txt)return;size=size||13;c.save();c.font=`${w||600} ${size}px Figtree,sans-serif`;const tw=c.measureText(txt).width;{const cw=c.canvas.width/(c.getTransform().a||1);x=hudSol(cw,y-size-4,tw+20,x+tw/2+10)-tw/2-10;const pay=cw&&cw<=760&&tw<cw-68?34:14;if(cw)x=Math.min(x,cw-tw/2-pay);x=Math.max(x,tw/2+pay)}c.globalAlpha=a;c.fillStyle='rgba(10,8,6,.72)';c.strokeStyle=col||'rgba(255,255,255,.25)';c.lineWidth=1;c.beginPath();const bx=x-tw/2-10,by=y-size-4,bw=tw+20,bh=size+12;c.roundRect?c.roundRect(bx,by,bw,bh,bh/2):c.rect(bx,by,bw,bh);c.fill();c.globalAlpha=a*.6;c.stroke();c.restore();G3.lab(c,txt,x,y,'center',a,col||'#fff',size,w)};
 const P3=(S,W,H)=>v=>G3.proj(v.isVector3?v:new T.Vector3(v[0],v[1],v[2]),S.cam,W,H);
 const clampX=(x,W)=>Math.max(70,Math.min(W-70,x));
-const W3=(id,b,fr)=>G3.wrap(id,b,(S,c,W,H,f,t,A)=>{if(S.cam){const z=A.m?(S.mz||.72):1;if(S.cam.zoom!==z){S.cam.zoom=z}}const l0=G3.lab;G3.lab=(c2,txt,x,y,al,a,col,size,w)=>{if(a>=.02&&txt){c2.save();c2.font=`${w||600} ${size||13}px Figtree,sans-serif`;const tw=c2.measureText(txt).width;c2.restore();al=al||'center';const lo=al=='center'?tw/2+6:al=='left'?6:tw+6,hi=al=='center'?W-tw/2-6:al=='left'?W-tw-6:W-6;if(lo<hi)x=Math.max(lo,Math.min(hi,x))}l0(c2,txt,x,y,al,a,col,size,w)};try{fr(S,c,W,H,f,t,A)}finally{G3.lab=l0}});
+const W3=(id,b,fr)=>G3.wrap(id,b,(S,c,W,H,f,t,A)=>{if(S.cam){const z=A.m?(S.mz||.72)*G3.uzakK(A.W,A.H):1;if(S.cam.zoom!==z){S.cam.zoom=z}}const l0=G3.lab;G3.lab=(c2,txt,x,y,al,a,col,size,w)=>{if(a>=.02&&txt){c2.save();c2.font=`${w||600} ${size||13}px Figtree,sans-serif`;const tw=c2.measureText(txt).width;c2.restore();al=al||'center';const lo=al=='center'?tw/2+6:al=='left'?6:tw+6,hi=al=='center'?W-tw/2-6:al=='left'?W-tw-6:W-6;if(lo<hi)x=Math.max(lo,Math.min(hi,x))}l0(c2,txt,x,y,al,a,col,size,w)};try{fr(S,c,W,H,f,t,A)}finally{G3.lab=l0}});
 const glowSpr=(col,s,op)=>G3.sprite(col,s,op);
 const tube=(pts,r,n)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>v.isVector3?v:new T.Vector3(...v))),n||48,r,10,false);
 const shader=(frag,uni,opt)=>new T.ShaderMaterial(Object.assign({transparent:true,depthWrite:false,uniforms:Object.assign({t:{value:0},o:{value:1}},uni||{}),vertexShader:'varying vec2 vU;varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:frag},opt||{}));
@@ -11358,7 +11361,7 @@ const O=(()=>{
  // ayetin vurgulanan parçası (yoksa ilk ayetin tamamı)
  const parca=s=>MARK[s.id]||S.ayet[s.hero[0]].tr;
  const alinti=id=>{const q=S.quotes[id];if(!q)return '';const warn=!!q.kisi&&q.aktarim,en=q.dil==='en';
-  return `<blockquote class="pq">${warn?'<span class="tag">Reported in the books, original source not given</span>':''}<p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc((/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p. ${esc(q.sayfa)}</span>${qNot(q)}</blockquote>`};
+  return `<blockquote class="pq">${warn?'<span class="tag">Reported in the books, original source not given</span>':''}<p class="t${en?' en':''}"${en?' lang="en"':''}>“${esc((/^[a-zçğıöşü]/.test(q.metin)?'…':'')+q.metin)}”</p>${q.ceviri?`<p class="cev">Translation: ${esc(q.ceviri)}</p>`:''}<span class="who">${q.kisi?esc(q.kisi)+' · ':''}${esc(S.kisa[q.kaynak]||q.kaynak)}${bol(q)}, p.\u00a0${esc(q.sayfa)}</span>${qNot(q)}</blockquote>`};
  const hadis=s=>s.hadis?S.hadis.map(h=>`<blockquote class="pq"><span class="tag h">Hadith · with the reference given by the source</span><p class="t en" lang="en">“${esc(h.metin)}”</p>${h.ceviri?`<p class="cev">Translation: ${esc(h.ceviri)}</p>`:''}<span class="who">${esc(h.ref)}</span></blockquote>`):[];
  // demir sayfasının elle yazılmış anlatısı: ana sitedeki kartlar olduğu gibi okunur [Bugün, Kelime, Kanımızdaki demir, sıcaklık]
  const asilDemir=demirPage;let DA=null;
@@ -11377,7 +11380,7 @@ const O=(()=>{
  // görsel anlatım: adımlar her tasarımda dokunarak ilerler
  if(window.DEMIR3D)SCN.demir=(c,W,H,f,t)=>DEMIR3D(c,W,H,f,t);
  const q=id=>S.quotes[id];
- const metin=s=>s.id==='demir'?DEMIR_ASAMA.map(a=>({n:a.n,c:a.c,k:`“${q(a.q).metin}” (${S.kisa[q(a.q).kaynak]}, p. ${q(a.q).sayfa})`,t:a.t})):SAHNE_METIN[s.id]||null;
+ const metin=s=>s.id==='demir'?DEMIR_ASAMA.map(a=>({n:a.n,c:a.c,k:`“${q(a.q).metin}” (${S.kisa[q(a.q).kaynak]}, p.\u00a0${q(a.q).sayfa})`,t:a.t})):SAHNE_METIN[s.id]||null;
  const sahneVar=s=>s.id==='rum'||!!(metin(s)&&(SCN[s.id]||s.id==='demir'));
  const sahne=s=>{if(s.id==='rum')return '<div id="mod" class="rum-yer"></div>';if(!sahneVar(s))return '';const st=metin(s),d=s.id==='demir';
   return `<section class="sahne-wrap ch-sahne" id="sw" aria-label="Visual explanation: ${esc(s.baslik)}"><div class="sahne"><canvas id="dc" role="img" aria-label="Illustrative animation: ${esc(st.map(x=>x.n).join(', '))}"></canvas>
@@ -11403,8 +11406,11 @@ const O=(()=>{
   const sur=()=>{const t=duz(q.value.trim());let N=0;d.querySelectorAll('section').forEach(x=>{let n=0;x.querySelectorAll('a').forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t);if(!a.hidden)n++});x.hidden=!n;N+=n});d.querySelector('.li-0').hidden=N>0};
   $('tumu').onclick=()=>{q.value='';sur();d.showModal();if(matchMedia('(pointer:fine)').matches)q.focus()};$('liK').onclick=()=>d.close();q.addEventListener('input',sur);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a'))d.close()})};
  // ayrıntılı anlatım: her paragrafın sonunda kaynağına giden numara; ayet yalnız S.ayet'teki mealden
- const anlatim=s=>{const a=ANLATIM[s.id];if(!a)return '';const no=ks=>ks&&ks.length?` <span class="ank">${ks.map(k=>`<a href="#ak${k}" data-ak="${k}" aria-label="Source ${k}">${k}</a>`).join('')}</span>`:'';
-  return `<section class="blm an" id="anlatim"><h2>In detail</h2>${a.bolumler.map(b=>`<h3>${esc(b.baslik)}</h3>${b.paragraflar.map(p=>`<p>${esc(p.m)}${no(p.k)}</p>${p.ayet?`<blockquote class="an-a">«${esc(p.parca)}» <small>${esc(refOf([p.ayet]))} · Translation: Saheeh International</small></blockquote>`:''}`).join('')}`).join('')}<details class="an-k" id="anK"><summary>Sources of this section (${a.kaynaklar.length})</summary><ol>${a.kaynaklar.map((k,i)=>`<li id="ak${i+1}" tabindex="-1">${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`:esc(k.ad)}</li>`).join('')}</ol></details></section>`};
+ const anlatim=s=>{const a=ANLATIM[s.id];if(!a)return '';
+  // numara son kelimeden kopup tek başına alt satıra düşmesin
+  const bag=(m,n)=>{const i=n?m.lastIndexOf(' ')+1:m.length;return esc(m.slice(0,i))+(n?`<span class="nb">${esc(m.slice(i))}${n}</span>`:'')};
+  const no=ks=>ks&&ks.length?`<span class="ank">${ks.map(k=>`<a href="#ak${k}" data-ak="${k}" aria-label="Source ${k}">${k}</a>`).join('')}</span>`:'';
+  return `<section class="blm an" id="anlatim"><h2>In detail</h2>${a.bolumler.map(b=>`<h3>${esc(b.baslik)}</h3>${b.paragraflar.map(p=>`<p>${bag(p.m,no(p.k))}</p>${p.ayet?`<blockquote class="an-a">«${esc(p.parca)}» <small>${esc(refOf([p.ayet]))} · Translation: Saheeh International</small></blockquote>`:''}`).join('')}`).join('')}<details class="an-k" id="anK"><summary>Sources of this section (${a.kaynaklar.length})</summary><ol>${a.kaynaklar.map((k,i)=>`<li id="ak${i+1}" tabindex="-1">${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`:esc(k.ad)}</li>`).join('')}</ol></details></section>`};
  const anlatimBagla=s=>{if(ANLATIM[s.id])$('anlatim').addEventListener('click',e=>{const b=e.target.closest('[data-ak]');if(!b)return;e.preventDefault();$('anK').open=true;const l=$('ak'+b.dataset.ak);l.scrollIntoView({block:'center'});l.focus({preventScroll:true})})};
  return {anlatim,anlatimBagla,META,duz,sigdir,listeKur,ayetVar,demirAnlati,AR,ar,meal,parca,alinti,alintilar,digerAyetler,sorular,kaynakca,kaynakSay,zaman,metin,sahneVar,sahne,sahneAc,modVar,modBaslik,mod,modAc,tuslar,sahneTus}
 })();
@@ -11546,7 +11552,7 @@ home=function(){
 };
 section=function(s){
  navMark('m');const p=yer(s.id),y=YOL[p],on=YOL[p-1],son=YOL[p+1],z=O.zaman(s),sv=O.sahneVar(s);donus=s.id;document.body.className='durakta '+(y.k.pal==='gece'?'koyu':'acik');boya(y.k);
- const kom=(x,yon)=>x?`<a class="kom ${yon}" href="${yol(x.s.id)}" style="--kb:${x.k.r.bg};--ki:${x.k.r.ink};--ka:${x.k.r.ac}">${KRESIM[x.s.id]?`<img src="${KRESIM[x.s.id]}" alt="" width="96" height="96">`:''}<span><small>${yon==='alt'?'One stop down':'One stop up'}${x.k!==y.k?' · '+esc(x.k.ad):''}</small><b>${esc(x.s.baslik)}</b></span></a>`:`<a class="kom ${yon}" href="${yol('')}" style="--kb:var(--panel);--ki:var(--ink);--ka:var(--gold)"><span><small>${yon==='alt'?'End of the path':'Start of the path'}</small><b>Back to the journey</b></span></a>`;
+ const kom=(x,yon)=>x?`<a class="kom ${yon}" href="${yol(x.s.id)}" style="--kb:${x.k.r.bg};--ki:${x.k.r.ink};--ka:${x.k.r.ac}">${KRESIM[x.s.id]?`<img src="${KRESIM[x.s.id]}" alt="" width="96" height="96">`:`<span class="kom-y" lang="ar">${esc(S.ayet[x.s.hero[0]].ar.split(' ')[0])}</span>`}<span><small>${yon==='alt'?'One stop down':'One stop up'}${x.k!==y.k?' · '+esc(x.k.ad):''}</small><b>${esc(x.s.baslik)}</b></span></a>`:`<a class="kom ${yon}" href="${yol('')}" style="--kb:var(--panel);--ki:var(--ink);--ka:var(--gold)"><span><small>${yon==='alt'?'End of the path':'Start of the path'}</small><b>Back to the journey</b></span></a>`;
  $('app').innerHTML=`<article class="drk${sv?'':' sahnesiz'}"><div class="drk-u"><a href="${yol('')}">Journey</a><ol class="der-m" aria-label="You are in: ${esc(y.k.ad)}">${KAT.map((k,q)=>`<li${k===y.k?' class="on"':''}>${k===y.k?esc(k.ad):''}</li>`).join('')}</ol></div>
   <header class="drk-b"><small>${esc(refOf(s.hero))}</small><h1>${esc(s.baslik)}</h1><p class="hook">${esc(s.kisa)}</p></header>
   <section class="ayt"><p class="ar" lang="ar" dir="rtl">${O.ar(s)}</p><p class="tr">«${O.meal(s)}»</p><p class="ref">${esc(refOf(s.hero))} · Translation: Saheeh International</p>${O.ayetVar(s)?`<details class="dig"><summary>Verses mentioned in this topic</summary>${O.digerAyetler(s)}</details>`:''}</section>
