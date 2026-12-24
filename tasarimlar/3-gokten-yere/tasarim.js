@@ -118,7 +118,7 @@ home=function(){
  // çizginin doluluğu: ekran ortasının denk geldiği noktaya kadar
  const kay=()=>{if(!P.length)return;const y=scrollY+innerHeight*.55-Y.offsetTop;const u=Math.max(0,Math.min(1,yolda(y)));i1.style.strokeDasharray=`${u} 1`;let j=KE.findIndex(e=>{const r=e.getBoundingClientRect();return r.bottom>innerHeight*.5});if(j<0)j=KE.length-1;
   DR.forEach((d,i)=>d.classList.toggle('gec',P[i+1][1]<=y));
-  if(j!==q){q=j;boya(KAT[q]);der.querySelectorAll('li button').forEach((b,i)=>b.setAttribute('aria-current',i===q));der.querySelector('.der-s').textContent=KAT[q].ad;der.classList.toggle('acik-zemin',KAT[q].pal==='parsomen')}};
+  if(j!==q){q=j;boya(KAT[q]);SFX.kat(BASTA?q:(q+1)%KAT.length);der.querySelectorAll('li button').forEach((b,i)=>b.setAttribute('aria-current',i===q));der.querySelector('.der-s').textContent=KAT[q].ad;der.classList.toggle('acik-zemin',KAT[q].pal==='parsomen')}};
  const yolda=y=>{if(!LUT||LUT.w!==sonW){LUT=[];const N=300,L=i1.getTotalLength();for(let i=0;i<=N;i++)LUT.push(i1.getPointAtLength(L*i/N).y);LUT.w=sonW}const i=LUT.findIndex(v=>v>=y);return i<0?1:i/(LUT.length-1)};
  let bek=0;const onS=()=>{if(!bek)bek=requestAnimationFrame(()=>{bek=0;kay()})};addEventListener('scroll',onS,{passive:true});const ro=new ResizeObserver(kur);ro.observe(Y);cleanup.push(()=>{removeEventListener('scroll',onS);ro.disconnect();cancelAnimationFrame(bek)});
  const inK=j=>KE[j].scrollIntoView({behavior:azH()?'auto':'smooth',block:'start'});
@@ -143,7 +143,7 @@ section=function(s){
    <section class="blm"><h2>Sorular ve itirazlar</h2><p class="lede">Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.</p>${O.sorular(s,0)}${s.id==='demir'?`<p class="dan-s">${esc(O.demirAnlati().soru)}</p>`:''}</section>${PAYLAS()}</div></article>
   <nav class="koml" aria-label="Komşu duraklar">${kom(on,'ust-d')}${kom(son,'alt')}</nav>`;
  O.anlatimBagla(s);
- listeKur3();paylasInit(s,S.sections.indexOf(s));O.modAc(s);O.sahneAc(s);O.tuslar(e=>{if($('liste').open)return 'dur';if(O.sahneTus(e))return true;if(e.key==='ArrowRight'&&son){git(son.s.id);return true}if(e.key==='ArrowLeft'&&on){git(on.s.id);return true}return false});
+ listeKur3();paylasInit(s,S.sections.indexOf(s));O.modAc(s);O.sahneAc(s);{const g=document.querySelector('.dz-o');if(g){const b=document.createElement('button');b.type='button';b.className='sesS';b.addEventListener('click',sesAc);g.prepend(b);sesBtn()}}O.tuslar(e=>{if($('liste').open)return 'dur';if(O.sahneTus(e))return true;if(e.key==='ArrowRight'&&son){git(son.s.id);return true}if(e.key==='ArrowLeft'&&on){git(on.s.id);return true}return false});
 };
 demirPage=section;
 {const a=about;about=function(){document.body.className='hak';boya(KAT[0]);a();listeKur3()}}

@@ -48,7 +48,8 @@ return app}
 const app=yama('tr');
 const siteCss=oku('assets/site.css').replaceAll('Figtree,','var(--yz),');
 const ortakJs=oku('tasarimlar/ortak/ortak.js'),ortakCss=oku('tasarimlar/ortak/ortak.css');
-const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
+const sesJs=oku('tasarimlar/ses/motor.js')+'\n'+oku('tasarimlar/ses/ayar.js')+oku('tasarimlar/ses/sahneler.js'); // sahnelerin sesleri: tarayıcıda üretilir, dosya yok
+const jsYap=(t,d,app_=app,anl=ANL,cev=x=>x)=>degis(app_,'hashGel();route();','const KRESIM='+(t.resim?KR:'{}')+';\nconst ANLATIM='+anl+';\n'+(t.on||'')+'\n'+sesJs+'\n'+cev(ortakJs,ORTAK)+'\n'+cev(oku(d+'tasarim.js'),TASARIM)+'\nhashGel();route();');
 if(SITE){const t=T.find(x=>x.ad==='3-gokten-yere-temel-basta'),d='tasarimlar/'+t.kaynak+'/';
  for(const f of ['familjen-grotesk-latin-wght-normal.woff2','familjen-grotesk-latin-ext-wght-normal.woff2','LISANS-familjen-grotesk.txt'])fs.copyFileSync(path.join(kok,'tasarimlar/yazi',f),path.join(kok,'assets/yazi',f));
  const y=['latin','latin-ext'].map(k=>`@font-face{font-family:'Familjen Grotesk';font-weight:400 700;font-display:swap;src:url(yazi/familjen-grotesk-${k}-wght-normal.woff2) format('woff2');unicode-range:${k==='latin'?LATIN:EXT}}`).join('\n');

@@ -32,7 +32,7 @@ const O=(()=>{
  const sahneVar=s=>s.id==='rum'||!!(metin(s)&&(SCN[s.id]||s.id==='demir'));
  const sahne=s=>{if(s.id==='rum')return '<div id="mod" class="rum-yer"></div>';if(!sahneVar(s))return '';const st=metin(s),d=s.id==='demir';
   return `<section class="sahne-wrap ch-sahne" id="sw" aria-label="Görsel anlatım: ${esc(s.baslik)}"><div class="sahne"><canvas id="dc" role="img" aria-label="Temsilî animasyon: ${esc(st.map(x=>x.n).join(', '))}"></canvas>
-   <div class="hud"><div class="hud-l"><div class="hud-v" id="hv">${esc(d?st[0].t:st[0].n)}</div><div class="hud-n" id="hn">${d?esc(st[0].n):'1 / '+st.length}</div></div><div class="hud-r"><div class="rail"><div class="rail-f" id="rf"></div><span class="rail-p" id="rp"></span></div></div>${d?'<button type="button" id="ses" hidden><span id="sesw"></span></button>':''}</div></div>
+   <div class="hud"><div class="hud-l"><div class="hud-v" id="hv">${esc(d?st[0].t:st[0].n)}</div><div class="hud-n" id="hn">${d?esc(st[0].n):'1 / '+st.length}</div></div><div class="hud-r"><div class="rail"><div class="rail-f" id="rf"></div><span class="rail-p" id="rp"></span></div></div></div></div>
    <div class="d-steps">${st.map((a,k)=>`<div class="d-step"><div class="adim-kart"><div class="ylab">${k+1}. ${esc(a.n)}</div><p>${esc(a.c)}</p><p class="kq">${esc(a.k)}</p></div></div>`).join('')}</div></section>`};
  const sahneAc=s=>{if(s.id==='rum'){MODS.rum($('mod'),s);return}if(!sahneVar(s))return;s.id==='demir'?demirSahne():sahneBaslat(s)};
  // etkileşimli modül: rûm'un haritası zaten görsel anlatımın kendisi, demirin modülü yok, genişleme ana sitede de gizli
