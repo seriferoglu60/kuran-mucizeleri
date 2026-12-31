@@ -1,0 +1,14 @@
+# Gizli bilgiler repoya girmesin
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+token*.json
+
+# Yerel dosyalar
+_kaynak_repo/
+__pycache__/
+node_modules/

@@ -27,9 +27,9 @@ CSP = (
     "default-src 'none'; "
     "script-src 'self'; "
     "style-src 'self' 'unsafe-inline'; "
-    "font-src 'self' data:; "
+    "font-src 'self'; "
     "img-src 'self' data: blob:; "
-    "media-src 'self' https://everyayah.com blob: data:; "
+    "media-src https://everyayah.com/data/; "
     "connect-src 'self'; "
     "base-uri 'none'; "
     "form-action 'none'"
@@ -622,6 +622,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(baslik)}</title>
 <meta name="description" content="{esc(aciklama)}">
@@ -691,6 +692,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sayfa bulunamadı | Kur'an Mucizeleri</title>
