@@ -1,30 +1,25 @@
 # Kur'an Mucizeleri
 
-Etkileşimli sunum: https://seriferoglu60.github.io/kuran-mucizeleri/
+[seriferoglu60/kuran-mucizeleri](https://github.com/seriferoglu60/kuran-mucizeleri) projesindeki **"Gökten Yere"** tekil sinematik iniş deneyimi, tüm **41 konu**, Türkçe & İngilizce sayfalar, Kur'an ayetleri, Diyanet / Saheeh International mealleri, hadisler, `ANLATIM` metinleri ve kitap alıntıları birebir korunarak yeniden inşa edildi.
 
-## Yapı
+## Canlı Site
 
-- `assets/app-tr.js`, `assets/app-en.js`: metinler ve etkileşimli anlatımlar
-- `assets/site.css`: ortak temel görünüm
-- `assets/tasarim-*.js`, `assets/tasarim-*.css`: iki dilin sayfaları ("Gökten yere" tasarımı); `app-*.js`, `site.css` ve `tasarimlar/` klasöründen üretilir, elle düzenlenmez
-- `tasarimlar/ingilizce.mjs`: tasarımın kendi yazılarının İngilizcesi
-- `tasarimlar/anlatim/`: konuların ayrıntılı anlatımı ve kaynakları
-- `assets/yazi/`: yazı tipleri (dışarıdan yüklenmez)
-- `assets/kart/`: paylaşım önizleme görselleri
-- `araclar/`: sayfaları ve görselleri üreten betikler
+- **Türkçe (Ana Site):** https://seriferoglu60.github.io/kuran-mucizeleri/
+- **English Mirror:** https://seriferoglu60.github.io/kuran-mucizeleri/en/
+- **Örnek Konular:** [Dağlar Birer Kazık](https://seriferoglu60.github.io/kuran-mucizeleri/dag-kazik/) · [Demir](https://seriferoglu60.github.io/kuran-mucizeleri/demir/) · [Berzah](https://seriferoglu60.github.io/kuran-mucizeleri/berzah/) · [İç Dalgalar](https://seriferoglu60.github.io/kuran-mucizeleri/dalga/) · [Embriyo](https://seriferoglu60.github.io/kuran-mucizeleri/embriyo/) · [İrem](https://seriferoglu60.github.io/kuran-mucizeleri/irem/) · [Tebbet](https://seriferoglu60.github.io/kuran-mucizeleri/tebbet/) · [Rûm](https://seriferoglu60.github.io/kuran-mucizeleri/rum/)
 
-HTML dosyaları ve `sitemap.xml` elle düzenlenmez. Metin ya da görünüm değişince:
+## Öne Çıkan Yenilikler
 
-    node araclar/sayfalar.mjs
+- **Kesintisiz Gökten Yere Sinematik Akış:** 9 katmanın her birinde tam boy yapışkan (`position: sticky`) fotogerçekçi çevre sahnesi (`gorseller/kat-0..8.webp`), katmana özel 60fps atmosfer parçacıkları, altın iniş izi üzerinde kayan ışık küresi ve buzlu obsidyen durak kartları.
+- **51 Birleşik Hiper-Fotogerçekçi Görsel & Derinlik Haritası:** Tüm `39` konu dioraması (`1280×720` `.webp`), `9` çevre katman plakası (`1600×900` `.webp`), `3` kahraman sahnesi ve `51` gri tonlamalı derinlik haritası (`gorseller/depth/*.webp`).
+- **2.5B WebGL Diorama & SVG Etiket Motoru (`tasarimlar/ortak-diorama.{css,js}`):** 5-tap derinlik paralaksı, altın kenar ışığı, adım bazlı kamera yakınlaşması ve vektörel SVG callout etiketleri (`tebbet` ve `kevser` dini hassasiyet gereği fotoğrafsız geometrik ışık sahnesi).
+- **39 Yenilenen Etkileşimli Bilimsel Modül (`tasarimlar/ortak-moduller.{css,js}`):** Koyu optik cihaz kabuğu, açık/koyu tema renk terslenmesi düzeltmesi ve `dag-kazik`, `berzah`, `embriyo`, `petrol`, `ruzgar`, `bulut`, `yeralti`, `aci`, `sudan`, `gul`, `kevser`, `uyku` için yüksek DPI fiziksel görselleştirmeler.
 
-Bir konunun başlığı, ayeti ya da özeti değiştiyse önizleme görselleri de yenilenir (playwright-core ve Chrome gerekir):
+## Yeniden Derleme
 
-    node araclar/sayfalar.mjs kartlar.json
-    node araclar/kartlar.mjs kartlar.json
+`derle.py`, yerel kaynak repo yolunu `KM_KAYNAK_REPO` ortam değişkeninden (veya `_kaynak_repo/` klasöründen) okuyarak tüm `TR` + `EN` çok sayfalı yapıyı üretir.
 
-## Güvenlik
-
-Her sayfadaki içerik güvenlik kuralı (`araclar/sayfalar.mjs` içindeki `CSP`) yalnızca sitenin kendi dosyalarına ve everyayah.com seslerine izin verir. Yeni bir dış kaynak eklenirse önce oraya yazılmalıdır, yoksa tarayıcı engeller.
+`araclar/sayfalar.mjs` önceki tasarımın üreticisidir. Yeni tasarımın sayfalarının üzerine yazacağı için bu sürümde çalıştırılmaz; `derle.py` için gereken kaynak metinler (`assets/app-*.js`, `tasarimlar/anlatim/`, `tasarimlar/ortak/`) bu depoda durur.
 
 ## Metin kuralı
 

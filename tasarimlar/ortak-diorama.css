@@ -1,0 +1,450 @@
+/* ================= 2.5B WEBGL DİORAMA & SVG ETİKET MOTORU =================
+   Tüm 4 tasarımda eski 2B canvas çizimlerinin yerine yüksek çözünürlüklü
+   derinlik-paralaks WebGL2 diorama, atmosferik parçacık katmanı ve
+   fare/dokunma/adım senkronlu jilet gibi SVG callout etiketlerini sunar. */
+
+.dio-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: calc(var(--h) * 0.6);
+  overflow: hidden;
+  background: radial-gradient(ellipse 85% 75% at 50% 52%, #131620 0%, #07080C 78%);
+  z-index: 0;
+}
+
+/* 2-sütunlu masaüstü vitrin düzenlerinde (örnek 2, 3, 4) sahne solda %62'ye ve tam yüksekliğe oturur */
+@media (min-width: 900px) {
+  .gor:not(.gor-rum) .dz .sahne .dio-stage,
+  .plaka:not(.gor-rum) .dz .sahne .dio-stage,
+  .k9-lab:not(.gor-rum) .dz .sahne .dio-stage {
+    right: 38%;
+    bottom: 0;
+    height: 100%;
+  }
+}
+
+.dio-gl,
+.dio-mote,
+.dio-fx,
+.dio-sacred-cv {
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  clip-path: none !important;
+  display: block;
+}
+
+.dio-gl {
+  z-index: 1;
+}
+
+.dio-sacred-cv {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dio-fx {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dio-mote {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* CSS 3D yedek katmanı (WebGL kullanılamazsa devreye girer) */
+.dio-fallback {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  z-index: 1;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: opacity 0.24s ease;
+}
+
+/* Hafif sinematik kenar vinyeti ve üst/alt kontrast koruması */
+.dio-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 92% 84% at 50% 52%, transparent 52%, rgba(5, 6, 10, 0.56) 100%),
+    linear-gradient(180deg, rgba(5, 6, 10, 0.52) 0%, transparent 18%, transparent 80%, rgba(5, 6, 10, 0.58) 100%);
+}
+
+/* === Çoklu Adım Film Şeridi (.dio-strip) === */
+.dio-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.dio-strip::-webkit-scrollbar {
+  display: none;
+}
+.dio-thumb {
+  position: relative;
+  flex: 1 0 56px;
+  min-width: 56px;
+  max-width: 96px;
+  height: 42px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid rgba(244, 241, 234, 0.16);
+  background: #0c0e14;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+  opacity: 0.62;
+}
+.dio-thumb:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  border-color: rgba(224, 178, 98, 0.55);
+}
+.dio-thumb.is-on {
+  opacity: 1;
+  border-color: #E5B664;
+  box-shadow: 0 0 0 1px rgba(229, 182, 100, 0.35), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
+}
+.dio-thumb img,
+.dio-thumb canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.dio-thumb-n {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(6, 8, 13, 0.82);
+  color: #F4E7CE;
+  font: 700 9px/14px var(--yz, sans-serif);
+  text-align: center;
+  pointer-events: none;
+}
+.dio-thumb.is-on .dio-thumb-n {
+  background: #E5B664;
+  color: #140f04;
+}
+.dio-thumb.is-sacred {
+  background: #0b0d13;
+}
+@media (max-width: 640px) {
+  .dio-strip {
+    padding: 10px 12px 0;
+    gap: 5px;
+  }
+  .dio-thumb {
+    flex: 1 0 44px;
+    min-width: 44px;
+    height: 30px;
+    border-radius: 6px;
+  }
+}
+
+/* WebGL hazır değilken veya fotoğraf yüklenirken zarif açılış */
+.dio-stage.is-loading .dio-gl {
+  opacity: 0;
+}
+.dio-gl {
+  opacity: 1;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Dini Hassasiyet: Temsili Fotoğrafsız Kutsal Geometrik Işık Sahnesi === */
+.dio-sacred {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 58% 54% at 50% 48%, rgba(224, 178, 98, 0.16) 0%, rgba(168, 90, 36, 0.06) 44%, transparent 74%),
+    radial-gradient(circle at 50% 50%, #141210 0%, #06070B 78%);
+}
+.dio-sacred-svg {
+  position: absolute;
+  width: min(76%, 460px);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.72;
+  animation: dioGirihSpin 90s linear infinite;
+}
+.dio-sacred-emblem {
+  position: absolute;
+  top: 46px;
+  right: 16px;
+  z-index: 2;
+  text-align: right;
+  padding: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.dio-sacred-emblem .dio-ar {
+  display: block;
+  font-family: 'Amiri Quran', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #F4E7CE;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+.dio-sacred-emblem small {
+  display: none;
+}
+@keyframes dioGirihSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* === Jilet Gibi SVG Çizgi ve Etiket (Callout) Katmanı === */
+.dio-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dio-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dio-leader {
+  fill: none;
+  stroke: rgba(229, 182, 100, 0.78);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 0.24s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s ease;
+}
+.dio-leader-halo {
+  fill: none;
+  stroke: rgba(6, 8, 12, 0.72);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dio-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dio-pin.is-out {
+  opacity: 0;
+}
+.dio-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #E8C074;
+  border: 1.5px solid #0B0D12;
+  box-shadow: 0 0 0 2px rgba(229, 182, 100, 0.24);
+}
+
+.dio-badge {
+  position: absolute;
+  width: max-content;
+  max-width: min(230px, 44vw);
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(11, 13, 18, 0.95);
+  border: 1px solid rgba(229, 182, 100, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.9);
+  color: #F4F1EA;
+  white-space: normal;
+  transform: translate(-50%, -50%);
+}
+.dio-badge b {
+  display: block;
+  font: 600 0.70rem/1.22 var(--yz, 'Instrument Sans', sans-serif);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #EBC983;
+}
+.dio-badge span {
+  display: block;
+  margin-top: 2px;
+  font: 400 0.65rem/1.28 var(--yz, 'Instrument Sans', sans-serif);
+  letter-spacing: 0.01em;
+  color: rgba(242, 237, 228, 0.80);
+}
+
+/* Mobil ve dar sahne ayarlaması */
+@media (max-width: 640px) {
+  .dio-badge {
+    width: max-content;
+    max-width: min(158px, 44vw);
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+  .dio-badge b {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .dio-badge span {
+    font-size: 0.58rem;
+    line-height: 1.2;
+  }
+}
+
+/* Mobil üst çubukta marka ile menü arası nefes payı ve konu sayfası kategori rozeti sarılması */
+@media (max-width: 600px) {
+  .ust {
+    gap: 10px !important;
+    padding: 0 12px !important;
+  }
+  .ust .ad {
+    font-size: 0.86rem !important;
+    margin-right: auto !important;
+    padding-right: 6px;
+    min-width: 0;
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ust nav {
+    gap: 9px !important;
+    flex-shrink: 0;
+  }
+  .ust nav #nM {
+    display: none !important;
+  }
+  .ust nav a,
+  .ust nav button {
+    font-size: 0.77rem !important;
+  }
+  .ust .ust-sag {
+    gap: 5px !important;
+    flex-shrink: 0;
+  }
+  .ust .langsw a {
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 6px !important;
+    font-size: 0.70rem !important;
+  }
+  .ust #sesG,
+  .ust #tema {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .drk-u {
+    flex-wrap: wrap !important;
+    gap: 6px 12px !important;
+    padding-block: 6px 4px !important;
+    min-height: 0 !important;
+  }
+  .drk-u > a {
+    font-size: 0.88rem;
+    padding: 4px 0 !important;
+  }
+  .der-m {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px !important;
+  }
+  .der-m li:not(.on) {
+    width: 8px !important;
+    flex: 0 1 8px !important;
+  }
+  .der-m .on {
+    flex: 0 1 auto !important;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-size: 0.76rem !important;
+    line-height: 1.28;
+    padding: 4px 10px !important;
+  }
+}
+
+/* Alt sol zarif etkileşim ipucu — .hud ile çakışmadan durur */
+.dio-scale-note {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 5;
+  pointer-events: none;
+  font: 500 0.66rem/1.2 var(--yz, sans-serif);
+  letter-spacing: 0.04em;
+  color: rgba(235, 229, 218, 0.58);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Dokunmatik/eski kanvas tamamen devre dışı (arka plan gizli RAF döngüsü de 0x0 ile tamamen durur) */
+.sahne.is-dio > #dc {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* .dz-yuz ok düğmelerini etiketlerin üzerinde, ama ince ve şık tut */
+.dz-yuz {
+  z-index: 6 !important;
+}
+.sahne .hud {
+  z-index: 6 !important;
+  background: linear-gradient(180deg, rgba(6, 7, 11, 0.72) 0%, rgba(6, 7, 11, 0) 100%) !important;
+}
+
+/* Hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+  .dio-dot::after,
+  .dio-sacred-svg {
+    animation: none !important;
+  }
+  .dio-leader {
+    transition: opacity 0.2s ease !important;
+  }
+}
+
+/* İnce tema/diorama bilgisi altyazısı */
+.dio-caption-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--soft);
+  margin-top: 8px;
+}
+.dio-caption-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 70%, transparent);
+}
